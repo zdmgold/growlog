@@ -1,0 +1,17 @@
+11-29 12:31:40.765 26231 26231 I flutter : # Here is the subtree for one of the offending heroes: Hero
+11-29 12:31:40.844 26231 26231 I flutter : FlutterError: A RenderFlex overflowed by 21 pixels on the right.
+11-29 12:32:14.674 26231 26231 I flutter : FlutterError: There are multiple heroes that share the same tag within a subtree.
+11-29 12:32:14.675 26231 26231 I flutter : Within each subtree for which heroes are to be animated (i.e. a PageRoute subtree), each Hero must have a unique non-null tag.
+11-29 12:32:14.675 26231 26231 I flutter : In this case, multiple heroes had the following tag: plant_p01
+11-29 12:32:14.675 26231 26231 I flutter : # Here is the subtree for one of the offending heroes: Hero
+11-29 12:33:19.684 26231 26231 I flutter : FlutterError: There are multiple heroes that share the same tag within a subtree.
+11-29 12:33:19.684 26231 26231 I flutter : Within each subtree for which heroes are to be animated (i.e. a PageRoute subtree), each Hero must have a unique non-null tag.
+--
+11-29 13:05:01.670  2809  2809 I flutter : # Here is the subtree for one of the offending heroes: Hero
+11-29 13:05:01.760  2809  2809 I flutter : FlutterError: A RenderFlex overflowed by 14 pixels on the right.
+11-29 13:05:35.732  2809  2809 I flutter : FlutterError: There are multiple heroes that share the same tag within a subtree.
+11-29 13:05:35.732  2809  2809 I flutter : Within each subtree for which heroes are to be animated (i.e. a PageRoute subtree), each Hero must have a unique non-null tag.
+11-29 13:05:35.732  2809  2809 I flutter : In this case, multiple heroes had the following tag: plant_p01
+11-29 13:05:35.732  2809  2809 I flutter : # Here is the subtree for one of the offending heroes: Hero
+11-29 13:06:16.515  2809  2809 I flutter : FlutterError: There are multiple heroes that share the same tag within a subtree.
+11-29 13:06:16.516  2809  2809 I flutter : Within each subtree for which heroes are to be animated (i.e. a PageRoute subtree), each Hero must have a unique non-null tag.
