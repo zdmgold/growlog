@@ -9,7 +9,8 @@ Plants: 17 in 3 rooms (Room A 2, Room B 3, Room C 12). Watering state (frequency
 import sqlite3, sys, datetime as dt
 
 db, photodir = sys.argv[1], sys.argv[2]
-now = dt.datetime.now().replace(microsecond=0)
+# base time: the emulator's own local noon (argv[3], ISO), so day counts do not depend on the runner clock
+now = dt.datetime.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else dt.datetime.now().replace(microsecond=0)
 iso = lambda d: d.isoformat()
 ago = lambda days: now - dt.timedelta(days=days)
 con = sqlite3.connect(db); con.execute("PRAGMA foreign_keys=OFF"); cur = con.cursor()

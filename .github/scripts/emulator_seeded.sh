@@ -34,7 +34,7 @@ verify(){ local name=$1 l=$2 r=$3; shift 3; local xs=""; for s in a b c; do [ -f
 openplant(){ # lang name
   tap "$(key $1 navGarden)"; sleep 2; tap "$(key $1 plantsTab)"; sleep 1
   local PC; PC=$(key $1 openPlantLabel | sed "s/{name}/$2/")
-  for t in 1 2 3 4; do tap "$PC" "$2" && break; scrolldn; done; sleep 3; }
+  for t in 1 2 3 4 5 6 7 8; do tap "$PC" "$2" && break; scrolldn; done; sleep 3; }
 
 say "===== seed the database ====="
 adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1
@@ -46,7 +46,8 @@ say "database pulled: $(stat -c %s /tmp/growlog.db) bytes"
 adb shell run-as $PKG mkdir -p files
 n=0; for f in $(ls /tmp/photos/*.jpg 2>/dev/null | head -3); do adb push "$f" /data/local/tmp/seed_$n.jpg >/dev/null 2>&1; adb shell run-as $PKG cp /data/local/tmp/seed_$n.jpg files/seed_$n.jpg; n=$((n+1)); done
 say "photos copied into the app: $n"
-python3 .github/scripts/seed_db.py /tmp/growlog.db /data/data/$PKG/files | tee -a "$LOG"
+NOW=$(adb shell date +%Y-%m-%dT12:00:00 | tr -d "\r"); D0=$(adb shell date +%Y-%m-%d | tr -d "\r"); say "emulator date at seed: $D0 (seeding relative to $NOW)"
+python3 .github/scripts/seed_db.py /tmp/growlog.db /data/data/$PKG/files "$NOW" | tee -a "$LOG"
 adb push /tmp/growlog.db /data/local/tmp/growlog.db >/dev/null 2>&1
 adb shell run-as $PKG cp /data/local/tmp/growlog.db databases/growlog.db
 adb shell run-as $PKG rm -f databases/growlog.db-wal databases/growlog.db-shm databases/growlog.db-journal
@@ -58,21 +59,22 @@ for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
   say "===== $L ($TAG) ====="
   adb shell am force-stop $PKG; adb shell cmd locale set-app-locales $PKG --locales "$TAG" >/dev/null 2>&1
   launch 22; OV0=$(overflow)
+  D1=$(adb shell date +%Y-%m-%d | tr -d "\r"); OFF=$(( ( $(date -d "$D1" +%s) - $(date -d "$D0" +%s) ) / 86400 )); say "  day offset since seeding: $OFF"
   capture ${L}_home; verify ${L}_home $L 1.0 navHome navGarden navSchedule "fmt:statusDue:count=15"
   tap "$(key $L navSchedule)"; sleep 2; capture_scroll ${L}_schedule
-  verify ${L}_schedule $L 0.5 dueNow "fmt:overdueDays:count=15" "fmt:overdueDays:count=5" "fmt:overdueDays:count=2" "fmt:overdueDays:count=1"
+  verify ${L}_schedule $L 0.5 "fmt:dueNowCount:count=15" "fmt:overdueDays:count=$((15+OFF))" "fmt:overdueDays:count=$((5+OFF))" "fmt:overdueDays:count=$((2+OFF))" "fmt:overdueDays:count=$((1+OFF))"
   tap "$(key $L navGarden)"; sleep 2; tap "$(key $L plantsTab)"; sleep 1; capture ${L}_garden
-  verify ${L}_garden $L 0.0 "fmt:plantCountLabel:count=17" plantsTab "fmt:careOverdue:careType=@careTypeWater" "fmt:careDueWithType:count=11,careType=@careTypeWater"
+  verify ${L}_garden $L 0.0 "fmt:plantCountLabel:count=17" plantsTab "fmt:careOverdue:careType=@careTypeWater" "fmt:careDueWithType:count=$((11-OFF)),careType=@careTypeWater"
   tap "$(key $L roomsTitle)"; sleep 2; capture ${L}_rooms
   verify ${L}_rooms $L 0.6 "fmt:roomCardAccessibility:count=12,roomName=Room C" "fmt:roomCardAccessibility:count=3,roomName=Room B" "fmt:roomCardAccessibility:count=2,roomName=Room A"
   tap "$(key $L wishlistTitle)"; sleep 2; capture ${L}_wishlist; verify ${L}_wishlist $L 0.5 "text:Wish A" "text:Wish B"
-  openplant $L P01; capture_scroll ${L}_p01; verify ${L}_p01 $L 0.5 "fmt:photosCount:count=3" "fmt:overdueDays:count=2" doctorTitle
+  openplant $L P01; capture_scroll ${L}_p01; verify ${L}_p01 $L 0.5 "fmt:photosCount:count=3" "fmt:overdueDays:count=$((2+OFF))" doctorTitle
   adb shell input keyevent 4; sleep 2
-  openplant $L P03; capture_scroll ${L}_p03; verify ${L}_p03 $L 0.5 "fmt:photosCount:count=11" "fmt:overdueDays:count=5"
+  openplant $L P03; capture_scroll ${L}_p03; verify ${L}_p03 $L 0.5 "fmt:photosCount:count=11" "fmt:overdueDays:count=$((5+OFF))"
   adb shell input keyevent 4; sleep 2
-  openplant $L P05; capture_scroll ${L}_p05; verify ${L}_p05 $L 0.5 "fmt:careDueInDays:count=5"
+  openplant $L P05; capture_scroll ${L}_p05; verify ${L}_p05 $L 0.5 "fmt:careDueInDays:count=$((5-OFF))"
   adb shell input keyevent 4; sleep 2
-  openplant $L P17; capture_scroll ${L}_p17; verify ${L}_p17 $L 0.5 "fmt:careDueInDays:count=12"
+  openplant $L P17; capture_scroll ${L}_p17; verify ${L}_p17 $L 0.5 "fmt:careDueInDays:count=$((12-OFF))"
   adb shell input keyevent 4; sleep 2
   tap "$(key $L navHome)"; sleep 2
   tap "$(key $L navSettings)"; sleep 2; capture_scroll ${L}_settings
