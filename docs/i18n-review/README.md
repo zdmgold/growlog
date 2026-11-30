@@ -133,3 +133,42 @@ screen, for the expected localized text (from the ARB files and the symptom over
 - NOT exercised by this run: Scan result and Doctor (need a model or an AI key), Settings, Connect AI, Paul chat, Wishlist and Rooms,
   Growth/Doctor history (need photos), and the count-dependent plural strings (Arabic few/many, Hebrew dual: need overdue care,
   several plants or photos). Native-speaker review of all wording is still outstanding. Nothing has run on a real phone.
+
+
+### Verification: plural forms and seeded screens (main b9b1a3e)
+- Plural unit test (test/plural_test.dart, compile check on c1b9a8b and later): 106 tests passed (88 before + 18 new). It calls the REAL
+  generated localizations: exact Arabic (one/two/few/many/other incl. 102 -> other, 103 -> few, 111 -> many) and Hebrew (one/two/other)
+  strings, plus every plural message x 11 languages x 17 counts (no empty text, no leftover ICU syntax, the count present from 3 up).
+  This answers "does Flutter pick the few/many/dual branch": yes.
+- Seeded emulator run (run 46254818193): SUMMARY pass=119 fail=2 notfound=47, GrowLog-related error lines 0. The database is seeded
+  (17 plants / 3 rooms / overdue 1,2,5,15 days / due in 5 and 12 days / photo sets of 2, 3 and 11 / 2 Doctor scans / 2 wishlist items) and
+  the count-dependent strings are checked EXACTLY (an ICU evaluator that follows Dart's plural rules, cross-checked against the Dart test).
+  All 10 languages pass Home (exact "15 plants need care today"), Schedule, Garden, Rooms (exact 12/3/2-plant room labels), Wishlist,
+  Plant Pages P01/P03/P17 (photo counts 3 and 11, overdue days), Settings, Connect AI (no key) and Paul's chat (no key).
+  The 2 failures are P05 in German and Hindi (the "in 5 days" label); not yet explained.
+- The 47 NOT FOUND lines are the plant-card taps while the script scrolls to a plant; each is followed by a success.
+- Seen on screen: German Garden with the fixed badge ("Gießen überfällig"), real seeded photos on the cards.
+
+### Bugs this run found in the APP (not in the test)
+1. FIXED: the care badge (on every plant card, room card and the Schedule) was written in English in all 10 translated languages
+   ("Water overdue", "Water in 11 days", the six care-type names, "No schedule"). lib/widgets/next_care_badge.dart now uses the translated
+   keys (careOverdue, careDueToday, careDueWithType, noSchedule, careLabel). Compile check passed; the leak check now covers it.
+2. FIXED: the Settings theme option screen-reader label was "<translated label> theme" with a hardcoded English word
+   (settings_screen.dart:598); it now uses the translated "Theme" word.
+3. Side effect of fix 1: the badge now shows the verb-label phrases ("Regar atrasado"): grammar is awkward in some languages (the
+   deferred care-type noun-form item, see below). Better than English, not yet good.
+4. NOT FIXED: duplicate Hero tags "plant_<id>" (specimen_card.dart:63 and plant_detail_screen.dart:144; the same plant is built twice in
+   the main shell: Home's garden strip and the Garden grid). A FlutterError in debug builds when a plant page opens; release behaviour
+   not checked.
+5. NOT LOCATED: one RenderFlex overflow in German (21 px) and one in French (14 px) during the seeded run. The script now logs the screen
+   where the count rises and saves the full error text.
+6. NOT FIXED, still English (user-visible by code reading; each needs new keys in 11 languages): plant reminder notifications
+   "Time to water/fertilize/mist/repot/prune/treat your ..." (plant_provider.dart:333-358) and the notification channel name and
+   description (notification_service.dart:65-67); Paul's no-key reply (paul_ai_service.dart:68); the fallbacks "Unknown plant"
+   (scan_service.dart:149, scan_record.dart:117); the saved photo notes "First scan" and "Photo update" (scan_screen.dart:194,
+   plant_detail_screen.dart:237, offline_identify_screen.dart:204). Notifications need a locale without a BuildContext.
+
+### Why earlier checks missed bug 1
+The checks only looked for strings that exist as ARB keys; the badge text was never a key. The new leak check evaluates the exact
+expected text, and a generic scan of every captured screen for English phrases in non-Latin languages now finds only the badge text
+(fixed). That scan cannot see English inside Latin-script languages (de/es/fr/pt), which is a limit.

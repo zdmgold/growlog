@@ -26,7 +26,8 @@ tap(){ ensure_app; allow_dialog; dump cur; local XY; XY=$(python3 .github/script
 scrolldn(){ adb shell input swipe 540 1700 540 600 300; sleep 1; }
 key(){ python3 $SC key "$1" "$2"; }
 overflow(){ adb logcat -d -s flutter | grep -c "overflowed"; }
-capture(){ ensure_app; allow_dialog; dump "$1_a"; shot "$1_a"; }
+LAST_OV=0
+capture(){ ensure_app; allow_dialog; dump "$1_a"; shot "$1_a"; local ov; ov=$(overflow); if [ "$ov" -gt "$LAST_OV" ]; then say "  OVERFLOW appeared by screen: $1 (count $LAST_OV -> $ov)"; fi; LAST_OV=$ov; }
 capture_scroll(){ capture "$1"; scrolldn; dump "$1_b"; shot "$1_b"; scrolldn; dump "$1_c"; shot "$1_c"; }
 verify(){ local name=$1 l=$2 r=$3; shift 3; local xs=""; for s in a b c; do [ -f "$OUT/${name}_$s.xml" ] && xs="$xs,$OUT/${name}_$s.xml"; done; xs=${xs#,}
   local R; R=$(python3 $SC check "$l" "$r" "$xs" "$@"); echo "$R" | sed 's/^/  /' >> "$LOG"
@@ -87,7 +88,7 @@ for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
   adb shell input keyevent 4; sleep 2
   say "  overflow lines in $L: $(( $(overflow) - OV0 ))"
 done
-adb logcat -d -s flutter | grep -i -B1 -A6 "overflowed" | cut -c1-200 > "$OUT/overflow.txt"
+adb logcat -d -s flutter | grep -i -B2 -A40 "overflowed by" | cut -c1-220 > "$OUT/overflow.txt"
 adb logcat -d -s AndroidRuntime:E flutter:E > "$OUT/errors.txt" 2>&1
 say "overflow lines total: $(overflow)"; say "error lines: $(grep -c . "$OUT/errors.txt")"; say "GrowLog-related error lines: $(grep -ciE 'growlog|flutter' "$OUT/errors.txt")"
 say "SUMMARY pass=$PASSES fail=$FAILS notfound=$NOTFOUND"

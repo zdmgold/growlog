@@ -26,6 +26,14 @@ Items below stay open until the owner closes them. Nothing here has been done.
    - failures, time per scan, free-tier rate limits.
    Doctor (the AI health check) cannot be verified until the key run.
 
+## Found by the seeded screens run (details in docs/i18n-review/README.md)
+9. Still-English text in code: plant reminder notifications and the notification channel (needs a locale without a BuildContext),
+   Paul's no-key reply, "Unknown plant", the saved photo notes "First scan" / "Photo update". Needs new keys in 11 languages.
+10. Duplicate Hero tags "plant_<id>" (debug FlutterError when a plant page opens; release behaviour unchecked).
+11. A RenderFlex overflow in German (21 px) and French (14 px): screen not yet located.
+12. Care-type verb labels used as nouns ("Regar atrasado"), now visible in the care badge in every language.
+13. Offline model run in every language (model download, gallery photos, result cards, save to garden, Scans history): not done yet.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
