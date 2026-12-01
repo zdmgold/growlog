@@ -22,7 +22,7 @@ focused(){ adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head
 infront(){ focused | grep -q "$PKG"; }
 launch(){ adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep "${1:-18}"; closed; sleep 1; }
 ensure_app(){ infront && return 0; say "  (app not in front -> relaunching)"; launch 12; infront; }
-allow_dialog(){ dump cur; if grep -q "send you notifications" "$OUT/cur.xml" 2>/dev/null; then XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Allow") && { set -- $XY; adb shell input tap "$1" "$2"; sleep 2; say "  (notification dialog: tapped Allow)"; }; fi; }
+allow_dialog(){ dump cur; if grep -q "take pictures" "$OUT/cur.xml" 2>/dev/null; then XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "While using the app") && { set -- $XY; adb shell input tap "$1" "$2"; sleep 2; say "  (camera permission dialog: tapped While using the app)"; }; dump cur; fi; if grep -q "send you notifications" "$OUT/cur.xml" 2>/dev/null; then XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Allow") && { set -- $XY; adb shell input tap "$1" "$2"; sleep 2; say "  (notification dialog: tapped Allow)"; }; fi; }
 tap(){ ensure_app; allow_dialog; dump cur; local XY; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$@") || { say "  NOT FOUND: $*"; NOTFOUND=$((NOTFOUND+1)); return 1; }; set -- $XY; adb shell input tap "$1" "$2"; sleep 2; return 0; }
 scrolldn(){ adb shell input swipe 540 1700 540 600 300; sleep 1; }
 key(){ python3 $SC key "$1" "$2"; }
@@ -62,6 +62,8 @@ leave_ad(){ local t; for t in 1 2 3; do if focused | grep -q "AdActivity"; then 
 say "===== download the offline model (English) ====="
 adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+adb shell pm grant $PKG android.permission.CAMERA >/dev/null 2>&1
+adb shell pm grant $PKG android.permission.RECORD_AUDIO >/dev/null 2>&1
 adb shell cmd locale set-app-locales $PKG --locales en >/dev/null 2>&1
 launch 24
 tap "Open camera" "Scan a plant"; sleep 2; shot 02_gate
