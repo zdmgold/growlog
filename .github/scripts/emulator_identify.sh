@@ -78,13 +78,25 @@ say "model installed: $MODEL"; adb shell run-as $PKG ls -la files/offline_model_
 sleep 5; adb shell input keyevent 4; sleep 2
 
 mapfile -t PH < <(ls /tmp/photos/*.jpg 2>/dev/null | sort); NP=${#PH[@]}; say "photos available: $NP"
-printf "lang\tphoto\tresult\tseconds\tkind\n" > "$OUT/identify_results.tsv"
+printf "lang\tphoto\tresult\tseconds\tkind\n" > "$OUT/identify_results.txt"
 IDX=0
 for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
   L=${entry%%:*}; TAG=${entry#*:}
   say "===== $L ($TAG) ====="
   f=${PH[$((IDX % NP))]}; base=$(basename "$f" .jpg); IDX=$((IDX+1)); new="gl_${L}_$base"
-  adb push "$f" "/sdcard/Pictures/$new.jpg" >/dev/null 2>&1
+  python3 - "$f" "/tmp/noexif_$new.jpg" <<'PYX'
+import sys
+d = open(sys.argv[1], "rb").read(); out = bytearray(d[:2]); i = 2
+while i < len(d) - 4:
+    if d[i] != 0xFF: break
+    m = d[i + 1]; ln = int.from_bytes(d[i + 2:i + 4], "big")
+    if m == 0xDA: break
+    seg = d[i:i + 2 + ln]
+    if not (m == 0xE1 and seg[4:10] == b"Exif\x00\x00"): out += seg
+    i += 2 + ln
+out += d[i:]; open(sys.argv[2], "wb").write(bytes(out))
+PYX
+  adb push "/tmp/noexif_$new.jpg" "/sdcard/Pictures/$new.jpg" >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Pictures/$new.jpg" >/dev/null 2>&1; sleep 3
   adb shell am force-stop $PKG; adb shell cmd locale set-app-locales $PKG --locales "$TAG" >/dev/null 2>&1
   launch 18; OV0=$(overflow)
@@ -95,21 +107,39 @@ for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
   T2=$(date +%s); RES=timeout
   for k in $(seq 1 60); do
     sleep 4; dump cur
-    if has saveToGarden; then RES=guesses; break; fi
+    if has offWhichOne || has offLooksLikeThis; then RES=guesses; break; fi
     if has offNotSure; then RES="not sure"; break; fi
     if has offWentWrong; then RES=error; break; fi
   done
   SECS=$(( $(date +%s) - T2 )); say "  $L: $base -> $RES after ${SECS}s"
   KIND=none; has offWhichOne && KIND=chooser; has offLooksLikeThis && KIND=confident
+  say "  result kind: $KIND"
   capture_scroll ${L}_result
-  verify ${L}_result $L 0.5 saveToGarden offSecondOpinion offHealthNote offCareTitle offCareNote offWhichOne offLooksLikeThis
+  if [ "$KIND" = chooser ]; then verify ${L}_result $L 0.8 offWhichOne offHealthNote saveToGarden
+  else verify ${L}_result $L 0.8 offLooksLikeThis offSecondOpinion offHealthNote offCareTitle offCareNote saveToGarden; fi
   python3 - "$OUT/${L}_result_a.xml" <<'PYX' | tee -a "$LOG"
 import re,sys,html
 v=[html.unescape(x).replace("\n"," | ") for x in re.findall(r'(?:text|content-desc)="([^"]+)"',open(sys.argv[1],encoding="utf8").read()) if x.strip()]
 print("  result screen text:", " || ".join(dict.fromkeys(v))[:520])
 PYX
-  printf "%s\t%s\t%s\t%s\t%s\n" "$L" "$base" "$RES" "$SECS" "$KIND" >> "$OUT/identify_results.tsv"
+  printf "%s\t%s\t%s\t%s\t%s\n" "$L" "$base" "$RES" "$SECS" "$KIND" >> "$OUT/identify_results.txt"
   if [ "$RES" = guesses ]; then
+    if [ "$KIND" = chooser ]; then
+      scrollup(){ adb shell input swipe 540 600 540 2000 300; sleep 1; }; scrollup; scrollup; dump cur
+      XY=$(python3 - "$OUT/cur.xml" <<'PYX'
+import re,sys
+import xml.etree.ElementTree as ET
+for n in ET.parse(sys.argv[1]).getroot().iter("node"):
+    d=(n.get("content-desc") or n.get("text") or "")
+    if "%" in d and "\n" in d and "gclid" not in d:
+        b=re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds",""))
+        if b:
+            l,t,r,bt=map(int,b.groups()); print((l+r)//2,(t+bt)//2); break
+PYX
+)
+      if [ -n "$XY" ]; then set -- $XY; adb shell input tap "$1" "$2"; sleep 3; say "  chooser: tapped the first candidate at ($1,$2)"; capture_scroll ${L}_chosen; verify ${L}_chosen $L 0.6 offCareTitle offCareNote offSecondOpinion saveToGarden
+      else say "  chooser: no candidate card found"; fi
+    fi
     for k in 1 2 3 4 5 6; do dump cur; python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$(key $L saveToGarden)" >/dev/null 2>&1 && break; adb shell input swipe 540 1900 540 700 500; sleep 1; done
     if tap "$(key $L saveToGarden)"; then sleep 9; leave_ad; capture ${L}_saved; verify ${L}_saved $L 0.5 inYourGardenOpen
       [ "$IDX" = 1 ] && { say "  alarms mentioning the app after the first save: $(adb shell dumpsys alarm 2>/dev/null | grep -c "$PKG")"; }
