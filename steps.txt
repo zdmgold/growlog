@@ -1,0 +1,358 @@
+===== download the offline model (English) =====
+model installed after 132s
+model installed: yes
+total 301620
+drwx------ 2 u0_a192 u0_a192      4096 2026-12-03 08:45 .
+drwxrwx--x 3 u0_a192 u0_a192      4096 2026-12-03 08:42 ..
+-rw------- 1 u0_a192 u0_a192 308645666 2026-12-03 08:45 bioclip2_image_int8.onnx
+-rw------- 1 u0_a192 u0_a192      1337 2026-12-03 08:45 installed.json
+-rw------- 1 u0_a192 u0_a192      2296 2026-12-03 08:45 species.json
+-rw------- 1 u0_a192 u0_a192    164352 2026-12-03 08:45 text_embeddings_fp16.bin
+photos available: 5
+===== ar (ar) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_home
+  picked thumbnail at (177,1586): 0_Monstera_deliciosa
+  ar: 0_Monstera_deliciosa -> guesses after 50s
+  result kind: chooser
+    ok      offWhichOne
+    ok      offHealthNote
+    ok      saveToGarden
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_result
+  result screen text: تعرّف || أيّها هو؟ || هذه أقرب النتائج. اضغط على الصحيح. || Tree philodendron | Philodendron bipinnatifidum | 53% || Zebra elephant ear | Alocasia zebrina | 18% || Japanese aralia | Fatsia japonica | 11% || لا تُفحص الصحة دون اتصال. بعد الحفظ، استخدم طبيب النبات على النبتة مع مفتاح ذكاء اصطناعي لفحص الصحة. || حفظ في الحديقة || %3Fgclid%3DEAIaIQobChMIp6jK2-y2mAMVQUbpAh1UeD2eEAEYASAAEgLv7vD_BwE || إعلان تجريبي
+  chooser: tapped the first candidate at (540,1216)
+    ok      offCareTitle
+    ok      offCareNote
+    MISSING offSecondOpinion: 'رأي ثانٍ من الذكاء الاصطناعي'
+    ok      saveToGarden
+    found 3/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_chosen
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_saved
+  alarms mentioning the app after the first save: 6
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_scans
+  overflow lines in ar: 0
+===== he (he) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_home
+  picked thumbnail at (177,1586): 1_Aloe_vera
+  he: 1_Aloe_vera -> guesses after 47s
+  result kind: confident
+    ok      offLooksLikeThis
+    MISSING offSecondOpinion: 'חוות דעת שנייה מ-AI'
+    ok      offHealthNote
+    ok      offCareTitle
+    ok      offCareNote
+    ok      saveToGarden
+    found 5/6 (need 5), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_result
+  result screen text: זיהוי || נראה כמו זה || זוהה בטלפון הזה. בחרו אחר אם זה לא נכון. || Aloe vera | Aloe vera | סביר · 99% || Snake plant | Dracaena trifasciata | 0% || Mother of thousands | Kalanchoe daigremontiana | 0% || נקודות פתיחה לטיפול | להשקות בערך כל 14 ימים | לדשן בערך כל 60 ימים | אור בהיר עקיף | הנחיה כללית. אפשר לשנות אותה בעמוד הצמח. || %3Fgclid%3DEAIaIQobChMI_auyw-22mAMVTGjpAh0tzjFqEAEYASAAEgIgGvD_BwE || מודעת בדיקה
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_scans
+  overflow lines in he: 0
+===== ko (ko) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_home
+  picked thumbnail at (177,1586): 2_Epipremnum_aureum
+  ko: 2_Epipremnum_aureum -> guesses after 51s
+  result kind: chooser
+    ok      offWhichOne
+    ok      offHealthNote
+    ok      saveToGarden
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_result
+  result screen text: 식별 || 어느 것인가요? || 가장 가까운 후보입니다. 맞는 것을 탭하세요. || Pothos | Epipremnum aureum | 60% || Satin pothos | Scindapsus pictus | 7% || Areca palm | Dypsis lutescens | 6% || 건강 상태는 오프라인에서 확인하지 않습니다. 저장한 뒤 AI 키로 식물 화면의 닥터에서 건강 점검을 하세요. || 정원에 저장 || %3Fgclid%3DEAIaIQobChMIhbTfmu62mAMV52XpAh1mrwNaEAEYASAAEgIp1_D_BwE || 테스트 광고
+  chooser: tapped the first candidate at (540,1208)
+    ok      offCareTitle
+    ok      offCareNote
+    MISSING offSecondOpinion: 'AI에게 두 번째 의견 받기'
+    ok      saveToGarden
+    found 3/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_chosen
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_scans
+  overflow lines in ko: 0
+===== zh (zh-CN) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_home
+  picked thumbnail at (177,1586): 3_Zamioculcas_zamiifolia
+  zh: 3_Zamioculcas_zamiifolia -> guesses after 41s
+  result kind: confident
+    ok      offLooksLikeThis
+    MISSING offSecondOpinion: '向 AI 征求第二意见'
+    ok      offHealthNote
+    ok      offCareTitle
+    ok      offCareNote
+    ok      saveToGarden
+    found 5/6 (need 5), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_result
+  result screen text: 识别 || 看起来像这个 || 已在此手机上识别。如果不对，请选择其他的。 || ZZ plant | Zamioculcas zamiifolia | 较有可能 · 100% || Dwarf umbrella tree | Schefflera arboricola | 0% || Flaming Katy | Kalanchoe blossfeldiana | 0% || 养护起点 | 大约每 14 天浇一次水 | 大约每 60 天施一次肥 | 中等光照 | 通用建议。你可以在植物页面修改。 || %3Fgclid%3DEAIaIQobChMImKrege-2mAMVjEvpAh2BYTI7EAEYASAAEgLrKfD_BwE || 测试广告
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_scans
+  overflow lines in zh: 0
+===== ja (ja) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_home
+  picked thumbnail at (177,1586): 4_Ficus_lyrata
+  ja: 4_Ficus_lyrata -> guesses after 41s
+  result kind: confident
+    ok      offLooksLikeThis
+    MISSING offSecondOpinion: 'AIでセカンドオピニオン'
+    ok      offHealthNote
+    ok      offCareTitle
+    ok      offCareNote
+    ok      saveToGarden
+    found 5/6 (need 5), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_result
+  result screen text: 識別 || これに似ています || この端末で識別しました。違う場合は別のものを選んでください。 || Fiddle-leaf fig | Ficus lyrata | 可能性が高い · 98% || Creeping fig | Ficus pumila | 2% || Rubber plant | Ficus elastica | 1% || お世話の目安 | 約7日ごとに水やり | 約30日ごとに施肥 | 明るい間接光 | 一般的な目安です。植物のページで変更できます。 || %3Fgclid%3DEAIaIQobChMIiYOW2O-2mAMVV0XpAh2QrzXlEAEYASAAEgKKw_D_BwE || テスト広告
+  (interstitial showing: closing it)
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_scans
+  overflow lines in ja: 0
+===== de (de) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_home
+  picked thumbnail at (177,1586): 0_Monstera_deliciosa
+  de: 0_Monstera_deliciosa -> guesses after 32s
+  result kind: chooser
+    ok      offWhichOne
+    ok      offHealthNote
+    ok      saveToGarden
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_result
+  result screen text: Erkennen || Welche ist es? || Das sind die nächsten Treffer. Tippe auf den richtigen. || Tree philodendron | Philodendron bipinnatifidum | 53% || Zebra elephant ear | Alocasia zebrina | 18% || Japanese aralia | Fatsia japonica | 11% || Die Gesundheit wird offline nicht geprüft. Nutze nach dem Speichern den Pflanzendoktor an der Pflanze mit einem KI-Schlüssel für einen Gesundheitscheck. || Im Garten speichern || %3Fgclid%3DEAIaIQobChMIvqDrrfC2mAMVLFvpAh3snBNREAEYASAAEgLl4_D_BwE || Testanzeige
+  chooser: tapped the first candidate at (540,1258)
+    ok      offCareTitle
+    ok      offCareNote
+    MISSING offSecondOpinion: 'Zweite Meinung per KI'
+    ok      saveToGarden
+    found 3/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_chosen
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_scans
+  overflow lines in de: 0
+===== hi (hi) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_home
+  picked thumbnail at (177,1586): 1_Aloe_vera
+  hi: 1_Aloe_vera -> guesses after 33s
+  result kind: confident
+    ok      offLooksLikeThis
+    MISSING offSecondOpinion: 'AI से दूसरी राय'
+    ok      offHealthNote
+    ok      offCareTitle
+    ok      offCareNote
+    ok      saveToGarden
+    found 5/6 (need 5), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_result
+  result screen text: पहचानें || यह ऐसा दिखता है || इस फ़ोन पर पहचाना गया। सही न हो तो दूसरा चुनें। || Aloe vera | Aloe vera | संभावित · 99% || Snake plant | Dracaena trifasciata | 0% || Mother of thousands | Kalanchoe daigremontiana | 0% || देखभाल की शुरुआती सलाह | लगभग हर 14 दिन में पानी दें | लगभग हर 60 दिन में खाद दें | तेज़, अप्रत्यक्ष रोशनी | सामान्य सलाह। आप इसे पौधे के पेज पर बदल सकते हैं। || %3Fgclid%3DEAIaIQobChMIiq-fivG2mAMVNnbpAh0HEgnaEAEYASAAEgIui_D_BwE || जाँच विज्ञापन
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_scans
+  overflow lines in hi: 0
+===== fr (fr) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_home
+  picked thumbnail at (177,1586): 2_Epipremnum_aureum
+  fr: 2_Epipremnum_aureum -> guesses after 33s
+  result kind: chooser
+    ok      offWhichOne
+    ok      offHealthNote
+    ok      saveToGarden
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_result
+  result screen text: Identifier || Laquelle est-ce ? || Voici les correspondances les plus proches. Touchez la bonne. || Pothos | Epipremnum aureum | 60% || Satin pothos | Scindapsus pictus | 7% || Areca palm | Dypsis lutescens | 6% || La santé n’est pas vérifiée hors ligne. Après l’enregistrement, utilisez Docteur sur la plante avec une clé IA pour un bilan de santé. || Ajouter au jardin || %3Fgclid%3DEAIaIQobChMIic_h2fG2mAMV03rpAh0aZQM2EAEYASAAEgJKCvD_BwE || Annonce test
+  chooser: tapped the first candidate at (540,1258)
+    ok      offCareTitle
+    ok      offCareNote
+    MISSING offSecondOpinion: 'Second avis de l’IA'
+    ok      saveToGarden
+    found 3/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_chosen
+  (interstitial showing: closing it)
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_scans
+  overflow lines in fr: 0
+===== es (es) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_home
+  picked thumbnail at (177,1586): 3_Zamioculcas_zamiifolia
+  es: 3_Zamioculcas_zamiifolia -> guesses after 34s
+  result kind: confident
+    ok      offLooksLikeThis
+    MISSING offSecondOpinion: 'Segunda opinión con IA'
+    ok      offHealthNote
+    ok      offCareTitle
+    ok      offCareNote
+    ok      saveToGarden
+    found 5/6 (need 5), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_result
+  result screen text: Identificar || Parece esta || Identificada en este teléfono. Elige otra si no es correcta. || ZZ plant | Zamioculcas zamiifolia | Probable · 100% || Dwarf umbrella tree | Schefflera arboricola | 0% || Flaming Katy | Kalanchoe blossfeldiana | 0% || Puntos de partida para los cuidados | Riega cada 14 días aproximadamente | Abona cada 60 días aproximadamente | Luz media | Guía general. Puedes cambiarla en la página de la planta. || %3Fgclid%3DEAIaIQobChMI0Y2fuPK2mAMVIVTpAh0rfTPAEAEYASAAEgKkOPD_BwE || Anuncio de prueba
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_scans
+  overflow lines in es: 0
+===== pt (pt) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_home
+  picked thumbnail at (177,1586): 4_Ficus_lyrata
+  pt: 4_Ficus_lyrata -> guesses after 32s
+  result kind: confident
+    ok      offLooksLikeThis
+    MISSING offSecondOpinion: 'Segunda opinião com IA'
+    ok      offHealthNote
+    ok      offCareTitle
+    ok      offCareNote
+    ok      saveToGarden
+    found 5/6 (need 5), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_result
+  result screen text: Identificar || Parece com esta || Identificada neste celular. Escolha outra se não estiver certa. || Fiddle-leaf fig | Ficus lyrata | Provável · 98% || Creeping fig | Ficus pumila | 2% || Rubber plant | Ficus elastica | 1% || Pontos de partida para os cuidados | Regar a cada 7 dias, aproximadamente | Adubar a cada 30 dias, aproximadamente | Luz forte e indireta | Orientação geral. Você pode alterá-la na página da planta. || %3Fgclid%3DEAIaIQobChMI0_y7iPO2mAMVfXjpAh0tYT30EAEYASAAEgKQ9vD_BwE || Anúncio de teste
+    ok      navHome
+    ok      navGarden
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_saved
+  (app not in front -> relaunching)
+    ok      scansTab
+    ok      scanOnDevice
+    found 2/2 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_scans
+  overflow lines in pt: 0
+overflow lines total: 0
+error lines: 71
+GrowLog-related error lines: 0
+SUMMARY pass=44 fail=0 notfound=0
