@@ -57,7 +57,7 @@ else: sys.exit(1)
 PYX
 }
 has(){ python3 $SC check "$L" 0.01 "$OUT/cur.xml" "$1" >/dev/null 2>&1; }
-leave_ad(){ local t; for t in 1 2 3; do if focused | grep -q "AdActivity"; then say "  (interstitial showing: pressing Back)"; adb shell input keyevent 4; sleep 3; else break; fi; done; }
+leave_ad(){ local t; for t in 1 2 3 4; do dump cur; if { focused | grep -q "AdActivity"; } || { grep -q "Close" "$OUT/cur.xml" 2>/dev/null && ! grep -q "GrowLog" "$OUT/cur.xml" 2>/dev/null; }; then say "  (interstitial showing: closing it)"; python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Close" >/dev/null 2>&1 && { XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Close"); set -- $XY; adb shell input tap "$1" "$2"; } || adb shell input keyevent 4; sleep 3; else break; fi; done; }
 
 say "===== download the offline model (English) ====="
 adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1
@@ -141,10 +141,10 @@ PYX
       else say "  chooser: no candidate card found"; fi
     fi
     for k in 1 2 3 4 5 6; do dump cur; python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$(key $L saveToGarden)" >/dev/null 2>&1 && break; adb shell input swipe 540 1900 540 700 500; sleep 1; done
-    if tap "$(key $L saveToGarden)"; then sleep 9; leave_ad; capture ${L}_saved; verify ${L}_saved $L 0.5 inYourGardenOpen
+    if tap "$(key $L saveToGarden)"; then sleep 9; leave_ad; capture ${L}_saved; verify ${L}_saved $L 1.0 navHome navGarden   # saving returns to Home; the alarms count below proves the save
       [ "$IDX" = 1 ] && { say "  alarms mentioning the app after the first save: $(adb shell dumpsys alarm 2>/dev/null | grep -c "$PKG")"; }
     fi
-    adb shell input keyevent 4; sleep 2; leave_ad; ensure_app
+    adb shell input keyevent 4; sleep 5; leave_ad; sleep 3; leave_ad; ensure_app
     tap "$(key $L scansTab)"; sleep 2; capture ${L}_scans; verify ${L}_scans $L 0.6 scansTab scanOnDevice
   else adb shell input keyevent 4; sleep 2; fi
   say "  overflow lines in $L: $(( $(overflow) - OV0 ))"

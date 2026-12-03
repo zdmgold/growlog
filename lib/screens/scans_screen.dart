@@ -148,14 +148,19 @@ class ScansScreen extends StatelessWidget {
                                   style: AppTypography.latin.copyWith(color: sub),
                                 ),
                               const SizedBox(height: 6),
-                              Row(
+                              // A Wrap, not a Row: in a narrow tile (for example French "Sur ce
+                              // téléphone" next to the date) the date moves to the next line
+                              // instead of overflowing.
+                              Wrap(
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 8,
+                                runSpacing: 4,
                                 children: [
                                   if (s.isOnDevice)
                                     _OnDeviceChip(isDark: isDark)
                                   else
                                     ScanHealthPill(
                                         health: s.health, compact: true),
-                                  const SizedBox(width: 8),
                                   Text(
                                     scanDateLabel(context, s.createdAt),
                                     style: AppTypography.caption.copyWith(color: sub),
