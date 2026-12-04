@@ -106,7 +106,8 @@ adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1
 for p in POST_NOTIFICATIONS CAMERA RECORD_AUDIO; do adb shell pm grant $PKG android.permission.$p >/dev/null 2>&1; done
 adb shell cmd locale set-app-locales $PKG --locales en >/dev/null 2>&1
 launch 24; shot 01_home_nokey
-tap "Add your API key" || say "  home card not found"
+tap "Set up plant identification" || say "  home card not found"; sleep 3; shot 02a_choice_sheet
+tap "Use my own AI key" || say "  own-key choice not found"
 sleep 3; shot 02_connect_list
 tap "Groq" || say "  Groq tile not found"; sleep 2
 tap "Paste your Groq key" || say "  key field not found"; sleep 1
@@ -119,6 +120,7 @@ for k in $(seq 1 40); do sleep 5; dump cur
 done
 shot 04_after_connect; say "connect result: $CONN"; say "  connect screen text: $(screentext "$OUT/cur.xml" | cut -c1-700)"
 adb shell input keyevent 4; sleep 2; shot 05_home_connected
+[ "$CONN" = connected ] || { say "ABORT: the key did not connect, so no cloud scan can run"; say "SUMMARY pass=$PASSES fail=$FAILS notfound=$NOTFOUND"; exit 0; }
 
 mapfile -t PH < <(ls /tmp/photos/*.jpg 2>/dev/null | sort); NP=${#PH[@]}; say "photos available: $NP"
 printf "lang\tphoto\tresult\tseconds\n" > "$OUT/keyed_results.txt"
