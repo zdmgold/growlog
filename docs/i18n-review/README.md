@@ -172,3 +172,26 @@ screen, for the expected localized text (from the ARB files and the symptom over
 The checks only looked for strings that exist as ARB keys; the badge text was never a key. The new leak check evaluates the exact
 expected text, and a generic scan of every captured screen for English phrases in non-Latin languages now finds only the badge text
 (fixed). That scan cannot see English inside Latin-script languages (de/es/fr/pt), which is a limit.
+
+
+### Verification: offline model in every language (run 47067522004 on main c4e04ec)
+Script .github/scripts/emulator_identify.sh. One real model download (English), then each of ar, he, ko, zh, ja, de, hi, fr, es, pt
+identifies a different real Wikimedia Commons plant photo picked from the gallery (EXIF stripped so each is the newest in the picker),
+checks the result screen, taps a candidate when the result is a chooser, saves to the garden, and looks for the entry in the Scans list.
+- RESULT: SUMMARY pass=44 fail=0 notfound=0 (10 Home + 10 result + 4 chooser follow-ups + 10 saved + 10 Scans), overflow lines 0,
+  GrowLog-related error lines 0 (the 71 error lines are the Android accessibility/UiAutomation harness).
+- Model: 309 MB downloaded and installed in 91-132 s (all four files, correct sizes). Identification took 32-51 s per photo on the slow
+  debug emulator (not phone speed).
+- Identification (same behaviour as the earlier English test): Aloe vera 99% (he, hi), ZZ plant 100% (zh, es), Fiddle-leaf fig 98% (ja, pt),
+  Epipremnum aureum shown as the "Which one is it?" chooser (ko, fr), Monstera shown as a chooser whose candidates are Tree philodendron
+  53% and look-alikes, WITHOUT Monstera in the top 3 (ar, de) = the known miss.
+- Saving returns to Home; 6 reminder alarms were scheduled after the first save (inexact alarms, no special permission).
+- The Scans list shows each entry with the "On this phone" tag and the photo.
+- The interstitial test ad appeared twice (after the saves in ja and fr), consistent with the rules (5th task, then every 7 minutes), and
+  was closed by the script.
+- Bug found and FIXED: in the Scans list the tag chip and the date overflowed their row in French (19 px) and German (0.44 px). The row is now
+  a Wrap (date moves to the next line). Seen in the French screenshot, no overflow in the re-run.
+- Seen on screen but NOT a failure: the species common names ("Pothos", "Aloe vera", "Tree philodendron", "Fiddle-leaf fig") are English in
+  every language, because assets/care/care_guide.json has English-only common names. Latin names are universal.
+- Not verified here: tapping Save in the chooser BEFORE choosing a candidate (the first run showed Save doing nothing visible in that state;
+  this run always chose a candidate first); the Doctor (AI health check, needs a key); notifications; Growth after saving; a real phone.

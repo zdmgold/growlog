@@ -32,7 +32,11 @@ Items below stay open until the owner closes them. Nothing here has been done.
 10. Duplicate Hero tags "plant_<id>" (debug FlutterError when a plant page opens; release behaviour unchecked).
 11. A RenderFlex overflow in German (21 px) and French (14 px): screen not yet located.
 12. Care-type verb labels used as nouns ("Regar atrasado"), now visible in the care badge in every language.
-13. Offline model run in every language (model download, gallery photos, result cards, save to garden, Scans history): not done yet.
+13. DONE (run 47067522004): offline model run in every language, 44/44 checks, see docs/i18n-review/README.md.
+14. Common names of the 107 species are English-only in every language (care_guide.json): needs per-language common names (content
+    work) or the Latin name shown first.
+15. Tapping Save in the "Which one is it?" chooser before choosing a candidate: behaviour not verified (first run showed no visible effect).
+16. Doctor (AI health check) and the cloud scan: not exercised in any language until a key is supplied (item 8).
 
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
