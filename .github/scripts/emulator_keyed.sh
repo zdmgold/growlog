@@ -110,13 +110,23 @@ tap "Set up plant identification" || say "  home card not found"; sleep 3; shot 
 tap "Use my own AI key" || say "  own-key choice not found"
 sleep 3; shot 02_connect_list
 tap "Groq" || say "  Groq tile not found"; sleep 2
-tap "Paste your Groq key" || say "  key field not found"; sleep 1
-adb shell input text "$KEYV"; sleep 1; shot 03_key_typed
-tap "Connect"; sleep 3
+dump cur
+XY=$(python3 - "$OUT/cur.xml" <<'PYX'
+import re,sys
+import xml.etree.ElementTree as ET
+for n in ET.parse(sys.argv[1]).getroot().iter("node"):
+    d=(n.get("content-desc") or n.get("text") or "")
+    if d.strip()=="Show key":
+        l,t,r,b=map(int,re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",n.get("bounds")).groups()); print(max(l-260,60),(t+b)//2); break
+PYX
+) || true
+if [ -n "$XY" ]; then set -- $XY; adb shell input tap "$1" "$2"; say "  tapped the key field at ($1,$2)"; else say "  key field position not found"; fi
+sleep 1; adb shell input text "$KEYV"; sleep 1; shot 03_key_typed
+adb shell input keyevent 66; sleep 3   # Enter submits the field, which runs Connect
 CONN=timeout
 for k in $(seq 1 40); do sleep 5; dump cur
-  if grep -q "Connected to Groq" "$OUT/cur.xml" 2>/dev/null; then CONN=connected; break; fi
-  if grep -qiE "not accepted|went wrong|could not|no vision|can.t read" "$OUT/cur.xml" 2>/dev/null; then CONN=problem; break; fi
+  if grep -qE "Connected|Remove key|Disconnect" "$OUT/cur.xml" 2>/dev/null; then CONN=connected; break; fi
+  if grep -qiE "not accepted|went wrong|could not|chat only|cannot read|no model" "$OUT/cur.xml" 2>/dev/null; then CONN=problem; break; fi
 done
 shot 04_after_connect; say "connect result: $CONN"; say "  connect screen text: $(screentext "$OUT/cur.xml" | cut -c1-700)"
 adb shell input keyevent 4; sleep 2; shot 05_home_connected
