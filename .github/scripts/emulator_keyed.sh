@@ -62,7 +62,10 @@ leave_ad(){ local t; for t in 1 2 3 4; do dump cur; if { focused | grep -q "AdAc
 
 # ---- Keyed run: Groq key connected through the Connect AI screen, then cloud scans from the gallery in 10 languages,
 # save to garden, Scans entry, and Doctor on a saved plant. The key comes from the GROQ_TEST_KEY secret and is never printed.
-KEYV="${GROQ_TEST_KEY:-}"; [ -z "$KEYV" ] && { say "NO KEY IN ENV"; exit 1; }
+PROVIDER_TILE="${PROVIDER_TILE:-Groq}"
+if [ "$PROVIDER_TILE" = "Google Gemini" ]; then KEYV="${GEMINI_TEST_KEY:-}"; else KEYV="${GROQ_TEST_KEY:-}"; fi
+[ -z "$KEYV" ] && { say "NO KEY IN ENV"; exit 1; }
+say "provider under test: $PROVIDER_TILE"
 screentext(){ python3 - "$1" <<'PYX'
 import re,sys,html
 v=[html.unescape(x).replace("\n"," | ") for x in re.findall(r'(?:text|content-desc)="([^"]+)"',open(sys.argv[1],encoding="utf8").read()) if x.strip()]
@@ -109,7 +112,7 @@ launch 24; shot 01_home_nokey
 tap "Set up plant identification" || say "  home card not found"; sleep 3; shot 02a_choice_sheet
 tap "Use my own AI key" || say "  own-key choice not found"
 sleep 3; shot 02_connect_list
-tap "Groq" || say "  Groq tile not found"; sleep 2
+tap "$PROVIDER_TILE" || say "  provider tile not found"; sleep 2
 dump cur
 XY=$(python3 - "$OUT/cur.xml" <<'PYX'
 import re,sys
