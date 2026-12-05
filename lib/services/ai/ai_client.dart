@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'ai_providers.dart';
 
@@ -12,6 +13,12 @@ class AiException implements Exception {
 
   @override
   String toString() => message;
+}
+
+/// The answer stopped because the output cap was reached, so it is incomplete.
+class AiTruncatedException extends AiException {
+  const AiTruncatedException()
+      : super('The AI answer was cut off before it finished. Please try again.');
 }
 
 class AiMessage {
@@ -49,15 +56,22 @@ class AiClient {
     Uint8List? image,
     String imageMime = 'image/jpeg',
     int maxTokens = 1000,
+    bool allowTruncated = false,
   }) async {
     switch (provider.format) {
       case ApiFormat.anthropic:
-        return _anthropic(system, messages, image, imageMime, maxTokens);
+        return _anthropic(system, messages, image, imageMime, maxTokens, allowTruncated);
       case ApiFormat.gemini:
-        return _gemini(system, messages, image, imageMime, maxTokens);
+        return _gemini(system, messages, image, imageMime, maxTokens, allowTruncated);
       case ApiFormat.openai:
-        return _openai(system, messages, image, imageMime);
+        return _openai(system, messages, image, imageMime, allowTruncated);
     }
+  }
+
+  /// One line per call so cap sizing comes from measurement. Never includes the key.
+  void _logUsage(String finish, Object? output, Object? thoughts, int? cap) {
+    debugPrint('AI usage provider=${provider.id} model=$model finish=$finish '
+        'output=${output ?? '?'} thoughts=${thoughts ?? '?'} cap=${cap ?? 'none'}');
   }
 
   // ---- Anthropic ----------------------------------------------------------
@@ -68,6 +82,7 @@ class AiClient {
     Uint8List? image,
     String mime,
     int maxTokens,
+    bool allowTruncated,
   ) async {
     final msgs = <Map<String, dynamic>>[];
     for (var i = 0; i < messages.length; i++) {
@@ -107,6 +122,10 @@ class AiClient {
       },
       body,
     );
+    final usage = json['usage'];
+    final stop = json['stop_reason']?.toString() ?? '';
+    _logUsage(stop, usage is Map ? usage['output_tokens'] : null, 0, maxTokens);
+    if (stop == 'max_tokens' && !allowTruncated) throw const AiTruncatedException();
     final content = json['content'];
     if (content is List) {
       final text = content
@@ -128,6 +147,7 @@ class AiClient {
     Uint8List? image,
     String mime,
     int maxTokens,
+    bool allowTruncated,
   ) async {
     final contents = <Map<String, dynamic>>[];
     for (var i = 0; i < messages.length; i++) {
@@ -161,6 +181,13 @@ class AiClient {
       body,
     );
     final candidates = json['candidates'];
+    final um = json['usageMetadata'];
+    final finish = (candidates is List && candidates.isNotEmpty)
+        ? ((candidates.first as Map)['finishReason']?.toString() ?? '')
+        : '';
+    _logUsage(finish, um is Map ? um['candidatesTokenCount'] : null,
+        um is Map ? um['thoughtsTokenCount'] : null, maxTokens);
+    if (finish == 'MAX_TOKENS' && !allowTruncated) throw const AiTruncatedException();
     if (candidates is List && candidates.isNotEmpty) {
       final parts = (candidates.first as Map)['content']?['parts'];
       if (parts is List) {
@@ -190,6 +217,7 @@ class AiClient {
     List<AiMessage> messages,
     Uint8List? image,
     String mime,
+    bool allowTruncated,
   ) async {
     final msgs = <Map<String, dynamic>>[];
     if (system != null && system.isNotEmpty) {
@@ -222,6 +250,14 @@ class AiClient {
       {'model': model, 'messages': msgs},
     );
     final choices = json['choices'];
+    final u = json['usage'];
+    final fin = (choices is List && choices.isNotEmpty)
+        ? ((choices.first as Map)['finish_reason']?.toString() ?? '')
+        : '';
+    final det = u is Map ? u['completion_tokens_details'] : null;
+    _logUsage(fin, u is Map ? u['completion_tokens'] : null,
+        det is Map ? det['reasoning_tokens'] : null, null);
+    if (fin == 'length' && !allowTruncated) throw const AiTruncatedException();
     if (choices is List && choices.isNotEmpty) {
       final content = (choices.first as Map)['message']?['content'];
       if (content is String && content.trim().isNotEmpty) return content.trim();

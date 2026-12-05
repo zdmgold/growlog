@@ -73,6 +73,7 @@ class PaulAIService {
         system: languageName == 'English'
             ? _buildSystemPrompt()
             : '${_buildSystemPrompt()}\nAlways reply in $languageName.',
+        allowTruncated: true,
         messages: [
           for (final m in _memory)
             AiMessage(m.role == 'user' ? 'user' : 'assistant', m.text),

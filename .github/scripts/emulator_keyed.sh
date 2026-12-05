@@ -194,6 +194,24 @@ PYX
   adb shell input keyevent 4; sleep 3; leave_ad; ensure_app; capture_scroll ${L}_d4_plant_after; verify ${L}_d4_plant_after $L 0.4 doctorTitle checkHealth
   sleep 20
 done
+adb logcat -d -s flutter | grep "AI usage" | sed 's/^.*AI usage/AI usage/' > "$OUT/ai_usage.txt"
+say "AI usage lines (one per model call): $(grep -c . "$OUT/ai_usage.txt")"
+python3 - "$OUT/ai_usage.txt" <<'PYX' | while read -r l; do say "  $l"; done
+import re,sys
+rows=[dict(re.findall(r"(\w+)=(\S+)",l)) for l in open(sys.argv[1],encoding="utf8",errors="replace")]
+def num(v):
+    try: return int(v)
+    except: return None
+if not rows: print("no usage lines found")
+else:
+    th=[num(r.get("thoughts")) for r in rows if num(r.get("thoughts")) is not None]
+    out=[num(r.get("output")) for r in rows if num(r.get("output")) is not None]
+    fin={}
+    for r in rows: fin[r.get("finish","?")]=fin.get(r.get("finish","?"),0)+1
+    print("calls=%d finish reasons=%s"%(len(rows),fin))
+    if out: print("output tokens: min=%d max=%d"%(min(out),max(out)))
+    if th: print("thinking tokens: min=%d max=%d avg=%d"%(min(th),max(th),sum(th)//len(th)))
+PYX
 adb logcat -d -s flutter | grep -i -B2 -A40 "overflowed by" | cut -c1-220 > "$OUT/overflow.txt"
 adb logcat -d -s AndroidRuntime:E flutter:E > "$OUT/errors.txt" 2>&1
 say "overflow lines total: $(overflow)"; say "error lines: $(grep -c . "$OUT/errors.txt")"; say "GrowLog-related error lines: $(grep -ciE 'growlog|flutter' "$OUT/errors.txt")"

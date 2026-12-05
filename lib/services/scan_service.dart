@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import '../models/scan_record.dart';
 import 'ai/ai_client.dart';
+import 'ai/ai_providers.dart';
 import 'ai/ai_settings.dart';
 
 /// Identifies a plant and checks its health from one photo.
@@ -57,11 +58,21 @@ PREVENTION:
         'The connected AI model cannot read photos. Connect a different provider or model.',
       );
     }
-    final text = await client.complete(
-      messages: [AiMessage('user', _promptFor(languageName))],
-      image: jpegBytes,
-      maxTokens: 900,
-    );
+    // Thinking models spend part of the cap on reasoning. A cut-off answer is never
+    // shown: it is retried once with a larger cap, then reported as an error.
+    Future<String> ask(int cap) => client.complete(
+          messages: [AiMessage('user', _promptFor(languageName))],
+          image: jpegBytes,
+          maxTokens: cap,
+        );
+    String text;
+    try {
+      text = await ask(3000);
+    } on AiTruncatedException {
+      // OpenAI-style providers get no cap from the app, so a retry would be identical.
+      if (client.provider.format == ApiFormat.openai) rethrow;
+      text = await ask(6000);
+    }
     return parse(text, id: id, imagePath: imagePath, plantId: plantId);
   }
 

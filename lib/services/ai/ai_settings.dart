@@ -90,6 +90,7 @@ class AiSettings extends ChangeNotifier {
           messages: const [AiMessage('user', 'Reply with the single word OK.')],
           image: testImage,
           maxTokens: 512, // thinking models spend output tokens on reasoning; 20 left an empty answer
+          allowTruncated: true,
         );
         working = id;
         vision = true;
@@ -106,6 +107,7 @@ class AiSettings extends ChangeNotifier {
         await AiClient(provider: p, apiKey: key, model: ranked.first).complete(
           messages: const [AiMessage('user', 'Reply with the single word OK.')],
           maxTokens: 512, // thinking models spend output tokens on reasoning; 20 left an empty answer
+          allowTruncated: true,
         );
         working = ranked.first;
       } on AiException catch (e) {
