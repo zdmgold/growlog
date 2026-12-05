@@ -1,0 +1,10 @@
+provider under test: Google Gemini
+===== connect Groq through the Connect AI screen (English) =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  tapped the key field at (459,1477)
+connect result: timeout
+  connect screen text: Back || Connect AI || Scanning and chat use an AI provider you choose. Paste your key and tap Connect. || Your key is stored encrypted on this phone. It is sent only to the provider you pick, never to us. || Choose a provider || Anthropic (Claude) | Pay as you go || OpenAI | Pay as you go || Google Gemini | Free tier available | Free tier available | The AI returned an empty answer. || ••••••••••••••••••••••••••••••••••••••••••••••••••••• || Show key || Paste || Get a key || Connect || xAI (Grok) | Check pricing || Mistral | Check pricing || Groq | Free tier available
+ABORT: the key did not connect, so no cloud scan can run
+SUMMARY pass=0 fail=0 notfound=0
