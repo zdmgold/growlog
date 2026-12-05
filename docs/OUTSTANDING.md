@@ -57,6 +57,25 @@ Items below stay open until the owner closes them. Nothing here has been done.
   instead of using the plant it is checking, so a mismatched photo produces a species headline and health pill.
 - Script bugs left (not app bugs): post-save checks expected Home; Doctor wait looked for the Save button. Fix queued.
 
+### Keyed run result 2 (Google Gemini, run 47568497701 on fdbfa40, 5 Dec 2026)
+- Connect: the first Gemini run (47487817820) failed with "The AI returned an empty answer." The key test allowed 20
+  output tokens, which thinking models spend on reasoning. Raised to 512 (fdbfa40); Gemini then connected with
+  `gemini-flash-latest`. The empty-answer error now carries the finish/block reason. Cause inferred, not confirmed
+  from a log line, because the run did not print the reason.
+- 9 of 10 cloud scans completed (30-189 s each, much slower than Groq's 7-9 s). zh failed twice with "Could not reach
+  the AI service"; ja needed one retry. The message may be hiding a rate limit or server error (unconfirmed).
+- AI text followed the app language in all completed scans (0 English stop words in de/fr/es/pt).
+- Same 5 photos, species result per scan: Gemini exact 7 of 10 (Aloe x2, Epipremnum x2, Ficus lyrata x2, ZZ x1);
+  the two Monstera-labelled photo scans were both "Montanoa bipinnatifida" (a flowering composite), 1 scan errored.
+  Groq exact 3 of 10. Offline BioCLIP 2: 3 exact + 1 correct in a chooser of 5, Monstera missed.
+  The Monstera-labelled Commons photo shows white-flowered composite plants among lobed leaves; Groq and Gemini both
+  named a flowering composite, so its ground truth is ambiguous. Treat it as a bad test photo, not a clean miss.
+- BUG (unfixed): 2 of 9 Gemini results were cut off mid-sentence / mid-name ("Montanoa bipinnatif") and showed no
+  Suggested care or Keep healthy sections (ar, de). Likely cause: scan_service allows 900 output tokens and the
+  thinking model uses part of it. Fix proposed: raise the scan limit.
+- Cloud Save to garden: passed in all 9. Doctor (en): passed, result saved to the plant. Doctor (ar): errored after 68 s.
+- Weak check: the "Scans entry" step only confirms the Scans tab label, not that the new scan is listed.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
