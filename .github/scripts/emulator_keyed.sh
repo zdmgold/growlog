@@ -129,7 +129,7 @@ adb shell input keyevent 66; sleep 3   # Enter submits the field, which runs Con
 CONN=timeout
 for k in $(seq 1 40); do sleep 5; dump cur
   if grep -qE "Connected|Remove key|Disconnect" "$OUT/cur.xml" 2>/dev/null; then CONN=connected; break; fi
-  if grep -qiE "not accepted|went wrong|could not|chat only|cannot read|no model" "$OUT/cur.xml" 2>/dev/null; then CONN=problem; break; fi
+  if grep -qiE "not accepted|went wrong|could not|chat only|cannot read|no model|empty answer|no usable" "$OUT/cur.xml" 2>/dev/null; then CONN=problem; break; fi
 done
 shot 04_after_connect; say "connect result: $CONN"; say "  connect screen text: $(screentext "$OUT/cur.xml" | cut -c1-700)"
 adb shell input keyevent 4; sleep 2; shot 05_home_connected

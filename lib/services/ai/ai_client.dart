@@ -172,7 +172,15 @@ class AiClient {
         if (text.isNotEmpty) return text;
       }
     }
-    throw const AiException('The AI returned an empty answer.');
+    String why = '';
+    if (candidates is List && candidates.isNotEmpty) {
+      why = (candidates.first as Map)['finishReason']?.toString() ?? '';
+    } else {
+      final fb = json['promptFeedback'];
+      if (fb is Map) why = fb['blockReason']?.toString() ?? '';
+    }
+    throw AiException(
+        why.isEmpty ? 'The AI returned an empty answer.' : 'The AI returned an empty answer ($why).');
   }
 
   // ---- OpenAI-style (OpenAI, xAI, Mistral, Groq, OpenRouter, Cerebras) -----
