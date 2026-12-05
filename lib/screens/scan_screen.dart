@@ -96,7 +96,11 @@ class _ScanScreenState extends State<ScanScreen>
       _record = widget.record;
       _phase = _Phase.done;
     } else {
-      _run();
+      // _run reads the app language from the context, which is not allowed inside
+      // initState. Starting after the first frame keeps the scan from failing silently.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _run();
+      });
     }
   }
 
