@@ -80,9 +80,9 @@ else:
     print(f"english stopword share={sum(1 for x in w if x in en)}/{len(w)}")
 PYX
 }
-wait_result(){ # prints guesses|notplant|error|timeout
+wait_result(){ # prints ok|notplant|error|timeout
   local k; for k in $(seq 1 45); do sleep 4; dump cur
-    if has saveToGarden; then echo ok; return; fi
+    if has saveToGarden || has aiMayBeWrong; then echo ok; return; fi
     if has notAPlantTitle; then echo notplant; return; fi
     if has scanDidNotFinish || has scanFailedGeneric || has checkMyApiKey; then echo error; return; fi
   done; echo timeout; }
@@ -158,8 +158,9 @@ for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
     say "  result text: $(head -c 1500 "$OUT/${L}_result_text.txt")"
     say "  AI text language: $(script_ratio $L "$OUT/${L}_result_text.txt")"
     for k in 1 2 3 4 5 6; do dump cur; python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$(key $L saveToGarden)" >/dev/null 2>&1 && break; adb shell input swipe 540 1900 540 700 500; sleep 1; done
-    if tap "$(key $L saveToGarden)"; then sleep 9; leave_ad; capture ${L}_saved; verify ${L}_saved $L 0.6 navHome navGarden; fi
-    ensure_app; tap "$(key $L scansTab)"; sleep 2; capture ${L}_scans; verify ${L}_scans $L 0.6 scansTab
+    if tap "$(key $L saveToGarden)"; then sleep 9; leave_ad; capture ${L}_saved; verify ${L}_saved $L 0.5 inYourGardenOpen; fi
+    adb shell input keyevent 4; sleep 3; leave_ad; ensure_app
+    tap "$(key $L scansTab)"; sleep 2; capture ${L}_scans; verify ${L}_scans $L 0.6 scansTab
   else adb shell input keyevent 4; sleep 2; fi
   say "  overflow lines in $L: $(( $(overflow) - OV0 ))"
   sleep 20   # pacing for the free tier

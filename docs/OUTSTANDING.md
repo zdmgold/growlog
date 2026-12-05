@@ -38,6 +38,25 @@ Items below stay open until the owner closes them. Nothing here has been done.
 15. Tapping Save in the "Which one is it?" chooser before choosing a candidate: behaviour not verified (first run showed no visible effect).
 16. Doctor (AI health check) and the cloud scan: not exercised in any language until a key is supplied (item 8).
 
+### Keyed run result (Groq, run 47475258839 on 9cf4b82, 5 Dec 2026)
+- Connect AI: Groq connected through the screen; the app picked `qwen/qwen3.8-27b` as its vision model.
+- BUG FOUND AND FIXED (9cf4b82): the cloud scan never started in any language. `ScanScreen._run` read the app
+  language from the context inside `initState`, which threw before its `try`, so the screen stayed on "analyzing".
+  It came in with the AI-text-in-app-language change (dac9e44, 14 Oct) and went unseen because no run had used the
+  cloud scan since. After the fix all 10 languages scanned in 7-9 s.
+- AI text follows the app language in all 10 languages (script share for ar/he/hi/ja/ko/zh; 0 English stop words in
+  de/fr/es/pt). Defects seen: Hindi common name for Aloe vera contains Cyrillic letters ("अलो верा"); care intervals
+  vary a lot between scans (watering "every day" for one plant, "every 35 days" for another).
+- Accuracy, same 5 Commons photos as the offline run (Groq, one scan per language, 10 scans):
+  exact species 3/10 (ZZ plant x2, Aloe vera x1), genus only 2/10 (Aloe arborescens, Ficus), wrong 5/10 (Monstera ->
+  Conoclinum grande and Erigeron strigosus; Epipremnum -> banana x2; Ficus lyrata -> Canarium album).
+  Offline BioCLIP 2 on the same photos: Aloe 99%, ZZ 100%, Ficus lyrata 98% correct; Epipremnum correct on top of a
+  chooser; Monstera missed. Small, optimistic sample: 5 photos, one model, one run. Not a benchmark.
+- Cloud Save to garden works but stays on the result ("In your garden - Open"); the offline path returns to Home.
+- Doctor works (screenshot: result saved to the existing plant). Doctor re-identifies a species from the photo
+  instead of using the plant it is checking, so a mismatched photo produces a species headline and health pill.
+- Script bugs left (not app bugs): post-save checks expected Home; Doctor wait looked for the Save button. Fix queued.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
