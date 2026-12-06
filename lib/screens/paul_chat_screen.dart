@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import '../models/plant_model.dart';
 import '../providers/plant_provider.dart';
+import '../services/ai/ai_client.dart';
 import '../services/ai/ai_settings.dart';
 import '../services/paul_ai_service.dart';
 import '../l10n/l10n_ext.dart';
@@ -79,7 +80,15 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     });
     _scrollToBottom();
 
-    final response = await _aiService.sendMessage(text);
+    String response;
+    try {
+      response = await _aiService.sendMessage(text);
+    } on AiException catch (e) {
+      if (!mounted) return;
+      response = e.kind == AiErrorKind.noKey
+          ? context.l10n.paulNeedsConnection
+          : context.l10n.paulCouldNotAnswer(e.localized(context.l10n));
+    }
     if (!mounted) return;
     setState(() {
       _messages.add(ChatMessage(role: 'model', text: response));

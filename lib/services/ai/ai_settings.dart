@@ -69,13 +69,13 @@ class AiSettings extends ChangeNotifier {
     void Function(String status)? onStatus,
   }) async {
     final key = rawKey.trim();
-    if (key.isEmpty) throw const AiException('Paste your key first.');
+    if (key.isEmpty) throw const AiException('Paste your key first.', kind: AiErrorKind.pasteKey);
 
     onStatus?.call('Checking your key…');
     final models = await AiClient.listModels(p, key);
     final ranked = rankModels(p, models);
     if (ranked.isEmpty) {
-      throw const AiException('This key has no usable models.');
+      throw const AiException('This key has no usable models.', kind: AiErrorKind.noModels);
     }
 
     final testImage = _testJpeg();

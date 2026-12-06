@@ -4,10 +4,30 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'ai_providers.dart';
 
+/// What went wrong, so screens can show a message in the app language.
+enum AiErrorKind {
+  noKey,
+  noVision,
+  pasteKey,
+  noModels,
+  keyRejected,
+  quota,
+  busy,
+  network,
+  empty,
+  cutOff,
+  other,
+}
+
 class AiException implements Exception {
+  /// English text for logs and tests. Screens show a localized message for [kind].
   final String message;
   final int? status;
-  const AiException(this.message, {this.status});
+  final AiErrorKind kind;
+
+  /// The provider's own wording, kept for the log only.
+  final String? detail;
+  const AiException(this.message, {this.status, this.kind = AiErrorKind.other, this.detail});
 
   bool get isAuth => status == 401 || status == 403;
 
@@ -133,7 +153,7 @@ class AiClient {
           .trim();
       if (text.isNotEmpty) return text;
     }
-    throw const AiException('The AI returned an empty answer.');
+    throw const AiException('The AI returned an empty answer.', kind: AiErrorKind.empty);
   }
 
   // ---- Gemini -------------------------------------------------------------
@@ -203,7 +223,9 @@ class AiClient {
       if (fb is Map) why = fb['blockReason']?.toString() ?? '';
     }
     throw AiException(
-        why.isEmpty ? 'The AI returned an empty answer.' : 'The AI returned an empty answer ($why).');
+        why.isEmpty ? 'The AI returned an empty answer.' : 'The AI returned an empty answer ($why).',
+        kind: AiErrorKind.empty,
+        detail: why);
   }
 
   // ---- OpenAI-style (OpenAI, xAI, Mistral, Groq, OpenRouter, Cerebras) -----
@@ -265,7 +287,7 @@ class AiClient {
         if (text.isNotEmpty) return text;
       }
     }
-    throw const AiException('The AI returned an empty answer.');
+    throw const AiException('The AI returned an empty answer.', kind: AiErrorKind.empty);
   }
 
   // ---- Shared HTTP ----------------------------------------------------------
@@ -359,6 +381,7 @@ class AiHttp {
     } catch (_) {
       throw const AiException(
         'Could not reach the AI service. Check your internet connection.',
+        kind: AiErrorKind.network,
       );
     }
     Map<String, dynamic> json = {};
@@ -372,16 +395,22 @@ class AiHttp {
     switch (res.statusCode) {
       case 401:
       case 403:
+        debugPrint('AI error status=${res.statusCode} detail=$detail');
         throw AiException('That key was not accepted. $detail'.trim(),
-            status: res.statusCode);
+            status: res.statusCode, kind: AiErrorKind.keyRejected, detail: detail);
       case 429:
+        debugPrint('AI error status=429 detail=$detail');
         throw AiException(
             'Rate limit or quota reached for this key. $detail'.trim(),
-            status: 429);
+            status: 429, kind: AiErrorKind.quota, detail: detail);
       default:
+        debugPrint('AI error status=${res.statusCode} detail=$detail');
+        const busy = {500, 502, 503, 504, 529};
         throw AiException(
           detail.isEmpty ? 'The AI service returned an error (${res.statusCode}).' : detail,
           status: res.statusCode,
+          kind: busy.contains(res.statusCode) ? AiErrorKind.busy : AiErrorKind.other,
+          detail: detail,
         );
     }
   }

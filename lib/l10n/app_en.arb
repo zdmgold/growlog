@@ -726,6 +726,31 @@
   "aiMayBeWrong": "AI guidance can be wrong. For a serious problem, check with a local nursery.",
   "scanDetailsMissing": "Some details didn't arrive.",
   "getDetails": "Get details",
+  "aiErrKeyRejected": "That key was not accepted. Check it and try again.",
+  "aiErrQuota": "This key has reached its limit. Wait a while, or use another provider.",
+  "aiErrBusy": "The AI service is busy right now. Please try again in a moment.",
+  "aiErrNetwork": "Could not reach the AI service. Check your internet connection.",
+  "aiErrEmpty": "The AI sent back an empty answer. Please try again.",
+  "aiErrOther": "The AI service returned an error ({code}).",
+  "@aiErrOther": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "aiErrNoVision": "The connected AI model cannot read photos. Connect a different provider or model.",
+  "aiErrPasteKey": "Paste your key first.",
+  "aiErrNoModels": "This key has no usable models.",
+  "aiErrCutOff": "The AI answer was cut off before it named the plant and its health. Please try again.",
+  "paulCouldNotAnswer": "I could not answer: {reason}",
+  "@paulCouldNotAnswer": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "severityLabel": "Severity: {level}",
   "@severityLabel": {
     "placeholders": {

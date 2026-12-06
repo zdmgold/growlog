@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import '../models/care_log_model.dart';
+import '../services/ai/ai_client.dart';
 import 'app_localizations.dart';
 
 /// Short access to the generated translations: `context.l10n.navHome`.
@@ -51,5 +52,36 @@ String appLanguageName(BuildContext c) {
       return 'Hebrew';
     default:
       return 'English';
+  }
+}
+
+/// The message for an AI failure, in the app language. The provider's own wording is
+/// never shown; it only goes to the log.
+extension AiExceptionL10n on AiException {
+  String localized(AppLocalizations l) {
+    switch (kind) {
+      case AiErrorKind.noKey:
+        return l.addApiKeyToScan;
+      case AiErrorKind.noVision:
+        return l.aiErrNoVision;
+      case AiErrorKind.pasteKey:
+        return l.aiErrPasteKey;
+      case AiErrorKind.noModels:
+        return l.aiErrNoModels;
+      case AiErrorKind.keyRejected:
+        return l.aiErrKeyRejected;
+      case AiErrorKind.quota:
+        return l.aiErrQuota;
+      case AiErrorKind.busy:
+        return l.aiErrBusy;
+      case AiErrorKind.network:
+        return l.aiErrNetwork;
+      case AiErrorKind.empty:
+        return l.aiErrEmpty;
+      case AiErrorKind.cutOff:
+        return l.aiErrCutOff;
+      case AiErrorKind.other:
+        return l.aiErrOther(status?.toString() ?? '?');
+    }
   }
 }

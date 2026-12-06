@@ -51,11 +51,12 @@ PREVENTION:
     final settings = AiSettings.instance;
     final client = settings.client;
     if (client == null) {
-      throw const AiException('Add your API key first to scan plants.');
+      throw const AiException('Add your API key first to scan plants.', kind: AiErrorKind.noKey);
     }
     if (!settings.supportsVision) {
       throw const AiException(
         'The connected AI model cannot read photos. Connect a different provider or model.',
+        kind: AiErrorKind.noVision,
       );
     }
     // Thinking models spend part of the cap on reasoning. If the answer is still cut off,
@@ -74,6 +75,7 @@ PREVENTION:
             !RegExp(r'HEALTH\s*:', caseSensitive: false).hasMatch(raw))) {
       throw const AiException(
         'The AI answer was cut off before it named the plant and its health. Try again.',
+        kind: AiErrorKind.cutOff,
       );
     }
     return rec;

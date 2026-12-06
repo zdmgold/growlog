@@ -65,7 +65,7 @@ class PaulAIService {
   Future<String> sendMessage(String userMessage) async {
     final client = AiSettings.instance.client;
     if (client == null) {
-      return 'Add your API key to chat with me. Tap the key card on the home screen.';
+      throw const AiException('No AI key connected.', kind: AiErrorKind.noKey);
     }
     _memory.add(ChatMessage(role: 'user', text: userMessage));
     try {
@@ -82,7 +82,7 @@ class PaulAIService {
       return reply;
     } on AiException catch (e) {
       _memory.removeLast();
-      return 'I could not answer: ${e.message}';
+      rethrow;
     }
   }
 }

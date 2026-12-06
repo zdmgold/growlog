@@ -87,7 +87,7 @@ class _AiSetupScreenState extends State<AiSetupScreen> {
       setState(() {
         _busy = false;
         _status = '';
-        _error = e.message;
+        _error = e.localized(context.l10n);
       });
     } catch (_) {
       if (!mounted) return;

@@ -159,7 +159,7 @@ class _ScanScreenState extends State<ScanScreen>
       if (!mounted) return;
       setState(() {
         _phase = _Phase.error;
-        _error = e.message;
+        _error = e.localized(context.l10n);
         _authError = e.isAuth;
       });
     } catch (e) {
