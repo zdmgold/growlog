@@ -38,7 +38,7 @@ class AiClient {
   final String apiKey;
   final String model;
 
-  const AiClient({
+  AiClient({
     required this.provider,
     required this.apiKey,
     required this.model,
