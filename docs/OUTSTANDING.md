@@ -76,6 +76,23 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Cloud Save to garden: passed in all 9. Doctor (en): passed, result saved to the plant. Doctor (ar): errored after 68 s.
 - Weak check: the "Scans entry" step only confirms the Scans tab label, not that the new scan is listed.
 
+### Gemini usage measurement and cut-off handling (run 47604646264 on 2032bb3; code 69d99c0, 6 Dec 2026)
+- Measured on `gemini-flash-latest` (6 logged calls, all finish=STOP): the Connect test used 46 thinking tokens against its
+  old 20-token cap, which explains the empty-answer failure. The 5 scans used 439-787 thinking tokens (avg 620) and
+  210-253 output tokens, 650-1,040 in total. The old 900 cap would have cut 2 of the 5 (787+240, 751+250), matching the
+  2 truncated results seen earlier. With the 3000 cap there were no cut-offs in 5 of 5. Sample is small.
+- The run's key failure in the run before it was the emulator dropping characters (13 of 53), not the key.
+- Free-tier limits: 5 of 10 scans errored with "Rate limit or quota reached for this key" and the two Doctor scans errored
+  within 8 s; two scans needed a retry after "This model is currently experiencing high demand". Doctor with Gemini is
+  therefore still unverified in this run. The provider's raw English error text is shown in every UI language (open).
+- Result accuracy this run: Aloe vera, Epipremnum aureum and Ficus lyrata correct; the Monstera-labelled photo again named
+  Montanoa bipinnatifida with "high confidence" (photo ambiguous).
+- Change (69d99c0): scan cap 3000; a cut-off answer is no longer an error. The client flags truncation, the scan drops the
+  last unfinished line, keeps the result, and shows "Some details didn't arrive" with a "Get details" button (11 languages,
+  machine drafts). An error is shown only if the plant or its health is missing. The automatic 6000 retry is removed. A
+  scan already saved to the garden keeps its record when "Get details" re-asks. Unit tests cover the drop-last-line
+  rule and the incomplete flag (108 tests). Not seen on a screen: a cut-off cannot be forced in a run.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
