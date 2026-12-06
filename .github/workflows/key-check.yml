@@ -1,0 +1,15 @@
+name: Key Check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Google whether the stored Gemini key is valid (prints status only, never the key)
+        env:
+          K: ${{ secrets.GEMINI_TEST_KEY }}
+        run: |
+          code=$(curl -s -o /tmp/b.json -w "%{http_code}" "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1" -H "x-goog-api-key: $K")
+          echo "HTTP $code"
+          python3 -c "import json;d=json.load(open('/tmp/b.json'));e=d.get('error',{});print('error status:',e.get('status'),'| reason:',[x.get('reason') for x in e.get('details',[]) if isinstance(x,dict)]) if e else print('models returned:',len(d.get('models',[])))"
+          echo "key length: ${#K}"
