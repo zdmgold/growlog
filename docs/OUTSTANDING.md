@@ -93,6 +93,16 @@ Items below stay open until the owner closes them. Nothing here has been done.
   scan already saved to the garden keeps its record when "Get details" re-asks. Unit tests cover the drop-last-line
   rule and the incomplete flag (108 tests). Not seen on a screen: a cut-off cannot be forced in a run.
 
+### AI error messages in the app language (9f0b186, 6 Dec 2026)
+- Provider errors used to show the provider's raw English text in every UI language (seen in the Gemini run: "This model is
+  currently experiencing high demand", "Rate limit or quota reached ..."). Errors now carry a kind (key rejected, quota,
+  busy, network, empty answer, cut off, no key, no vision, no models, other with status). The scan, Connect AI and Paul screens
+  show a localized message; the provider's wording only goes to the log ("AI error status=... detail=...").
+- 11 new strings in 11 languages (machine drafts, native review still needed). Paul no longer returns English strings
+  ("I could not answer", "Add your API key to chat") and uses the existing localized no-connection text.
+- Compile check on 9f0b186: 111 tests passed (3 new: status mapping, raw wording not shown, every kind non-empty in 11 languages).
+- Not seen on a screen yet. The Gemini keyed run on 9f0b186 should show a localized quota or busy message if the free tier is hit.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
