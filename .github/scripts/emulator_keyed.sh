@@ -124,7 +124,19 @@ for n in ET.parse(sys.argv[1]).getroot().iter("node"):
 PYX
 ) || true
 if [ -n "$XY" ]; then set -- $XY; adb shell input tap "$1" "$2"; say "  tapped the key field at ($1,$2)"; else say "  key field position not found"; fi
-sleep 1; adb shell input text "$KEYV"; sleep 1; shot 03_key_typed
+type_key(){ # types the key in small chunks and checks how many characters the field really holds
+  local n=${#KEYV} t i got k
+  for t in 1 2 3 4; do
+    adb shell input keyevent KEYCODE_MOVE_END
+    for k in $(seq 1 70); do echo "input keyevent 67"; done | adb shell >/dev/null 2>&1
+    i=0; while [ $i -lt $n ]; do adb shell input text "${KEYV:$i:6}"; sleep 0.6; i=$((i+6)); done
+    sleep 1; dump cur
+    got=$(python3 -c "import re,sys;t=open(sys.argv[1],encoding='utf8').read();m=re.findall('\u2022+',t);print(max((len(x) for x in m),default=0))" "$OUT/cur.xml")
+    say "  key typed: $got of $n characters (attempt $t)"
+    [ "$got" = "$n" ] && return 0
+  done; return 1; }
+sleep 1; type_key || say "  WARNING: the field never held the whole key"
+shot 03_key_typed
 adb shell input keyevent 66; sleep 3   # Enter submits the field, which runs Connect
 CONN=timeout
 for k in $(seq 1 40); do sleep 5; dump cur
