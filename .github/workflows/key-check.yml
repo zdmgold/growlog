@@ -13,3 +13,4 @@ jobs:
           echo "HTTP $code"
           python3 -c "import json;d=json.load(open('/tmp/b.json'));e=d.get('error',{});print('error status:',e.get('status'),'| reason:',[x.get('reason') for x in e.get('details',[]) if isinstance(x,dict)]) if e else print('models returned:',len(d.get('models',[])))"
           echo "key length: ${#K}"
+          [ "$code" = "200" ] || { echo "KEY REJECTED"; exit 1; }
