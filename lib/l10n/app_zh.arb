@@ -222,6 +222,8 @@
   "whatToDo": "怎么做",
   "keepHealthy": "保持健康",
   "aiMayBeWrong": "AI 建议可能有误。若问题严重，请咨询当地花木店。",
+  "scanDetailsMissing": "部分详情未能获取。",
+  "getDetails": "获取详情",
   "severityLabel": "严重程度：{level}",
   "severityNone": "无",
   "severityLow": "低",

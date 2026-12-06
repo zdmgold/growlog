@@ -222,6 +222,8 @@
   "whatToDo": "מה לעשות",
   "keepHealthy": "לשמור עליו בריא",
   "aiMayBeWrong": "הנחיות ה-AI עלולות להיות שגויות. לבעיה חמורה, פנו למשתלה מקומית.",
+  "scanDetailsMissing": "חלק מהפרטים לא התקבלו.",
+  "getDetails": "קבלו את הפרטים",
   "severityLabel": "חומרה: {level}",
   "severityNone": "אין",
   "severityLow": "נמוכה",

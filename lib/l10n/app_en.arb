@@ -724,6 +724,8 @@
   "whatToDo": "What to do",
   "keepHealthy": "Keep it healthy",
   "aiMayBeWrong": "AI guidance can be wrong. For a serious problem, check with a local nursery.",
+  "scanDetailsMissing": "Some details didn't arrive.",
+  "getDetails": "Get details",
   "severityLabel": "Severity: {level}",
   "@severityLabel": {
     "placeholders": {

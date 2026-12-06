@@ -89,4 +89,25 @@ PREVENTION:
     ]);
     expect(watered.nextWaterDate, DateTime(2026, 1, 12));
   });
+
+  test('a cut-off answer keeps what arrived and is flagged incomplete', () {
+    const cut = 'IS_PLANT: yes\nSPECIES: Aloe vera\nLATIN: Aloe vera\nCONFIDENCE: High\n'
+        'HEALTH: Healthy\nISSUE: None\nSEVERITY: None\n'
+        'SUMMARY: A healthy succulent in full sun. The tips show a bronze';
+    final kept = ScanService.dropUnfinishedLine(cut);
+    expect(kept.contains('bronze'), isFalse);
+    expect(kept.contains('SEVERITY: None'), isTrue);
+    final r = ScanService.parse(kept, id: 'x', imagePath: '/tmp/x.jpg', incomplete: true);
+    expect(r.incomplete, isTrue);
+    expect(r.commonName, 'Aloe vera');
+    expect(r.latinName, 'Aloe vera');
+    expect(r.health, ScanHealth.healthy);
+    expect(r.waterDays, isNull);
+    expect(r.prevention, isEmpty);
+  });
+
+  test('dropUnfinishedLine leaves a single line alone and a complete parse is not incomplete', () {
+    expect(ScanService.dropUnfinishedLine('SPECIES: Aloe'), 'SPECIES: Aloe');
+    expect(parse('IS_PLANT: yes\nSPECIES: Aloe\nHEALTH: Healthy').incomplete, isFalse);
+  });
 }

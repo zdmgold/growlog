@@ -222,6 +222,8 @@
   "whatToDo": "해야 할 일",
   "keepHealthy": "건강하게 키우기",
   "aiMayBeWrong": "AI 조언은 틀릴 수 있습니다. 심각한 문제는 가까운 화원에 문의하세요.",
+  "scanDetailsMissing": "일부 세부 정보를 받지 못했습니다.",
+  "getDetails": "세부 정보 받기",
   "severityLabel": "심각도: {level}",
   "severityNone": "없음",
   "severityLow": "낮음",

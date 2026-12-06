@@ -222,6 +222,8 @@
   "whatToDo": "Que faire",
   "keepHealthy": "La garder en bonne santé",
   "aiMayBeWrong": "Les conseils de l’IA peuvent être erronés. Pour un problème grave, consultez une pépinière locale.",
+  "scanDetailsMissing": "Certains détails ne sont pas arrivés.",
+  "getDetails": "Obtenir les détails",
   "severityLabel": "Gravité : {level}",
   "severityNone": "Aucune",
   "severityLow": "Faible",

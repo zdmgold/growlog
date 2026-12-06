@@ -134,7 +134,7 @@ class _ScanScreenState extends State<ScanScreen>
       if (rec.isPlant) {
         await ScanStore.instance.add(rec);
         final plant = widget.plant;
-        if (plant != null) {
+        if (plant != null && !rec.incomplete) {
           final photoPath = '${dir.path}/plant_${const Uuid().v4()}.jpg';
           await File(stored).copy(photoPath);
           await widget.plantProvider.addPhoto(
@@ -170,6 +170,16 @@ class _ScanScreenState extends State<ScanScreen>
         _error = context.l10n.scanFailedGeneric;
       });
     }
+  }
+
+  /// Asks again after a cut-off answer; the incomplete scan is removed so it is not listed twice.
+  Future<void> _getDetails() async {
+    final old = _record;
+    setState(() => _phase = _Phase.analyzing);
+    // A scan already saved to the garden keeps its record.
+    if (old != null && old.savedPlantId == null) await ScanStore.instance.delete(old);
+    if (!mounted) return;
+    await _run();
   }
 
   Future<void> _saveToGarden() async {
@@ -620,6 +630,23 @@ class _ScanScreenState extends State<ScanScreen>
                         title: context.l10n.keepHealthy,
                         steps: r.prevention,
                         isDark: isDark,
+                      ),
+                    ],
+                    if (r.incomplete) ...[
+                      const SizedBox(height: AppSpacing.lg),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              context.l10n.scanDetailsMissing,
+                              style: AppTypography.caption.copyWith(color: sub),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: _getDetails,
+                            child: Text(context.l10n.getDetails),
+                          ),
+                        ],
                       ),
                     ],
                     const SizedBox(height: AppSpacing.lg),

@@ -222,6 +222,8 @@
   "whatToDo": "क्या करें",
   "keepHealthy": "इसे स्वस्थ रखें",
   "aiMayBeWrong": "AI की सलाह गलत हो सकती है। गंभीर समस्या हो तो स्थानीय नर्सरी से पूछें।",
+  "scanDetailsMissing": "कुछ विवरण नहीं आ पाए।",
+  "getDetails": "विवरण पाएँ",
   "severityLabel": "गंभीरता: {level}",
   "severityNone": "कोई नहीं",
   "severityLow": "कम",

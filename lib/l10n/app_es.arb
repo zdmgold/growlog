@@ -222,6 +222,8 @@
   "whatToDo": "Qué hacer",
   "keepHealthy": "Mantenla sana",
   "aiMayBeWrong": "La guía de la IA puede equivocarse. Ante un problema grave, consulta con un vivero local.",
+  "scanDetailsMissing": "Faltan algunos detalles.",
+  "getDetails": "Obtener detalles",
   "severityLabel": "Gravedad: {level}",
   "severityNone": "Ninguna",
   "severityLow": "Baja",

@@ -222,6 +222,8 @@
   "whatToDo": "対処法",
   "keepHealthy": "健康を保つには",
   "aiMayBeWrong": "AIのアドバイスは誤っている場合があります。深刻な問題は近くの園芸店に相談してください。",
+  "scanDetailsMissing": "一部の詳細が届きませんでした。",
+  "getDetails": "詳細を取得",
   "severityLabel": "重症度：{level}",
   "severityNone": "なし",
   "severityLow": "低",

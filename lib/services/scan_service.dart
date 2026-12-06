@@ -58,22 +58,32 @@ PREVENTION:
         'The connected AI model cannot read photos. Connect a different provider or model.',
       );
     }
-    // Thinking models spend part of the cap on reasoning. A cut-off answer is never
-    // shown: it is retried once with a larger cap, then reported as an error.
-    Future<String> ask(int cap) => client.complete(
-          messages: [AiMessage('user', _promptFor(languageName))],
-          image: jpegBytes,
-          maxTokens: cap,
-        );
-    String text;
-    try {
-      text = await ask(3000);
-    } on AiTruncatedException {
-      // OpenAI-style providers get no cap from the app, so a retry would be identical.
-      if (client.provider.format == ApiFormat.openai) rethrow;
-      text = await ask(6000);
+    // Thinking models spend part of the cap on reasoning. If the answer is still cut off,
+    // keep what arrived (without its last, possibly unfinished line) and flag it.
+    final text = await client.complete(
+      messages: [AiMessage('user', _promptFor(languageName))],
+      image: jpegBytes,
+      maxTokens: 3000,
+    );
+    final cut = client.lastWasTruncated;
+    final raw = cut ? dropUnfinishedLine(text) : text;
+    final rec = parse(raw, id: id, imagePath: imagePath, plantId: plantId, incomplete: cut);
+    if (cut &&
+        (!rec.isPlant ||
+            rec.commonName == 'Unknown plant' ||
+            !RegExp(r'HEALTH\s*:', caseSensitive: false).hasMatch(raw))) {
+      throw const AiException(
+        'The AI answer was cut off before it named the plant and its health. Try again.',
+      );
     }
-    return parse(text, id: id, imagePath: imagePath, plantId: plantId);
+    return rec;
+  }
+
+  /// Removes the last non-empty line, which is the one a cut-off answer ends in.
+  static String dropUnfinishedLine(String text) {
+    final lines = text.trimRight().split('\n');
+    if (lines.length > 1) lines.removeLast();
+    return lines.join('\n');
   }
 
   static int? _days(String v, int min, int max) {
@@ -107,6 +117,7 @@ PREVENTION:
     required String id,
     required String imagePath,
     String? plantId,
+    bool incomplete = false,
   }) {
     final values = <String, String>{};
     final treatment = <String>[];
@@ -175,6 +186,7 @@ PREVENTION:
       light: _clean(values['LIGHT'] ?? '').isEmpty
           ? null
           : _clean(values['LIGHT'] ?? ''),
+      incomplete: incomplete,
     );
   }
 }

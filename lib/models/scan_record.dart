@@ -28,6 +28,9 @@ class ScanRecord {
   /// Offline top guesses as 'species|probability|cosine' lines, best first.
   final List<String> candidates;
 
+  /// True when the AI answer was cut off and the later fields are missing. Not stored.
+  final bool incomplete;
+
   const ScanRecord({
     required this.id,
     this.plantId,
@@ -49,6 +52,7 @@ class ScanRecord {
     this.savedPlantId,
     this.source = 'ai',
     this.candidates = const [],
+    this.incomplete = false,
   });
 
   bool get hasIssue => issue.trim().isNotEmpty;
@@ -76,6 +80,7 @@ class ScanRecord {
       savedPlantId: savedPlantId ?? this.savedPlantId,
       source: source,
       candidates: candidates,
+      incomplete: incomplete,
     );
   }
 

@@ -15,12 +15,6 @@ class AiException implements Exception {
   String toString() => message;
 }
 
-/// The answer stopped because the output cap was reached, so it is incomplete.
-class AiTruncatedException extends AiException {
-  const AiTruncatedException()
-      : super('The AI answer was cut off before it finished. Please try again.');
-}
-
 class AiMessage {
   /// 'user' or 'assistant'.
   final String role;
@@ -56,19 +50,23 @@ class AiClient {
     Uint8List? image,
     String imageMime = 'image/jpeg',
     int maxTokens = 1000,
-    bool allowTruncated = false,
   }) async {
+    lastWasTruncated = false;
     switch (provider.format) {
       case ApiFormat.anthropic:
-        return _anthropic(system, messages, image, imageMime, maxTokens, allowTruncated);
+        return _anthropic(system, messages, image, imageMime, maxTokens);
       case ApiFormat.gemini:
-        return _gemini(system, messages, image, imageMime, maxTokens, allowTruncated);
+        return _gemini(system, messages, image, imageMime, maxTokens);
       case ApiFormat.openai:
-        return _openai(system, messages, image, imageMime, allowTruncated);
+        return _openai(system, messages, image, imageMime);
     }
   }
 
   /// One line per call so cap sizing comes from measurement. Never includes the key.
+  /// True when the last answer stopped because the output cap was reached, so the text
+  /// may end mid-sentence. Callers decide what to do with the partial text.
+  bool lastWasTruncated = false;
+
   void _logUsage(String finish, Object? output, Object? thoughts, int? cap) {
     debugPrint('AI usage provider=${provider.id} model=$model finish=$finish '
         'output=${output ?? '?'} thoughts=${thoughts ?? '?'} cap=${cap ?? 'none'}');
@@ -82,7 +80,6 @@ class AiClient {
     Uint8List? image,
     String mime,
     int maxTokens,
-    bool allowTruncated,
   ) async {
     final msgs = <Map<String, dynamic>>[];
     for (var i = 0; i < messages.length; i++) {
@@ -125,7 +122,7 @@ class AiClient {
     final usage = json['usage'];
     final stop = json['stop_reason']?.toString() ?? '';
     _logUsage(stop, usage is Map ? usage['output_tokens'] : null, 0, maxTokens);
-    if (stop == 'max_tokens' && !allowTruncated) throw const AiTruncatedException();
+    lastWasTruncated = stop == 'max_tokens';
     final content = json['content'];
     if (content is List) {
       final text = content
@@ -147,7 +144,6 @@ class AiClient {
     Uint8List? image,
     String mime,
     int maxTokens,
-    bool allowTruncated,
   ) async {
     final contents = <Map<String, dynamic>>[];
     for (var i = 0; i < messages.length; i++) {
@@ -187,7 +183,7 @@ class AiClient {
         : '';
     _logUsage(finish, um is Map ? um['candidatesTokenCount'] : null,
         um is Map ? um['thoughtsTokenCount'] : null, maxTokens);
-    if (finish == 'MAX_TOKENS' && !allowTruncated) throw const AiTruncatedException();
+    lastWasTruncated = finish == 'MAX_TOKENS';
     if (candidates is List && candidates.isNotEmpty) {
       final parts = (candidates.first as Map)['content']?['parts'];
       if (parts is List) {
@@ -217,7 +213,6 @@ class AiClient {
     List<AiMessage> messages,
     Uint8List? image,
     String mime,
-    bool allowTruncated,
   ) async {
     final msgs = <Map<String, dynamic>>[];
     if (system != null && system.isNotEmpty) {
@@ -257,7 +252,7 @@ class AiClient {
     final det = u is Map ? u['completion_tokens_details'] : null;
     _logUsage(fin, u is Map ? u['completion_tokens'] : null,
         det is Map ? det['reasoning_tokens'] : null, null);
-    if (fin == 'length' && !allowTruncated) throw const AiTruncatedException();
+    lastWasTruncated = fin == 'length';
     if (choices is List && choices.isNotEmpty) {
       final content = (choices.first as Map)['message']?['content'];
       if (content is String && content.trim().isNotEmpty) return content.trim();

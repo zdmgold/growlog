@@ -222,6 +222,8 @@
   "whatToDo": "ما الذي يجب فعله",
   "keepHealthy": "حافظ على صحتها",
   "aiMayBeWrong": "قد تكون توجيهات الذكاء الاصطناعي خاطئة. في حال وجود مشكلة خطيرة، استشر مشتلًا محليًا.",
+  "scanDetailsMissing": "لم تصل بعض التفاصيل.",
+  "getDetails": "احصل على التفاصيل",
   "severityLabel": "الخطورة: {level}",
   "severityNone": "لا يوجد",
   "severityLow": "منخفضة",

@@ -222,6 +222,8 @@
   "whatToDo": "O que fazer",
   "keepHealthy": "Mantenha-a saudável",
   "aiMayBeWrong": "A orientação da IA pode estar errada. Em caso de problema grave, consulte um viveiro local.",
+  "scanDetailsMissing": "Alguns detalhes não chegaram.",
+  "getDetails": "Obter detalhes",
   "severityLabel": "Gravidade: {level}",
   "severityNone": "Nenhuma",
   "severityLow": "Baixa",

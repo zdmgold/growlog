@@ -222,6 +222,8 @@
   "whatToDo": "Was zu tun ist",
   "keepHealthy": "Gesund halten",
   "aiMayBeWrong": "KI-Hinweise können falsch sein. Bei einem ernsten Problem frage eine lokale Gärtnerei.",
+  "scanDetailsMissing": "Einige Details fehlen.",
+  "getDetails": "Details abrufen",
   "severityLabel": "Schweregrad: {level}",
   "severityNone": "Keine",
   "severityLow": "Niedrig",
