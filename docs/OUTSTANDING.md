@@ -110,6 +110,23 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Compile check on 9f0b186: 111 tests passed (3 new: status mapping, raw wording not shown, every kind non-empty in 11 languages).
 - Not seen on a screen yet. The Gemini keyed run on 9f0b186 should show a localized quota or busy message if the free tier is hit.
 
+### Keyed run result 3 (Groq, run 47762722386 on 7e577a2, 7 Dec 2026)
+- SUMMARY pass=44 fail=0 notfound=0. Key typed 56 of 56, Connect OK (`qwen/qwen3.8-27b`). All 10 cloud scans completed (8-17 s; fr 68 s
+  after one rate-limit answer). Save to garden ("In your garden - Open"), the Scans tab, Doctor (en, ar) and the Doctor history on the
+  plant all passed. 0 overflow lines, 0 GrowLog error lines, key not found in any report file.
+- First real-run sighting of a localized provider error: the French scan showed "Cette clé a atteint sa limite. Patientez un peu ou
+  utilisez un autre fournisseur." (Groq rate limit), and "Réessayer" worked after 45 s.
+- Usage: 13 calls, all finish=stop, 2-320 output tokens, no cap sent (OpenAI-style). Groq reported no reasoning-token count.
+- Species (12 scans incl. 2 Doctor): exact Latin name 5 (Aloe vera x3, Zamioculcas x2); wrong 7 (Monstera-labelled photo -> three different
+  composites, Epipremnum -> Musa x2, Ficus lyrata -> Ficus elastica x2). Several wrong answers were labelled "high confidence" (e.g.
+  Musa for the Epipremnum photo), so the confidence label is not reliable. The es result named ZZ plant's common name "Lirio de paz"
+  (peace lily). Small sample, one run.
+- Defects seen: Korean text contains a stray Chinese fragment ("状态的인"); pt Latin name field holds "Ficus elastica 'Decora' or similar
+  ornamental variety"; Hindi result lacked the "Keep healthy" heading in the checked screens (unclear if cut off by scrolling).
+- Doctor shows a species from the photo, not the plant being checked (Doctor en on a saved plant named a different species).
+- Compile check d3a7e47 (includes the multi-provider change): 120 tests passed. The multi-provider screen (Active/Saved, Use this,
+  Remove key) has unit tests only; no emulator run has shown it yet.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
