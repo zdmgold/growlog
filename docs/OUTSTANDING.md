@@ -26,6 +26,13 @@ Items below stay open until the owner closes them. Nothing here has been done.
    - failures, time per scan, free-tier rate limits.
    Doctor (the AI health check) cannot be verified until the key run.
 
+## Onboarding (owner decision, 7 Dec 2026)
+17. First-run onboarding slides and a "Replay onboarding" row in Settings: NOT in the app (checked in the code and history on
+    7 Dec: no onboarding screen, no first-run flag; a new user lands on Home with the "Scan a plant" card and the "Set up plant
+    identification" card). Owner's view: the app is straightforward and a user should understand it immediately, so nothing is
+    being built now. Kept here as an open item to revisit after real users or testers try it. If it is ever built: 3 slides
+    ending in the offline-model / own-key choice, and a replay row in Settings, drafted for review first.
+
 ## Found by the seeded screens run (details in docs/i18n-review/README.md)
 9. Still-English text in code: plant reminder notifications and the notification channel (needs a locale without a BuildContext),
    Paul's no-key reply, "Unknown plant", the saved photo notes "First scan" / "Photo update". Needs new keys in 11 languages.
