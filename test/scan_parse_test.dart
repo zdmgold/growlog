@@ -110,4 +110,28 @@ PREVENTION:
     expect(ScanService.dropUnfinishedLine('SPECIES: Aloe'), 'SPECIES: Aloe');
     expect(parse('IS_PLANT: yes\nSPECIES: Aloe\nHEALTH: Healthy').incomplete, isFalse);
   });
+
+  test('Latin name keeps only the scientific name', () {
+    expect(ScanService.latinOnly("Ficus elastica 'Decora' or similar ornamental variety"), "Ficus elastica 'Decora'");
+    expect(ScanService.latinOnly('Aloe vera (Aloe barbadensis)'), 'Aloe vera');
+    expect(ScanService.latinOnly('Monstera deliciosa'), 'Monstera deliciosa');
+    expect(parse('IS_PLANT: yes\nSPECIES: Rubber plant\nLATIN: Ficus elastica or Ficus robusta\nHEALTH: Healthy').latinName,
+        'Ficus elastica');
+  });
+
+  test('the Doctor prompt names the saved plant; a plain scan prompt does not', () {
+    final doctor = ScanService.promptFor('English', plantName: 'Kitchen aloe', plantSpecies: 'Aloe vera');
+    expect(doctor.contains('"Kitchen aloe"'), isTrue);
+    expect(doctor.contains('species: Aloe vera'), isTrue);
+    expect(doctor.contains('health check'), isTrue);
+    expect(ScanService.promptFor('English').contains('health check'), isFalse);
+    expect(ScanService.promptFor('English', plantName: '  ').contains('health check'), isFalse);
+  });
+
+  test('a translated prompt asks for one language only', () {
+    final p = ScanService.promptFor('Korean');
+    expect(p.contains('Write only in Korean'), isTrue);
+    expect(p.contains('do not mix in words from other languages'), isTrue);
+    expect(ScanService.promptFor('English').contains('do not mix'), isFalse);
+  });
 }

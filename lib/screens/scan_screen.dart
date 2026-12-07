@@ -130,6 +130,8 @@ class _ScanScreenState extends State<ScanScreen>
         imagePath: stored,
         plantId: widget.plant?.id,
         languageName: languageName,
+        plantName: widget.plant?.name,
+        plantSpecies: widget.plant?.species,
       );
       if (rec.isPlant) {
         await ScanStore.instance.add(rec);

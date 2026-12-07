@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import '../models/scan_record.dart';
 import 'ai/ai_client.dart';
 import 'ai/ai_providers.dart';
@@ -15,7 +16,7 @@ Respond in this EXACT format, one item per line:
 
 IS_PLANT: yes
 SPECIES: [common name]
-LATIN: [scientific name]
+LATIN: [scientific name only, in Latin, no other words]
 CONFIDENCE: [High / Medium / Low]
 HEALTH: [Healthy / Watch / Needs attention]
 ISSUE: [the main problem, or None]
@@ -34,12 +35,36 @@ PREVENTION:
 
   /// The base prompt plus a language rule. Field names and the fixed-choice
   /// values stay English so the answer can be parsed.
-  static String _promptFor(String languageName) => languageName == 'English'
-      ? _prompt
-      : '$_prompt\nWrite the values of SPECIES, SUMMARY, ISSUE and every '
-          'TREATMENT and PREVENTION item in $languageName. Keep the field '
-          'names and the values of IS_PLANT, CONFIDENCE, HEALTH, SEVERITY and '
-          'LIGHT exactly as shown above, in English.';
+  ///
+  /// For a health check on a saved plant, [plantName] and [plantSpecies] tell the AI which
+  /// plant it is, so it judges that plant's health instead of guessing a species again.
+  @visibleForTesting
+  static String promptFor(String languageName, {String? plantName, String? plantSpecies}) {
+    final b = StringBuffer(_prompt);
+    if (languageName != 'English') {
+      b.write('\nWrite the values of SPECIES, SUMMARY, ISSUE and every '
+          'TREATMENT and PREVENTION item in $languageName. Write only in '
+          '$languageName and do not mix in words from other languages or scripts. '
+          'Keep the field names and the values of IS_PLANT, CONFIDENCE, HEALTH, '
+          'SEVERITY and LIGHT exactly as shown above, in English.');
+    }
+    final name = plantName?.trim() ?? '';
+    if (name.isNotEmpty) {
+      final sp = plantSpecies?.trim() ?? '';
+      b.write('\nThis is a health check of the person\'s own plant, saved as "$name"'
+          '${sp.isEmpty ? '' : ' (species: $sp)'}. Use exactly that name for SPECIES'
+          '${sp.isEmpty ? '' : ' and that species for LATIN'}, and judge only how healthy '
+          'it looks. If the photo clearly shows a different kind of plant, say so in SUMMARY.');
+    }
+    return b.toString();
+  }
+
+  /// Keeps only the scientific name: drops "(...)" notes and anything after "or" / "and".
+  static String latinOnly(String value) {
+    var s = value.replaceAll(RegExp(r'\([^)]*\)'), ' ');
+    s = s.split(RegExp(r'\s+(?:or|and|and/or)\s+', caseSensitive: false)).first;
+    return s.replaceAll(RegExp(r'\s+'), ' ').trim();
+  }
 
   static Future<ScanRecord> analyze(
     Uint8List jpegBytes, {
@@ -47,6 +72,8 @@ PREVENTION:
     required String imagePath,
     String? plantId,
     String languageName = 'English',
+    String? plantName,
+    String? plantSpecies,
   }) async {
     final settings = AiSettings.instance;
     final client = settings.client;
@@ -62,7 +89,12 @@ PREVENTION:
     // Thinking models spend part of the cap on reasoning. If the answer is still cut off,
     // keep what arrived (without its last, possibly unfinished line) and flag it.
     final text = await client.complete(
-      messages: [AiMessage('user', _promptFor(languageName))],
+      messages: [
+        AiMessage(
+          'user',
+          promptFor(languageName, plantName: plantName, plantSpecies: plantSpecies),
+        ),
+      ],
       image: jpegBytes,
       maxTokens: 3000,
     );
@@ -160,7 +192,7 @@ PREVENTION:
 
     final isPlant = !(values['IS_PLANT'] ?? 'yes').toLowerCase().startsWith('n');
     final name = _clean(values['SPECIES'] ?? '');
-    final latin = _clean(values['LATIN'] ?? '');
+    final latin = latinOnly(_clean(values['LATIN'] ?? ''));
     final issue = _clean(values['ISSUE'] ?? '');
     final health = _health(values['HEALTH'] ?? 'healthy');
 
