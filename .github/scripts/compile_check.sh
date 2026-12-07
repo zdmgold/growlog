@@ -37,7 +37,20 @@ if [ $RC -ne 0 ]; then FAIL=1; fi
 sec "unit tests"
 if [ -d test ]; then
   flutter test > /tmp/test.log 2>&1; RC=$?
-  tail -n 40 /tmp/test.log >> "$R"; echo "exit=$RC" >> "$R"
+  tail -n 40 /tmp/test.log >> "$R"
+  if [ $RC -ne 0 ]; then
+    echo "----- failing test details -----" >> "$R"
+    python3 - >> "$R" <<'PYX'
+import re
+L = open('/tmp/test.log', encoding='utf8', errors='replace').read().split('\n')
+shown = 0
+for i, l in enumerate(L):
+    if re.search(r'EXCEPTION CAUGHT|Test failed|\[E\]', l):
+        print('\n'.join(x[:220] for x in L[max(0, i - 1):i + 22])); print('...'); shown += 1
+        if shown >= 6: break
+PYX
+  fi
+  echo "exit=$RC" >> "$R"
   if [ $RC -ne 0 ]; then FAIL=1; fi
 else
   echo "no test/ directory - skipped" >> "$R"
