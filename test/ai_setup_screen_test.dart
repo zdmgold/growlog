@@ -81,6 +81,7 @@ void main() {
     await open(tester);
     await tester.tap(find.widgetWithText(TextButton, 'Remove key'));
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
     expect(s.provider, isNull);
     expect(s.hasSavedKey(a.id), isTrue);
     expect(find.text('Active'), findsNothing);

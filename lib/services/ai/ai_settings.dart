@@ -212,6 +212,7 @@ class AiSettings extends ChangeNotifier {
   ) async {
     _saved[p.id] = _SavedProvider(key, model: model, vision: vision, candidates: candidates);
     _providerId = p.id;
+    notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_kProvider, p.id);
@@ -237,6 +238,7 @@ class AiSettings extends ChangeNotifier {
     final s = _saved[id];
     if (s == null || (s.model?.isEmpty ?? true)) return false;
     _providerId = id;
+    notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_kProvider, id);
@@ -264,6 +266,7 @@ class AiSettings extends ChangeNotifier {
     final s = id == null ? null : _saved[id];
     if (id == null || s == null) return;
     s.model = model;
+    notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_kModel(id), model);
@@ -279,6 +282,7 @@ class AiSettings extends ChangeNotifier {
     final wasActive = _providerId == id;
     _saved.remove(id);
     if (wasActive) _providerId = null;
+    notifyListeners(); // the screen updates at once; storage is cleaned up below
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove(_kModel(id));
