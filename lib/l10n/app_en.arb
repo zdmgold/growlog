@@ -751,6 +751,9 @@
       }
     }
   },
+  "aiActive": "Active",
+  "aiSaved": "Saved",
+  "useThisProvider": "Use this",
   "severityLabel": "Severity: {level}",
   "@severityLabel": {
     "placeholders": {

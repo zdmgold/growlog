@@ -58,9 +58,13 @@ class _AiSetupScreenState extends State<AiSetupScreen> {
     }
   }
 
-  Future<void> _connect() async {
-    final p = _selected;
-    if (p == null || _busy) return;
+  void _onStatus(String s) {
+    if (mounted) setState(() => _status = s);
+  }
+
+  /// Runs a connect action with the busy state and a localized error.
+  Future<void> _guard(Future<void> Function() action, {bool clearKey = false}) async {
+    if (_busy) return;
     FocusScope.of(context).unfocus();
     HapticFeedback.mediumImpact();
     setState(() {
@@ -69,15 +73,9 @@ class _AiSetupScreenState extends State<AiSetupScreen> {
       _status = context.l10n.aiStarting;
     });
     try {
-      await _settings.connect(
-        p,
-        _keyController.text,
-        onStatus: (s) {
-          if (mounted) setState(() => _status = s);
-        },
-      );
+      await action();
       if (!mounted) return;
-      _keyController.clear();
+      if (clearKey) _keyController.clear();
       setState(() {
         _busy = false;
         _status = '';
@@ -97,6 +95,32 @@ class _AiSetupScreenState extends State<AiSetupScreen> {
         _error = context.l10n.somethingWentWrong;
       });
     }
+  }
+
+  Future<void> _connect() async {
+    final p = _selected;
+    if (p == null) return;
+    await _guard(() => _settings.connect(p, _keyController.text, onStatus: _onStatus),
+        clearKey: true);
+  }
+
+  /// Switches to a provider whose key is already saved. No test call when its model is known.
+  Future<void> _useSaved(AiProvider p) async {
+    if (_busy) return;
+    if (await _settings.useProvider(p.id)) {
+      if (mounted) setState(() => _error = null);
+      return;
+    }
+    await _guard(() => _settings.connectSaved(p, onStatus: _onStatus));
+  }
+
+  Future<void> _removeSaved(AiProvider p) async {
+    await _settings.removeKey(p.id);
+    if (!mounted) return;
+    setState(() {
+      _error = null;
+      if (_selected?.id == p.id) _selected = null;
+    });
   }
 
   Future<void> _disconnect() async {
@@ -159,19 +183,75 @@ class _AiSetupScreenState extends State<AiSetupScreen> {
                     provider: p,
                     isDark: isDark,
                     selected: _selected?.id == p.id,
-                    connected:
-                        _settings.isConfigured && _settings.provider?.id == p.id,
+                    status: _settings.isActive(p.id)
+                        ? _TileStatus.active
+                        : (_settings.hasSavedKey(p.id) ? _TileStatus.saved : _TileStatus.none),
                     onTap: () => setState(() {
                       _selected = p;
                       _error = null;
                     }),
-                    child: _selected?.id == p.id ? _keyForm(p, isDark) : null,
+                    child: _selected?.id != p.id
+                        ? null
+                        : (_settings.isActive(p.id)
+                            ? null
+                            : (_settings.hasSavedKey(p.id)
+                                ? _savedActions(p, isDark)
+                                : _keyForm(p, isDark))),
                   ),
                 ),
             ],
           );
         },
       ),
+    );
+  }
+
+  Widget _savedActions(AiProvider p, bool isDark) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: AppSpacing.md),
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: Text(
+              _error!,
+              style: AppTypography.footnote.copyWith(
+                color: isDark ? AppColors.errorDark : AppColors.error,
+              ),
+            ),
+          ),
+        SizedBox(
+          width: double.infinity,
+          height: 52,
+          child: ElevatedButton(
+            onPressed: _busy ? null : () => _useSaved(p),
+            child: _busy
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2.5),
+                      ),
+                      const SizedBox(width: 12),
+                      Flexible(
+                        child: Text(_status, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  )
+                : Text(context.l10n.useThisProvider),
+          ),
+        ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            onPressed: _busy ? null : () => _removeSaved(p),
+            child: Text(context.l10n.removeKey),
+          ),
+        ),
+      ],
     );
   }
 
@@ -383,11 +463,13 @@ class _ConnectedCard extends StatelessWidget {
   }
 }
 
+enum _TileStatus { none, saved, active }
+
 class _ProviderTile extends StatelessWidget {
   final AiProvider provider;
   final bool isDark;
   final bool selected;
-  final bool connected;
+  final _TileStatus status;
   final VoidCallback onTap;
   final Widget? child;
 
@@ -395,7 +477,7 @@ class _ProviderTile extends StatelessWidget {
     required this.provider,
     required this.isDark,
     required this.selected,
-    required this.connected,
+    required this.status,
     required this.onTap,
     this.child,
   });
@@ -451,8 +533,11 @@ class _ProviderTile extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (connected)
-                    Text(context.l10n.connectedLabel,
+                  if (status != _TileStatus.none)
+                    Text(
+                        status == _TileStatus.active
+                            ? context.l10n.aiActive
+                            : context.l10n.aiSaved,
                         style: AppTypography.caption.copyWith(color: accent)),
                 ],
               ),

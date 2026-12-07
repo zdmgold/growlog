@@ -17,45 +17,108 @@ class ConnectResult {
   });
 }
 
-/// The user's chosen provider, key and model. Keys live in encrypted storage
+/// Where API keys are kept. The real store is the phone's encrypted storage.
+abstract class AiKeyStore {
+  Future<String?> read(String providerId);
+  Future<void> write(String providerId, String key);
+  Future<void> delete(String providerId);
+}
+
+class SecureAiKeyStore implements AiKeyStore {
+  static const _secure = FlutterSecureStorage();
+  @override
+  Future<String?> read(String id) => _secure.read(key: 'ai_key_$id');
+  @override
+  Future<void> write(String id, String key) => _secure.write(key: 'ai_key_$id', value: key);
+  @override
+  Future<void> delete(String id) => _secure.delete(key: 'ai_key_$id');
+}
+
+@visibleForTesting
+class MemoryAiKeyStore implements AiKeyStore {
+  final Map<String, String> data = {};
+  @override
+  Future<String?> read(String id) async => data[id];
+  @override
+  Future<void> write(String id, String key) async => data[id] = key;
+  @override
+  Future<void> delete(String id) async => data.remove(id);
+}
+
+/// One saved provider: its key and what the connect test found for it.
+class _SavedProvider {
+  final String key;
+  String? model;
+  bool vision;
+  List<String> candidates;
+  _SavedProvider(this.key, {this.model, this.vision = false, this.candidates = const []});
+}
+
+/// The user's providers and keys. Every connected provider stays saved, with its own key,
+/// model, vision flag and model list; one of them is active. Keys live in encrypted storage
 /// on the phone and are only ever sent to the provider they belong to.
 class AiSettings extends ChangeNotifier {
-  AiSettings._();
-  static final AiSettings instance = AiSettings._();
+  AiSettings._(this._store);
+  static final AiSettings instance = AiSettings._(SecureAiKeyStore());
 
-  static const _secure = FlutterSecureStorage();
+  @visibleForTesting
+  AiSettings.test(AiKeyStore store) : _store = store;
+
+  final AiKeyStore _store;
+
   static const _kProvider = 'ai_provider';
-  static const _kModel = 'ai_model';
-  static const _kVision = 'ai_vision';
+  // Older versions kept a single model and vision flag for the active provider.
+  static const _kLegacyModel = 'ai_model';
+  static const _kLegacyVision = 'ai_vision';
+  static String _kModel(String id) => 'ai_model_$id';
+  static String _kVision(String id) => 'ai_vision_$id';
+  static String _kCandidates(String id) => 'ai_cands_$id';
 
+  final Map<String, _SavedProvider> _saved = {};
   String? _providerId;
-  String? _model;
-  bool _vision = false;
-  String? _key;
-  List<String> _candidates = const [];
+
+  _SavedProvider? get _active => _providerId == null ? null : _saved[_providerId];
 
   AiProvider? get provider => providerById(_providerId);
-  String? get model => _model;
-  bool get supportsVision => _vision;
-  List<String> get candidates => _candidates;
-  bool get isConfigured =>
-      provider != null && (_key?.isNotEmpty ?? false) && (_model?.isNotEmpty ?? false);
+  String? get model => _active?.model;
+  bool get supportsVision => _active?.vision ?? false;
+  List<String> get candidates => _active?.candidates ?? const [];
+  bool get isConfigured {
+    final a = _active;
+    return provider != null && a != null && a.key.isNotEmpty && (a.model?.isNotEmpty ?? false);
+  }
+
+  /// A key is stored for this provider, active or not.
+  bool hasSavedKey(String id) => _saved.containsKey(id);
+
+  /// This provider is the one in use.
+  bool isActive(String id) => _providerId == id && isConfigured;
 
   AiClient? get client {
     final p = provider;
-    if (!isConfigured || p == null) return null;
-    return AiClient(provider: p, apiKey: _key!, model: _model!);
+    final a = _active;
+    if (!isConfigured || p == null || a == null) return null;
+    return AiClient(provider: p, apiKey: a.key, model: a.model!);
   }
 
   Future<void> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      _providerId = prefs.getString(_kProvider);
-      _model = prefs.getString(_kModel);
-      _vision = prefs.getBool(_kVision) ?? false;
-      if (_providerId != null) {
-        _key = await _secure.read(key: 'ai_key_$_providerId');
+      final activeId = prefs.getString(_kProvider);
+      _saved.clear();
+      for (final p in aiProviders) {
+        final key = await _store.read(p.id);
+        if (key == null || key.isEmpty) continue;
+        final legacy = p.id == activeId;
+        _saved[p.id] = _SavedProvider(
+          key,
+          model: prefs.getString(_kModel(p.id)) ?? (legacy ? prefs.getString(_kLegacyModel) : null),
+          vision: prefs.getBool(_kVision(p.id)) ??
+              (legacy ? (prefs.getBool(_kLegacyVision) ?? false) : false),
+          candidates: prefs.getStringList(_kCandidates(p.id)) ?? const [],
+        );
       }
+      _providerId = (activeId != null && _saved.containsKey(activeId)) ? activeId : null;
     } catch (e) {
       debugPrint('AiSettings.load error: $e');
     }
@@ -147,51 +210,96 @@ class AiSettings extends ChangeNotifier {
     bool vision,
     List<String> candidates,
   ) async {
+    _saved[p.id] = _SavedProvider(key, model: model, vision: vision, candidates: candidates);
     _providerId = p.id;
-    _key = key;
-    _model = model;
-    _vision = vision;
-    _candidates = candidates;
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_kProvider, p.id);
-      await prefs.setString(_kModel, model);
-      await prefs.setBool(_kVision, vision);
-      await _secure.write(key: 'ai_key_${p.id}', value: key);
+      await prefs.setString(_kModel(p.id), model);
+      await prefs.setBool(_kVision(p.id), vision);
+      await prefs.setStringList(_kCandidates(p.id), candidates);
+      await _store.write(p.id, key);
     } catch (e) {
       debugPrint('AiSettings._save error: $e');
     }
     notifyListeners();
   }
 
-  Future<void> selectModel(String model) async {
-    _model = model;
+  @visibleForTesting
+  Future<void> saveForTest(
+          AiProvider p, String key, String model, bool vision, List<String> candidates) =>
+      _save(p, key, model, vision, candidates);
+
+  /// Makes a saved provider the active one with its stored model. No test call is made, so no
+  /// requests are spent. Returns false when the key is saved but its model was never recorded
+  /// (kept by an older version); use [connectSaved] for that.
+  Future<bool> useProvider(String id) async {
+    final s = _saved[id];
+    if (s == null || (s.model?.isEmpty ?? true)) return false;
+    _providerId = id;
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_kModel, model);
+      await prefs.setString(_kProvider, id);
+    } catch (e) {
+      debugPrint('AiSettings.useProvider error: $e');
+    }
+    notifyListeners();
+    return true;
+  }
+
+  /// Runs the key test with an already saved key, so it need not be pasted again.
+  Future<ConnectResult> connectSaved(
+    AiProvider p, {
+    void Function(String status)? onStatus,
+  }) {
+    final s = _saved[p.id];
+    if (s == null) {
+      throw const AiException('Paste your key first.', kind: AiErrorKind.pasteKey);
+    }
+    return connect(p, s.key, onStatus: onStatus);
+  }
+
+  Future<void> selectModel(String model) async {
+    final id = _providerId;
+    final s = id == null ? null : _saved[id];
+    if (id == null || s == null) return;
+    s.model = model;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_kModel(id), model);
     } catch (e) {
       debugPrint('AiSettings.selectModel error: $e');
     }
     notifyListeners();
   }
 
-  Future<void> disconnect() async {
-    final id = _providerId;
-    _providerId = null;
-    _key = null;
-    _model = null;
-    _vision = false;
-    _candidates = const [];
+  /// Deletes one provider's key and what was stored for it. If it was the active one, no
+  /// provider is active afterwards; the app never switches to another on its own.
+  Future<void> removeKey(String id) async {
+    final wasActive = _providerId == id;
+    _saved.remove(id);
+    if (wasActive) _providerId = null;
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(_kProvider);
-      await prefs.remove(_kModel);
-      await prefs.remove(_kVision);
-      if (id != null) await _secure.delete(key: 'ai_key_$id');
+      await prefs.remove(_kModel(id));
+      await prefs.remove(_kVision(id));
+      await prefs.remove(_kCandidates(id));
+      if (wasActive) {
+        await prefs.remove(_kProvider);
+        await prefs.remove(_kLegacyModel);
+        await prefs.remove(_kLegacyVision);
+      }
+      await _store.delete(id);
     } catch (e) {
-      debugPrint('AiSettings.disconnect error: $e');
+      debugPrint('AiSettings.removeKey error: $e');
     }
     notifyListeners();
+  }
+
+  /// Removes the active provider's key.
+  Future<void> disconnect() async {
+    final id = _providerId;
+    if (id != null) await removeKey(id);
   }
 
   static Uint8List _testJpeg() {
