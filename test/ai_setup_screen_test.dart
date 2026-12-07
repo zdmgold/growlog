@@ -69,7 +69,8 @@ void main() {
     await open(tester);
     await tester.tap(find.text(a.name));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Remove key').first);
+    // The first Remove key is the active provider's card at the top; the saved provider's is below it.
+    await tester.tap(find.widgetWithText(TextButton, 'Remove key').last);
     await tester.pumpAndSettle();
     expect(s.hasSavedKey(a.id), isFalse);
     expect(s.hasSavedKey(b.id), isTrue);
