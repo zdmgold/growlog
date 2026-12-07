@@ -138,11 +138,19 @@ type_key(){ # types the key in small chunks and checks how many characters the f
 sleep 1; type_key || say "  WARNING: the field never held the whole key"
 shot 03_key_typed
 adb shell input keyevent 66; sleep 3   # Enter submits the field, which runs Connect
-CONN=timeout
-for k in $(seq 1 40); do sleep 5; dump cur
-  if grep -qE "Connected|Remove key|Disconnect" "$OUT/cur.xml" 2>/dev/null; then CONN=connected; break; fi
-  if grep -qiE "not accepted|went wrong|could not|chat only|cannot read|no model|empty answer|no usable" "$OUT/cur.xml" 2>/dev/null; then CONN=problem; break; fi
+for ATTEMPT in 1 2 3; do
+  CONN=timeout
+  for k in $(seq 1 40); do sleep 5; dump cur
+    if grep -qE "Connected|Remove key|Disconnect" "$OUT/cur.xml" 2>/dev/null; then CONN=connected; break; fi
+    if grep -qiE "not accepted|went wrong|could not|chat only|cannot read|no model|empty answer|no usable" "$OUT/cur.xml" 2>/dev/null; then CONN=problem; break; fi
+  done
+  [ "$CONN" = connected ] && break
+  if grep -q "Could not reach the AI service" "$OUT/cur.xml" 2>/dev/null && [ $ATTEMPT -lt 3 ]; then
+    say "  connect attempt $ATTEMPT: could not reach the AI service, waiting 45 s and pressing Connect again"
+    shot 04_attempt_$ATTEMPT; sleep 45; adb shell input keyevent 66; sleep 3
+  else break; fi
 done
+adb logcat -d -s flutter | grep -E "AI network error|AI error" | sed 's/^.*AI /AI /' | cut -c1-300 | while read -r l; do say "  log: $l"; done
 shot 04_after_connect; say "connect result: $CONN"; say "  connect screen text: $(screentext "$OUT/cur.xml" | cut -c1-700)"
 adb shell input keyevent 4; sleep 2; shot 05_home_connected
 [ "$CONN" = connected ] || { say "ABORT: the key did not connect, so no cloud scan can run"; say "SUMMARY pass=$PASSES fail=$FAILS notfound=$NOTFOUND"; exit 0; }

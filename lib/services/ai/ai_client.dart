@@ -378,7 +378,8 @@ class AiHttp {
       res = await request().timeout(_timeout);
     } on AiException {
       rethrow;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('AI network error: ${e.runtimeType}: $e');
       throw const AiException(
         'Could not reach the AI service. Check your internet connection.',
         kind: AiErrorKind.network,
