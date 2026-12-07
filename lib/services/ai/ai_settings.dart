@@ -96,7 +96,7 @@ class AiSettings extends ChangeNotifier {
         break;
       } on AiException catch (e) {
         if (e.isAuth) rethrow;
-        lastError = e;
+        lastError = moreUseful(lastError, e);
       }
     }
 
@@ -109,12 +109,35 @@ class AiSettings extends ChangeNotifier {
         );
         working = ranked.first;
       } on AiException catch (e) {
-        throw lastError ?? e;
+        throw moreUseful(lastError, e);
       }
     }
 
     await _save(p, key, working, vision, ranked);
     return ConnectResult(candidates: ranked, model: working, vision: vision);
+  }
+
+  /// When several models fail, keep the error that tells the person the most. A timeout after
+  /// a quota answer must not turn into "check your internet connection".
+  static AiException moreUseful(AiException? current, AiException next) {
+    int rank(AiException e) {
+      switch (e.kind) {
+        case AiErrorKind.keyRejected:
+          return 0;
+        case AiErrorKind.quota:
+          return 1;
+        case AiErrorKind.busy:
+          return 2;
+        case AiErrorKind.empty:
+          return 3;
+        case AiErrorKind.network:
+          return 5;
+        default:
+          return 4;
+      }
+    }
+
+    return current == null || rank(next) < rank(current) ? next : current;
   }
 
   Future<void> _save(

@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:growlog/l10n/app_localizations.dart';
 import 'package:growlog/l10n/l10n_ext.dart';
 import 'package:growlog/services/ai/ai_client.dart';
+import 'package:growlog/services/ai/ai_settings.dart';
 
 const _langs = ['en', 'es', 'fr', 'de', 'pt', 'ar', 'hi', 'ja', 'ko', 'zh', 'he'];
 
@@ -48,5 +49,16 @@ void main() {
       }
       expect(AiException('x', status: 418).localized(l).contains('418'), isTrue, reason: code);
     }
+  });
+
+  test('Connect keeps the most useful error when several models fail', () {
+    const quota = AiException('q', status: 429, kind: AiErrorKind.quota);
+    const net = AiException('n', kind: AiErrorKind.network);
+    const busy = AiException('b', status: 503, kind: AiErrorKind.busy);
+    expect(AiSettings.moreUseful(null, net), net);
+    expect(AiSettings.moreUseful(quota, net), quota);
+    expect(AiSettings.moreUseful(net, quota), quota);
+    expect(AiSettings.moreUseful(busy, net), busy);
+    expect(AiSettings.moreUseful(net, busy), busy);
   });
 }
