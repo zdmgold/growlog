@@ -1,0 +1,15 @@
+provider under test: Google Gemini
+===== connect Groq through the Connect AI screen (English) =====
+  tapped the key field at (459,1542)
+  key typed: 53 of 53 characters (attempt 1)
+  connect attempt 1: could not reach the AI service, waiting 45 s and pressing Connect again
+  connect attempt 2: could not reach the AI service, waiting 45 s and pressing Connect again
+  log: AI error status=429 detail=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.
+  log: AI error status=429 detail=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.
+  log: AI network error: TimeoutException: TimeoutException after 0:01:00.000000: Future not completed
+  log: AI network error: TimeoutException: TimeoutException after 0:01:00.000000: Future not completed
+  log: AI error status=429 detail=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.
+connect result: problem
+  connect screen text: Back || Connect AI || Your key is stored encrypted on this phone. It is sent only to the provider you pick, never to us. || Choose a provider || Anthropic (Claude) | Pay as you go || OpenAI | Pay as you go || Google Gemini | Free tier available | Free tier available | Could not reach the AI service. Check your internet connection. || ••••••••••••••••••••••••••••••••••••••••••••••••••••• || Show key || Paste || Get a key || Connect || xAI (Grok) | Check pricing || Mistral | Check pricing
+ABORT: the key did not connect, so no cloud scan can run
+SUMMARY pass=0 fail=0 notfound=0
