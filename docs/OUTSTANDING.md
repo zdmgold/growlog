@@ -143,6 +143,19 @@ Items below stay open until the owner closes them. Nothing here has been done.
   "high confidence". Odd common names: ja "ビーフツリー" for Ficus elastica; es "Dinero en el zapato" for the ZZ plant.
 - The script printed "(app not in front -> relaunching)" many times; results were unaffected, cause not investigated.
 
+### Keyed run result 5 (Groq, run 48061484347 on b562ffb, 8 Dec 2026): mixed-language re-ask
+- SUMMARY pass=44 fail=0. 10 of 10 scans (8-18 s), Save, Scans, Doctor en/ar OK, 0 overflow, 0 GrowLog error lines, key not leaked.
+- Korean, Japanese and Hindi results had no foreign script this time (the previous run leaked in all three). 14 AI calls = 1 Connect test
+  + 12 scans + 1 extra, so at most one re-ask ran. The script did not capture which language was re-asked (log filter added in 70eb5b5),
+  so the check's effect is NOT proven; the previous clean run could be chance (answers are not deterministic).
+- Doctor en: used the saved plant ("Banana / Musa sapientum"), said the photo shows a daisy-like plant, low confidence. Doctor ar again
+  returned the photo's plant (name + "Aloe vera") although the prompt named the saved plant. Fixed in code (70eb5b5): in a health check the
+  saved name and species are applied after parsing and the AI's SPECIES/LATIN are discarded. Unit-tested; not yet seen in a run.
+- Species (Groq): exact 3 of 10 (ZZ x2, Aloe vera), genus 1 (Ficus), wrong 6. Same photo gave different species across runs
+  (Aloe photo: Aloe barbadensis, then Asparagus officinalis), so results are not repeatable. Hindi text quality is poor (garbled phrases,
+  no script mixing); Spanish common name for ZZ "Lámina de marfil"; Japanese "非常に元の木です".
+- Compile check 70eb5b5: 137 tests passed.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
