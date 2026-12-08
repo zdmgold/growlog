@@ -4,6 +4,7 @@ import '../models/scan_record.dart';
 import 'ai/ai_client.dart';
 import 'ai/ai_providers.dart';
 import 'ai/ai_settings.dart';
+import 'script_check.dart';
 
 /// Identifies a plant and checks its health from one photo.
 class ScanService {
@@ -88,18 +89,50 @@ PREVENTION:
     }
     // Thinking models spend part of the cap on reasoning. If the answer is still cut off,
     // keep what arrived (without its last, possibly unfinished line) and flag it.
-    final text = await client.complete(
-      messages: [
-        AiMessage(
-          'user',
-          promptFor(languageName, plantName: plantName, plantSpecies: plantSpecies),
-        ),
-      ],
-      image: jpegBytes,
-      maxTokens: 3000,
-    );
-    final cut = client.lastWasTruncated;
-    final raw = cut ? dropUnfinishedLine(text) : text;
+    Future<({String raw, bool cut})> ask(String note) async {
+      final text = await client.complete(
+        messages: [
+          AiMessage(
+            'user',
+            promptFor(languageName, plantName: plantName, plantSpecies: plantSpecies) + note,
+          ),
+        ],
+        image: jpegBytes,
+        maxTokens: 3000,
+      );
+      final wasCut = client.lastWasTruncated;
+      return (raw: wasCut ? dropUnfinishedLine(text) : text, cut: wasCut);
+    }
+
+    var answer = await ask('');
+    // Some models slip words or characters from another language into the answer. Ask once more,
+    // keep the cleaner answer, and fall back to the first one if the second call fails.
+    final ignoreSpecies = plantName != null && plantName.trim().isNotEmpty;
+    final firstScore = ScriptCheck.foreignScore(answer.raw, languageName, ignoreSpecies: ignoreSpecies);
+    if (firstScore > 0) {
+      debugPrint('Scan answer mixes languages (score $firstScore); asking again.');
+      try {
+        final again = await ask(
+          '\nYour previous answer mixed in words or characters from other languages. '
+          'Write every value only in $languageName.',
+        );
+        final secondScore =
+            ScriptCheck.foreignScore(again.raw, languageName, ignoreSpecies: ignoreSpecies);
+        debugPrint('Second answer mixed-language score: $secondScore');
+        if (ScriptCheck.preferSecond(
+          firstScore: firstScore,
+          firstCut: answer.cut,
+          secondScore: secondScore,
+          secondCut: again.cut,
+        )) {
+          answer = again;
+        }
+      } on AiException catch (e) {
+        debugPrint('Second scan call failed, keeping the first answer: ${e.message}');
+      }
+    }
+    final cut = answer.cut;
+    final raw = answer.raw;
     final rec = parse(raw, id: id, imagePath: imagePath, plantId: plantId, incomplete: cut);
     if (cut &&
         (!rec.isPlant ||
