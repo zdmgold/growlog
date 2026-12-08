@@ -151,6 +151,7 @@ for ATTEMPT in 1 2 3; do
   else break; fi
 done
 adb logcat -d -s flutter | grep -E "AI network error|AI error" | sed 's/^.*AI /AI /' | cut -c1-300 | while read -r l; do say "  log: $l"; done
+adb logcat -d -s flutter | grep -E "Scan answer mixes|Second answer mixed|Second scan call" | sed 's/^.*flutter *: *//' | cut -c1-200 | while read -r l; do say "  mixed-language log: $l"; done
 shot 04_after_connect; say "connect result: $CONN"; say "  connect screen text: $(screentext "$OUT/cur.xml" | cut -c1-700)"
 adb shell input keyevent 4; sleep 2; shot 05_home_connected
 [ "$CONN" = connected ] || { say "ABORT: the key did not connect, so no cloud scan can run"; say "SUMMARY pass=$PASSES fail=$FAILS notfound=$NOTFOUND"; exit 0; }

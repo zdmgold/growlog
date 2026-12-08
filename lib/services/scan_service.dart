@@ -143,7 +143,16 @@ PREVENTION:
         kind: AiErrorKind.cutOff,
       );
     }
-    return rec;
+    return applyKnownPlant(rec, plantName, plantSpecies);
+  }
+
+  /// In a health check on a saved plant the name and species are known, so they come from the
+  /// plant itself, not from the AI (which in some languages named the plant in the photo instead).
+  static ScanRecord applyKnownPlant(ScanRecord rec, String? plantName, String? plantSpecies) {
+    final name = plantName?.trim() ?? '';
+    if (name.isEmpty || !rec.isPlant) return rec;
+    final sp = plantSpecies?.trim() ?? '';
+    return rec.copyWith(commonName: name, latinName: sp.isEmpty ? null : sp);
   }
 
   /// Removes the last non-empty line, which is the one a cut-off answer ends in.

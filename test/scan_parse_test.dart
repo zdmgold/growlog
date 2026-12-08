@@ -134,4 +134,20 @@ PREVENTION:
     expect(p.contains('do not mix in words from other languages'), isTrue);
     expect(ScanService.promptFor('English').contains('do not mix'), isFalse);
   });
+
+  test('a health check keeps the saved plant\'s own name and species, whatever the AI called the photo', () {
+    final r = parse('IS_PLANT: yes\nSPECIES: Aloe\nLATIN: Aloe vera\nHEALTH: Healthy\nSUMMARY: A succulent.');
+    final k = ScanService.applyKnownPlant(r, '  Kitchen banana ', 'Musa acuminata');
+    expect(k.commonName, 'Kitchen banana');
+    expect(k.latinName, 'Musa acuminata');
+    expect(k.health, ScanHealth.healthy);
+    expect(k.summary, r.summary);
+    // No species saved: keep the AI's Latin name, still use the saved name.
+    expect(ScanService.applyKnownPlant(r, 'Kitchen banana', null).latinName, 'Aloe vera');
+    // Not a Doctor scan, or the photo is not a plant: unchanged.
+    expect(ScanService.applyKnownPlant(r, null, 'Musa'), same(r));
+    expect(ScanService.applyKnownPlant(r, '  ', 'Musa'), same(r));
+    final notPlant = parse('IS_PLANT: no');
+    expect(ScanService.applyKnownPlant(notPlant, 'Kitchen banana', 'Musa'), same(notPlant));
+  });
 }

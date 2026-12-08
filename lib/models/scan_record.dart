@@ -58,15 +58,20 @@ class ScanRecord {
   bool get hasIssue => issue.trim().isNotEmpty;
   bool get isOnDevice => source == 'device';
 
-  ScanRecord copyWith({String? savedPlantId, String? imagePath}) {
+  ScanRecord copyWith({
+    String? savedPlantId,
+    String? imagePath,
+    String? commonName,
+    String? latinName,
+  }) {
     return ScanRecord(
       id: id,
       plantId: plantId,
       imagePath: imagePath ?? this.imagePath,
       createdAt: createdAt,
       isPlant: isPlant,
-      commonName: commonName,
-      latinName: latinName,
+      commonName: commonName ?? this.commonName,
+      latinName: latinName ?? this.latinName,
       confidence: confidence,
       health: health,
       issue: issue,
