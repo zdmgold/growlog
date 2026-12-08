@@ -127,6 +127,22 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Compile check d3a7e47 (includes the multi-provider change): 120 tests passed. The multi-provider screen (Active/Saved, Use this,
   Remove key) has unit tests only; no emulator run has shown it yet.
 
+### Keyed run result 4 (Groq, run 47993143131 on 35e6a58, 8 Dec 2026)
+- SUMMARY pass=44 fail=0 notfound=0. 10 of 10 cloud scans (8-18 s), Save, Scans tab, Doctor (en, ar, 16 s each) all passed; 13 AI calls,
+  all finish=stop, 2-302 output tokens; 0 overflow lines; 0 GrowLog error lines; key in no report file.
+- Doctor identity fix WORKS in English: the Doctor result for the saved plant showed its saved name and species ("Bananier / Musa")
+  and the summary said the photo actually shows a flowering composite weed, not a banana plant. In Arabic it only half worked: the
+  name came back as the aloe the photo shows ("الصبار") while the Latin line kept "Musa", so the instruction was partly ignored
+  when the language rule is also present. Not fixed.
+- "Write only in <language>, do not mix scripts" did NOT stop the mixing on Groq `qwen/qwen3.8-27b`: Korean has "birch", "logged"
+  and a Chinese verb; Japanese has a Chinese sentence ("不需要处理", "根系和菌丝体之间的正常共生关系"); Hindi has "状的". Open. Options: re-ask
+  once when a foreign script is detected, or prefer another model (the dropdown already lets the user pick).
+- Latin name: all ten came back as plain scientific names, so the sanitizer was not exercised by this run (unit-tested only).
+- Species this run: exact 4 of 10 (Aloe vera/barbadensis x2, Zamioculcas x2), genus only 1 (Ficus), wrong 5 (Monstera-labelled photo ->
+  Vernonia cinerea and Artemisia absinthium; Epipremnum -> Musa x2; Ficus lyrata -> Ficus elastica). Wrong answers are still labelled
+  "high confidence". Odd common names: ja "ビーフツリー" for Ficus elastica; es "Dinero en el zapato" for the ZZ plant.
+- The script printed "(app not in front -> relaunching)" many times; results were unaffected, cause not investigated.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
