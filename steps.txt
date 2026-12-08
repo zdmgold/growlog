@@ -1,0 +1,430 @@
+provider under test: Groq
+===== connect Groq through the Connect AI screen (English) =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  tapped the key field at (459,2187)
+  key typed: 56 of 56 characters (attempt 1)
+connect result: connected
+  connect screen text: Back || Connect AI || Connected to Groq | Model | qwen/qwen3.8-27b || Remove key || Switch provider || Anthropic (Claude) | Pay as you go || OpenAI | Pay as you go || Google Gemini | Free tier available || xAI (Grok) | Check pricing || Mistral | Check pricing || Groq | Free tier available | Active || OpenRouter | Some free models || Cerebras | Free tier available
+photos available: 5
+===== ar (ar) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_home
+  (app not in front -> relaunching)
+  picked thumbnail (0_Monstera_deliciosa)
+  ar: 0_Monstera_deliciosa -> ok after 7s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_result
+  result text: بصحة جيدة | ثقة متوسطة | إبرة الراعي النجمية (أو نجم عباد الشمس) | Xerochrysum bracteatum | تظهر النباتات في الصورة بصحة جيدة مع أوراق خضراء ساقطة وأزهار وردية متفتحة. لا توجد علامات واضحة على الأمراض أو الإجهاد البيئي في هذه اللقطة. | لا يوجد | الخطورة: لا يوجد | ما الذي يجب فعله | 1 | لا حاجة إلى أي علاج حالياً | 2 | إزالة الأزهار الذابلة لتحفيز نمو جديد | العناية المقترحة | نقاط بداية من الذكاء الاصطناعي. عدّلها بعد أن تتعرّف على نبتتك. | سقي | كل 3 أيام | تسميد | كل 14 يومًا | الضوء | شمس مباشرة | حافظ على صحتها | 1 | التأكد من تصريف التربة جيداً لتجنب تعفن الجذور | 2 | توفير غطاء واقٍ في حالات الصقيع الشديد | قد تكون توجيهات الذكاء الاصطناعي خاطئة. في حال وجود مشكلة خطيرة، استشر مشتلًا محليًا. || رجوع || حفظ في الحديقة || اسأل بول || %3Fgclid%3DEAIaIQobChMI3ozyvtLEmAMV869lAx1kMTJMEAEYASAAEgKESvD_BwE || إعلان تجريبي
+بصحة جيدة | ثقة متوسطة | إبرة الراعي النجمية (أو نجم عباد الشمس) | Xerochrysum bract
+  AI text language: target-script chars=1608 latin chars=231
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_scans
+  overflow lines in ar: 0
+===== he (he) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_home
+  (app not in front -> relaunching)
+  picked thumbnail (1_Aloe_vera)
+  he: 1_Aloe_vera -> ok after 9s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_result
+  result text: בריא | ודאות גבוהה | שושנת הצ'י | Aloe vera | הצמח נראים ירוקים, איתנים וגדלים היטב בדיבור האדמה היבשה. אין סימנים נראים לעין של נזקים, מחלות או חוסר תזונה. | אין | חומרה: אין | מה לעשות | 1 | אין צורך בטיפול | 2 | אף לא צריך כלום | טיפול מומלץ | נקודות פתיחה מה-AI. התאימו אותן כשתכירו את הצמח. | השקיה | כל 14 ימים | דישון | כל 60 ימים | אור | שמש ישירה | לשמור עליו בריא | 1 | וודא שהאדמה צלולה היטב כדי למנוע עמידת מים ובחישה של הגזע | 2 | שמור על הסביבה גלויה לאור שמש ישיר | הנחיות ה-AI עלולות להיות שגויות. לבעיה חמורה, פנו למשתלה מקומית. || חזרה || שמירה בגינה || שאלו את פול || %3Fgclid%3DEAIaIQobChMIhoOMxNPEmAMVpsEwAR1rtgVgEAEYASAAEgIp9fD_BwE || מודעת בדיקה
+בריא | ודאות גבוהה | שושנת הצ'י | Aloe vera | הצמח נראים ירוקים, איתנים וגדלים היטב בדיבור האדמה היבשה. אין סימנים נראים לעין של נזקים, מחלות או חוסר תזונה. | אין | חומרה: אין | מה לעשות | 1 | אין צורך בטיפול | 2 | אף לא צריך כלום | טיפול מומלץ | נקודות פתי
+  AI text language: target-script chars=1206 latin chars=213
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_scans
+  overflow lines in he: 0
+===== ko (ko) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_home
+  (app not in front -> relaunching)
+  picked thumbnail (2_Epipremnum_aureum)
+  ko: 2_Epipremnum_aureum -> ok after 9s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    MISSING suggestedCare: '추천 관리'
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 3/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_result
+  result text: 지켜보세요 | 신뢰도 높음 | 느티나무 | 정원과 같은 환경에서 서식하고 있는 느티나무의 전체적인 모습입니다. 대부분 건강한 녹색을 띠고 있지만, 일부 잎에서 노란색으로 변하거나 변색되는 경미한 흔적이 관찰됩니다. | 일부 잎의 황변 및 경도 | 심각도: 낮음 | 해야 할 일 | 1 | 충분한 물 공급과 지속적인 관리를 유지하여 생육 환경 보존 | 2 | 황변이 심한 경우 특정 영양분 결핍 여부 확인 | 건강하게 키우기 | 1 | 건조 기상을 피해 적시에 적절한 관수 수행 | 2 | 살충제 분무 등 병해충 모니터링 강화 | AI 조언은 틀릴 수 있습니다. 심각한 문제는 가까운 화원에 문의하세요. || 뒤로 || 정원에 저장 || 폴에게 묻기 || %3Fgclid%3DEAIaIQobChMI4cHKzNTEmAMVNFnCAR09xjfFEAEYASAAEgIGg_D_BwE || 테스트 광고
+지켜보세요 | 신뢰도 높음 | 느티나무 | 정원과 같은 환경에서 서식하고 있는 느티나무의 전체적인 모습입니다. 대부분 건강한 녹색을 띠고 있지만, 일부 잎에서 노란색으로 변하거나 변색되는 경미한 흔적이 관찰됩니다. | 일부 잎의 황변 및 경도 | 심각도: 낮음 | 해야 할 일 | 1 | 충분한 물 공급과 지속적인 관리를 유지하여 생육 환경 보존 | 2 | 황변이 심한 경우 특정 영양분 결핍 여부 확인 | 건강하게 키우기 | 1 | 건조 기상을 피해 적시에 적절한 관수
+  AI text language: target-script chars=687 latin chars=177
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_scans
+  overflow lines in ko: 0
+===== zh (zh-CN) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_home
+  (app not in front -> relaunching)
+  picked thumbnail (3_Zamioculcas_zamiifolia)
+  zh: 3_Zamioculcas_zamiifolia -> ok after 8s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_result
+  result text: 健康 | 可信度：高 | 金钱树 | Zamioculcas zamiifolia | 图中展示了一株生长茂盛的金钱树，叶片翠绿光亮且排列整齐。从外观来看，该植株目前没有任何病虫害或营养不良的迹象，状态极佳。 | 无 | 严重程度：无 | 怎么做 | 1 | 目前无需特殊处理 | 2 | 保持正常的浇水和光照频率 | 建议养护 | 这是 AI 给出的起始建议，熟悉植物后请自行调整。 | 浇水 | 每 14 天 | 施肥 | 每 45 天 | 光照 | 明亮散射光 | 保持健康 | 1 | 避免长时间浸泡在积水中，以免引起根部腐烂 | 2 | 定期用湿布擦拭叶片，保持叶面清洁以利于光合作用 | AI 建议可能有误。若问题严重，请咨询当地花木店。 || 返回 || 保存到花园 || 问 Paul || %3Fgclid%3DEAIaIQobChMIzu_409XEmAMVLrFlAx2PawzuEAEYASAAEgINMfD_BwE || 测试广告
+健康 | 可信度：高 | 金钱树 | Zamioculcas zamiifolia | 图中展示了一株生长茂盛的金钱树，叶片翠绿光亮且排列整齐。从外观来看，该植株目前没有任何病虫害或营养不良的迹象，状态极佳。 | 无 | 严重程度：无 | 怎么做 | 1 | 目前无需特殊处理 | 2 | 保持正常的浇水和光照频率 | 建议养护 | 这是 AI 给出的起始建议，熟悉植物后请自行调整。 | 浇水 | 每 14 天 | 施肥 | 每 45 天 | 光照 | 明亮散射光 | 保持健康 | 1 | 避免长时间浸泡在积水中，以免引起根部腐烂 | 2 | 定期用湿布擦拭叶片
+  AI text language: target-script chars=621 latin chars=255
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_scans
+  overflow lines in zh: 0
+===== ja (ja) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_home
+  (app not in front -> relaunching)
+  picked thumbnail (4_Ficus_lyrata)
+  ja: 4_Ficus_lyrata -> ok after 8s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_result
+  result text: 健康 | 信頼度：高 | 美しいノハラボタン（オールド・ワールド・マグノリア） | Magnolia grandiflora | 写真に写っている美しいノハラボタンは枝葉が茂り、緑色が鮮やかで非常に健康的な状態です。落葉や病気の兆候が確認できず、良好な生育環境で管理されていると考えられます。 | 問題なし | 重症度：なし | 対処法 | 1 | 特別な治療は不要 | 2 | 定期的な観察を続ける | おすすめのお世話 | AIによる目安です。植物に慣れたら調整してください。 | 水やり | 3日ごと | 施肥 | 30日ごと | 日当たり | 直射日光 | 健康を保つには | 1 | 根が乾きすぎないよう、適度な水分管理を行う | 2 | 春から夏にかけて肥料を与え、強健な成長を促す | AIのアドバイスは誤っている場合があります。深刻な問題は近くの園芸店に相談してください。 || 戻る || ガーデンに保存 || ポールに聞く || %3Fgclid%3DEAIaIQobChMI-6DG2NbEmAMV6J66AB0EQysCEAEYASAAEgLJ_PD_BwE || テスト広告
+健康 | 信頼度：高 | 美しいノハラボタン（オールド・ワールド・マグノリア） | Magnolia grandiflora | 写真に写っている美しいノハラボタンは枝葉が茂り、緑色が鮮やかで非常に健康的な状態です。落葉や病気の兆候が確認できず、良好な生育環境で管理されていると考えられます。 | 問題
+  AI text language: target-script chars=882 latin chars=228
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_scans
+  overflow lines in ja: 0
+===== de (de) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_home
+  (app not in front -> relaunching)
+  picked thumbnail (0_Monstera_deliciosa)
+  de: 0_Monstera_deliciosa -> ok after 8s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_result
+  result text: Gesund | Mittlere Sicherheit | Strauch-Schaufelblatt | Verbesina encelioides | Die Pflanze zeigt sich im Bild als üppig wachsend und in voller Blüte mit mehreren Zungenblütenständen. Daslaub ist überwiegend grün und vital, was auf eine gute allgemeine Gesundheit hindeutet. | Keine | Schweregrad: Keine | Was zu tun ist | 1 | Keine Behandlung nötig. | 2 | Beobachtung der Umgebung auf Sichtbaren Schädlingen. | Empfohlene Pflege | Startwerte der KI. Passe sie an, sobald du deine Pflanze kennst. | Gießen | alle 5 Tage | Düngen | alle 30 Tage | Licht | Mittel | Gesund halten | 1 | Überstehende Triebe regelmäßig zurückschneiden, um die Luftzirkulation zu fördern. | 2 | Staunässe durch zu häufiges Gießen vermeiden, da die Wurzeln sonst faulen können. | KI-Hinweise können falsch sein. Bei einem ernsten Problem frage eine lokale Gärtnerei. || Zurück || Im Garten speichern || Paul fragen || %3Fgclid%3DEAIaIQobChMI16Sr5NfEmAMVWbplAx3brCvGEAEYASAAEgLDD_D_BwE || Testanzeige
+Gesund | Mittlere Sicherheit | Strauch-Schaufelblatt | Verbesina encelioides | Die Pflanze zeigt sich im Bild als üppig wachsend und in voller Blüte mit mehreren Zungenblütenständen. Daslaub ist überwiegend grün und vital, was auf eine gute allgemeine Gesundheit hindeutet. | Keine | Schweregrad: Keine | Was zu tun ist | 1 | Keine Behandlung nötig. | 2 | Beobachtung der Umgebung auf Sichtbaren Schädlingen. | Empfohlene Pflege | Startwerte der KI. Passe sie an, sobald du deine Pflanze kennst.
+  AI text language: english stopword share=0/423
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_scans
+  overflow lines in de: 0
+===== hi (hi) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_home
+  (app not in front -> relaunching)
+  picked thumbnail (1_Aloe_vera)
+  hi: 1_Aloe_vera -> ok after 7s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_result
+  result text: स्वस्थ | उच्च भरोसा | अलोवेरा (केलिबचा) | Aloe vera | तस्वीर में ऊट में बेहद तन्दास्त अलोवेरा के पौधे दिखाई दे रहे हैं जो सही तरीके से बढ़ रहे हैं। इनकी पत्तियां हरी, मज़बूत और झुर्रीदार हैं, जो उनकी अच्छी तंदुरुस्ती का संकेत देती हैं। | कोई विशेष समस्या नहीं देखी गई | गंभीरता: कोई नहीं | क्या करें | 1 | उपचार की कोई आवश्यकता नहीं है। | 2 | पौधों को सुरक्षित रखने के लिए ज़मीन पर एक नज़र रखें। | सुझाई गई देखभाल | AI के सुझाए शुरुआती मान। अपने पौधे को जानने के बाद इन्हें बदलें। | पानी देना | हर 14 दिन | खाद देना | हर 90 दिन | रोशनी | सीधी धूप | इसे स्वस्थ रखें | 1 | ज़रूरत मानी पर ही पानी दें और रस होना सिकना न दें। 
+  AI text language: target-script chars=1773 latin chars=333
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_scans
+  overflow lines in hi: 0
+===== fr (fr) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_home
+  (app not in front -> relaunching)
+  picked thumbnail (2_Epipremnum_aureum)
+  fr: 2_Epipremnum_aureum -> ok after 8s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_result
+  result text: En bonne santé | Confiance élevée | Bananier | Musa acuminata | Ce bananier est vigoureux et présente un feuillage dense aux grandes feuilles vertes. Il est soutenu par un tuteur en bois, une pratique courante pour assurer sa stabilité face au vent. | Aucune | Gravité : Aucune | Que faire | 1 | Aucun traitement nécessaire | 2 | Aucun traitement nécessaire | Soins suggérés | Points de départ proposés par l’IA. Ajustez-les quand vous connaîtrez votre plante. | Arroser | tous les 3 jours | Fertiliser | tous les 30 jours | Lumière | Soleil direct | La garder en bonne santé | 1 | Fumurer le pied régulièrement pour subvenir aux besoins nutritionnels élevés de la plante. | 2 | Maintenir le sol humide sans qu'il devienne détrempé pour favoriser la croissance. | Les conseils de l’IA peuvent être erronés. Pour un problème grave, consultez une pépinière locale. || Retour || Ajouter au jardin || Demander à Paul || %3Fgclid%3DEAIaIQobChMI4pvK8NnEmAMV93vCAR2Joh9GEAEYASAAEgLjJ_D_BwE || Annonce test
+En bonne santé | Confiance élevée | Bananier | Musa acuminata | Ce bananier est vigoureux et présente un feuillage dense aux grandes feuilles vertes. Il est soutenu par un tuteur en bois, une pratique courante pour assurer sa stabilité face au vent. | Aucune | Gravité : Aucune | Que faire | 1 | Aucun traitement nécessaire | 2 | Aucun traitement nécessaire | Soins suggérés | Points de départ proposés par l’IA. Ajustez-les quand vous connaîtrez votre pl
+  AI text language: english stopword share=0/477
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_scans
+  overflow lines in fr: 0
+===== es (es) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_home
+  (app not in front -> relaunching)
+  picked thumbnail (3_Zamioculcas_zamiifolia)
+  es: 3_Zamioculcas_zamiifolia -> ok after 8s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_result
+  result text: Saludable | Confianza alta | Zamioculcas | Zamioculcas zamiifolia | La planta es una Zamia colocanthes (Zamioculcas zamiifolia) que presenta un follaje vigoroso y de color verde intenso, sin señales aparentes de estrés por calor o descuido. El estado general es excelente, con una textura foliar áspera y un color uniforme que indican buena sanidad. | Ninguna | Gravedad: Ninguna | Qué hacer | 1 | No se requiere ningún tratamiento | 2 | Mantener el riego moderado dejando que la tierra se seque entre riegos | Cuidados sugeridos | Puntos de partida de la IA. Ajústalos cuando conozcas tu planta. | Regar | cada 12 días | Fertilizar | cada 60 días | Luz | Indirecta e intensa | Mantenla sana | 1 | Evitar el exceso de agua ya que es una planta suculenta muy susceptible a la pudrición | 2 | Retirar el polvo de la superficie de las hojas para optimizar la fotosíntesis | La guía de la IA puede equivocarse. Ante un problema grave, consulta con un vivero local. || Atrás || Guardar en el jardín || Pregunta a Paul || %3Fgclid%3DEAIaIQobChMIy5DB-NrEmAMVL28_AR0-liv8EAEYASAAEgLM2_D_BwE || Anuncio de prueba
+Saludable | Confianza alta | Zamioculcas | Zamioculcas zamiifolia | La planta es una Zamia colocanthes (Zamioculcas zamiifolia) que presenta un follaje vigoroso y de color verde intenso, sin señales aparentes de estrés por calor o descuido. El estado general es excelente, con una textura foliar áspera y un color uniforme que indican buena sanidad. | Ninguna | Gravedad: Ninguna 
+  AI text language: english stopword share=0/522
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_scans
+  overflow lines in es: 0
+===== pt (pt) =====
+  (app not in front -> relaunching)
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_home
+  (app not in front -> relaunching)
+  picked thumbnail (4_Ficus_lyrata)
+  pt: 4_Ficus_lyrata -> ok after 8s
+  (app not in front -> relaunching)
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_result
+  result text: Saudável | Confiança alta | Ficus | Ficus lyrata | O Ficus lyrata apresenta-se com uma folhagem vibrante e verde intensa, sem sinais de murchas, secas ou pragas visíveis. A planta está totalmente desenvolvida, demonstrando excelente vitalidade e adaptação ao ambiente externo. | Nenhum | Gravidade: Nenhuma | O que fazer | 1 | Nenhum tratamento necessário | Cuidados sugeridos | Pontos de partida da IA. Ajuste quando conhecer sua planta. | Regar | a cada 7 dias | Adubar | a cada 30 dias | Luz | Indireta e forte | Mantenha-a saudável | 1 | Manter o substrato bem drenado para evitar o apodrecimento dos troncos e raízes. | 2 | Garantir que a árvore receba luz solar intensa e direta, especialmente nas horas da manhã. | A orientação da IA pode estar errada. Em caso de problema grave, consulte um viveiro local. || Voltar || Salvar no jardim || Perguntar ao Paul || %3Fgclid%3DEAIaIQobChMIl8ylgNzEmAMVhAPHCh2vowOhEAEYASAAEgJ6CfD_BwE || Anúncio de teste
+Saudável | Confiança alta | Ficus | Ficus lyrata | O Ficus lyrata apresenta-se com uma folhagem vibrante e verde intensa, sem sinais de murchas, secas ou pragas visíveis. A planta está totalmente desenvolvida, demonstrando excelente vitalidade e adaptação ao ambiente externo. | Nenhum | Gravidade: Nenhuma | O que fazer | 1 | Nenhum tratamento necessário | Cuidados sugeridos | Pontos de partida da IA. Ajuste quando conhecer sua planta. | Regar | a cada 7 dias | Adubar | a cada 30 dias | Luz | Indireta e forte | Mantenha
+  AI text language: english stopword share=0/432
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_saved
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_scans
+  overflow lines in pt: 0
+===== Doctor (en) =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  Doctor en: 0_Monstera_deliciosa -> ok after 15s
+  (app not in front -> relaunching)
+  Doctor result text: Healthy | Low confidence | Bananier | Musa acuminata | The photo shows small white daisies growing in a thicket, not a banana plant as identified. Because the visible vegetation does not match the saved Bananier record, I am assuming the plant itself is outside the frame or simply missing from this specific snapshot. I cannot definitively assess the health of a banana tree from this picture of unrelated weeds. | Suggested care | Starting points from the AI. Adjust them once you know your plant. | Water | every 3 days | Fertilize | every 30 days | Light | Direct sun | Keep it healthy | 1 | Ensure clear photos of the tree itself are saved next time | 2 | Keep the small plant hydrated and fed | AI guidance can be wrong. For a serious problem, check with a local nursery. || Back || Saved to Bananier || Ask Paul || %3Fgclid%3DEAIaIQobChMIm52vt93EmAMVX2mMAB2N7hUvEAEYASAAEgLD1vD_BwE || Test Ad
+Healthy | Low confidence | Bananier | Musa acuminata | The photo shows small white daisies growing in a thicket, not a banana plant as identified. Because the visible vegetation does not match the saved Bananier record, I am assuming the plant itself is outside the frame or simply missing from this specific snapshot. I cannot definitively assess the health of a banana tree from this picture of unrelated weeds. | Suggested care | Starting points from the AI. Adjust them once you know your plant. | Water | every 3 days | Fertilize | every 30 days | Light | Direct sun | Keep it healthy | 1 | Ensu
+  AI text language: english stopword share=84/423
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 3/3 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: en_d3_result
+  (interstitial showing: closing it)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      doctorTitle
+    MISSING checkHealth: 'Check health'
+    found 1/2 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: en_d4_plant_after
+===== Doctor (ar) =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  Doctor ar: 1_Aloe_vera -> ok after 16s
+  (app not in front -> relaunching)
+  Doctor result text: بصحة جيدة | ثقة عالية | Bananier | Musa acuminata | على الرغم من أن الملف يشير إلى موز، إلا أن الصورة توضح بوضوح نبات الصبار. يبدو أن هذه النباتات الخارجية تنمو بشكل جيد وتتمتع بصحة جيدة. | لا يوجد | الخطورة: لا يوجد | ما الذي يجب فعله | 1 | لا تقلق، الصحة الجيدة لا تتطلب أي علاج | العناية المقترحة | نقاط بداية من الذكاء الاصطناعي. عدّلها بعد أن تتعرّف على نبتتك. | سقي | كل 10 أيام | تسميد | كل 90 يومًا | الضوء | شمس مباشرة | حافظ على صحتها | 1 | لا تفرط في سقي النبات، فقد يصاب بأضرار دائمة | 2 | استخدم تربة جيدة التصريف لتقليل خطر التعفن | قد تكون توجيهات الذكاء الاصطناعي خاطئة. في حال وجود مشكلة خطيرة، استشر مشتلًا محليًا. || رجوع || تم الحفظ في Bananier || اسأل بول || %3Fgclid%3DEAIaIQobChMI3ZWayd7EmAMVtn0_AR3d5zj5EAEYASAAEgI1e_D_BwE || إعلان تجريبي
+بصحة جيدة | ثقة عالية | Bananier | Musa acuminata | على الرغم من أن الملف يشير إلى موز، إلا أن الصورة توضح بوضوح نبات الصبار. يبدو أن هذه النباتات الخارجية تنمو 
+  AI text language: target-script chars=1419 latin chars=243
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 3/3 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_d3_result
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+    ok      doctorTitle
+    ok      checkHealth
+    found 2/2 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_d4_plant_after
+AI usage lines (one per model call): 13
+  calls=13 finish reasons={'stop': 13}
+  output tokens: min=2 max=271
+overflow lines total: 0
+error lines: 106
+GrowLog-related error lines: 0
+key leaked into report files: 0
+SUMMARY pass=44 fail=0 notfound=0
