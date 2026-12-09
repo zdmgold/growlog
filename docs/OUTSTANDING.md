@@ -156,6 +156,17 @@ Items below stay open until the owner closes them. Nothing here has been done.
   no script mixing); Spanish common name for ZZ "Lámina de marfil"; Japanese "非常に元の木です".
 - Compile check 70eb5b5: 137 tests passed.
 
+### Keyed run result 6 (Groq, run 48151190965 on aeb2682, 9 Dec 2026): Doctor fix confirmed
+- SUMMARY pass=44 fail=0. 10 of 10 scans (7-9 s), Save, Scans, Doctor en/ar (15-16 s) OK; 0 overflow; 0 GrowLog error lines; key not leaked.
+- Doctor identity fix CONFIRMED in Arabic: the result shows the saved plant's own "Bananier / Musa acuminata" and the summary says the file
+  says banana but the photo clearly shows aloe. (Run 5: Arabic returned the photo's plant.)
+- Mixed-language re-ask did NOT trigger: 13 AI calls = 1 Connect + 10 scans + 2 Doctor, no "mixed-language" log lines, and no foreign script in any
+  result. So the check is covered by unit tests only; run 5 had one extra call, run 6 none. It has still not been seen working on a real answer.
+- Species (Groq): exact 5 of 10 (Aloe vera x2, Zamioculcas x2, Ficus lyrata), wrong 5 (Monstera-labelled photo -> Xerochrysum bracteatum and
+  Verbesina encelioides; Epipremnum -> Zelkova (ko) and Musa (fr); Ficus lyrata -> Magnolia grandiflora (ja) with a garbled common name).
+  Over 4 runs the same photos gave different answers each time, so these counts are not stable.
+- Korean result had no Suggested care card (the model returned no care values); Hindi text quality still poor.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
