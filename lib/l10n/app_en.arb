@@ -754,6 +754,105 @@
   "aiActive": "Active",
   "aiSaved": "Saved",
   "useThisProvider": "Use this",
+  "reminderTitleWater": "Water {plant}",
+  "@reminderTitleWater": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitleFertilize": "Fertilize {plant}",
+  "@reminderTitleFertilize": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitleMist": "Mist {plant}",
+  "@reminderTitleMist": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitleRepot": "Repot {plant}",
+  "@reminderTitleRepot": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitlePrune": "Prune {plant}",
+  "@reminderTitlePrune": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitleTreat": "Treat {plant}",
+  "@reminderTitleTreat": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyWater": "Time to water your {plant}",
+  "@reminderBodyWater": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyFertilize": "Time to fertilize your {plant}",
+  "@reminderBodyFertilize": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyMist": "Time to mist your {plant}",
+  "@reminderBodyMist": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyRepot": "Time to repot your {plant}",
+  "@reminderBodyRepot": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyPrune": "Time to prune your {plant}",
+  "@reminderBodyPrune": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyTreat": "Time to treat your {plant}",
+  "@reminderBodyTreat": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationChannelName": "Plant Care Reminders",
+  "notificationChannelDescription": "Reminders for watering, fertilizing, and other plant care tasks",
+  "unknownPlant": "Unknown plant",
   "severityLabel": "Severity: {level}",
   "@severityLabel": {
     "placeholders": {

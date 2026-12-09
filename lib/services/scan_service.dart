@@ -136,7 +136,7 @@ PREVENTION:
     final rec = parse(raw, id: id, imagePath: imagePath, plantId: plantId, incomplete: cut);
     if (cut &&
         (!rec.isPlant ||
-            rec.commonName == 'Unknown plant' ||
+            rec.commonName == ScanRecord.unknownName ||
             !RegExp(r'HEALTH\s*:', caseSensitive: false).hasMatch(raw))) {
       throw const AiException(
         'The AI answer was cut off before it named the plant and its health. Try again.',
@@ -244,7 +244,7 @@ PREVENTION:
       imagePath: imagePath,
       createdAt: DateTime.now(),
       isPlant: isPlant,
-      commonName: name.isEmpty ? 'Unknown plant' : name,
+      commonName: name.isEmpty ? ScanRecord.unknownName : name,
       latinName: latin.isEmpty ? null : latin,
       confidence: _clean(values['CONFIDENCE'] ?? '').isEmpty
           ? 'Medium'

@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 enum ScanHealth { healthy, watch, attention }
 
 /// One saved plant scan: what the AI saw, how healthy it looked, and the
@@ -57,6 +59,12 @@ class ScanRecord {
 
   bool get hasIssue => issue.trim().isNotEmpty;
   bool get isOnDevice => source == 'device';
+
+  /// The name to show. A scan the AI could not name is stored as 'Unknown plant' and shown
+  /// in the app language.
+  String displayName(AppLocalizations l) => commonName == unknownName ? l.unknownPlant : commonName;
+
+  static const unknownName = 'Unknown plant';
 
   ScanRecord copyWith({
     String? savedPlantId,
@@ -124,7 +132,7 @@ class ScanRecord {
       imagePath: m['imagePath'] as String,
       createdAt: DateTime.parse(m['createdAt'] as String),
       isPlant: (m['isPlant'] as int? ?? 1) == 1,
-      commonName: m['commonName'] as String? ?? 'Unknown plant',
+      commonName: m['commonName'] as String? ?? unknownName,
       latinName: m['latinName'] as String?,
       confidence: m['confidence'] as String? ?? 'Medium',
       health: ScanHealth.values.firstWhere(

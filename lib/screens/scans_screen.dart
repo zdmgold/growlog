@@ -21,7 +21,7 @@ class ScansScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(ctx.l10n.deleteScanTitle),
-        content: Text(ctx.l10n.deleteScanMessage(s.commonName)),
+        content: Text(ctx.l10n.deleteScanMessage(s.displayName(ctx.l10n))),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -132,7 +132,7 @@ class ScansScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                s.commonName,
+                                s.displayName(context.l10n),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTypography.title1.copyWith(

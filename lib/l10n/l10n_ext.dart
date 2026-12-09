@@ -1,4 +1,6 @@
+import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/care_log_model.dart';
 import '../services/ai/ai_client.dart';
 import 'app_localizations.dart';
@@ -84,4 +86,18 @@ extension AiExceptionL10n on AiException {
         return l.aiErrOther(status?.toString() ?? '?');
     }
   }
+}
+
+/// The app's own text in the person's language, for code that has no screen (reminders).
+/// Uses the language chosen in the app, else the phone's, else English.
+Future<AppLocalizations> loadAppStrings() async {
+  var code = 'en';
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString('locale_code');
+    code = (saved != null && saved.isNotEmpty) ? saved : PlatformDispatcher.instance.locale.languageCode;
+  } catch (_) {}
+  final supported = AppLocalizations.supportedLocales.map((l) => l.languageCode).toSet();
+  if (!supported.contains(code)) code = 'en';
+  return AppLocalizations.delegate.load(Locale(code));
 }

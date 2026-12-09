@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
+import '../l10n/l10n_ext.dart';
 import '../models/plant_model.dart';
 import '../models/room_model.dart';
 import '../models/care_log_model.dart';
@@ -318,44 +319,47 @@ class PlantProvider extends ValueNotifier<PlantState> {
   /// SURGICAL FIX: previously only scheduled water/fertilize/mist.
   /// Repot/prune/treat are 3 of the app's advertised 6 care types and
   /// silently never got a reminder. Now schedules all 6 the same way.
-  void _scheduleRemindersForPlant(Plant plant) {
+  Future<void> _scheduleRemindersForPlant(Plant plant) async {
     if (plant.isDead || plant.isWishlist) {
       _cancelRemindersForPlant(plant.id);
       return;
     }
 
     final now = DateTime.now();
+    final l = await loadAppStrings();
+    final name = plant.name;
+    final label = plant.species ?? plant.name;
 
     final schedule = <String, ({DateTime? date, String title, String body})>{
       'water': (
         date: plant.nextWaterDate,
-        title: 'Water ${plant.name}',
-        body: 'Time to water your ${plant.species ?? plant.name}',
+        title: l.reminderTitleWater(name),
+        body: l.reminderBodyWater(label),
       ),
       'fertilize': (
         date: plant.nextFertilizeDate,
-        title: 'Fertilize ${plant.name}',
-        body: 'Time to fertilize your ${plant.species ?? plant.name}',
+        title: l.reminderTitleFertilize(name),
+        body: l.reminderBodyFertilize(label),
       ),
       'mist': (
         date: plant.nextMistDate,
-        title: 'Mist ${plant.name}',
-        body: 'Time to mist your ${plant.species ?? plant.name}',
+        title: l.reminderTitleMist(name),
+        body: l.reminderBodyMist(label),
       ),
       'repot': (
         date: plant.nextRepotDate,
-        title: 'Repot ${plant.name}',
-        body: 'Time to repot your ${plant.species ?? plant.name}',
+        title: l.reminderTitleRepot(name),
+        body: l.reminderBodyRepot(label),
       ),
       'prune': (
         date: plant.nextPruneDate,
-        title: 'Prune ${plant.name}',
-        body: 'Time to prune your ${plant.species ?? plant.name}',
+        title: l.reminderTitlePrune(name),
+        body: l.reminderBodyPrune(label),
       ),
       'treat': (
         date: plant.nextTreatDate,
-        title: 'Treat ${plant.name}',
-        body: 'Time to treat your ${plant.species ?? plant.name}',
+        title: l.reminderTitleTreat(name),
+        body: l.reminderBodyTreat(label),
       ),
     };
 
@@ -363,11 +367,12 @@ class PlantProvider extends ValueNotifier<PlantState> {
       final date = entry.value.date;
       if (date != null && date.isAfter(now)) {
         NotificationService.scheduleCareReminder(
-          id: NotificationService.generateCareNotificationId(
-              plant.id, entry.key),
+          id: NotificationService.generateCareNotificationId(plant.id, entry.key),
           title: entry.value.title,
           body: entry.value.body,
           scheduledDate: date,
+          channelName: l.notificationChannelName,
+          channelDescription: l.notificationChannelDescription,
         );
       }
     }

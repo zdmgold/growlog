@@ -49,6 +49,9 @@ class NotificationService {
     required String title,
     required String body,
     required DateTime scheduledDate,
+    String channelName = 'Plant Care Reminders',
+    String channelDescription =
+        'Reminders for watering, fertilizing, and other plant care tasks',
   }) async {
     try {
       if (!_initialized) await initialize();
@@ -59,18 +62,17 @@ class NotificationService {
         title,
         body,
         tz.TZDateTime.from(scheduledDate, tz.local),
-        const NotificationDetails(
+        NotificationDetails(
           android: AndroidNotificationDetails(
             'growlog_care',
-            'Plant Care Reminders',
-            channelDescription:
-                'Reminders for watering, fertilizing, and other plant care tasks',
+            channelName,
+            channelDescription: channelDescription,
             importance: Importance.high,
             priority: Priority.high,
             channelShowBadge: true,
             enableVibration: true,
           ),
-          iOS: DarwinNotificationDetails(
+          iOS: const DarwinNotificationDetails(
             presentAlert: true,
             presentBadge: true,
             presentSound: true,

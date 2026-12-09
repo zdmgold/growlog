@@ -34,7 +34,7 @@ class RecentScansRow extends StatelessWidget {
                 width: 132,
                 child: Semantics(
                   button: true,
-                  label: context.l10n.scannedLabel(s.commonName, scanDateLabel(context, s.createdAt, inline: true)),
+                  label: context.l10n.scannedLabel(s.displayName(context.l10n), scanDateLabel(context, s.createdAt, inline: true)),
                   child: Material(
                     color: isDark ? AppColors.bgSecondaryDark : AppColors.bgSecondary,
                     borderRadius: BorderRadius.circular(AppRadii.lg),
@@ -70,7 +70,7 @@ class RecentScansRow extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    s.commonName,
+                                    s.displayName(context.l10n),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: AppTypography.title2.copyWith(

@@ -197,7 +197,7 @@ class _ScanScreenState extends State<ScanScreen>
       final now = DateTime.now();
       final plant = Plant(
         id: plantId,
-        name: r.commonName,
+        name: r.displayName(context.l10n),
         species: r.latinName,
         acquiredDate: now,
         createdAt: now,
@@ -223,7 +223,7 @@ class _ScanScreenState extends State<ScanScreen>
         _unfurl = animate;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.addedToGarden(r.commonName))),
+        SnackBar(content: Text(context.l10n.addedToGarden(r.displayName(context.l10n)))),
       );
       // Let the leaf finish before any full-screen ad.
       if (animate) await Future.delayed(const Duration(milliseconds: 750));
@@ -579,7 +579,7 @@ class _ScanScreenState extends State<ScanScreen>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                r.commonName,
+                                r.displayName(context.l10n),
                                 style: AppTypography.display.copyWith(color: ink),
                               ),
                               if (r.latinName != null)
