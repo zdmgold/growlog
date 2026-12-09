@@ -101,6 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
       PlantDetailScreen(
         plantProvider: widget.plantProvider,
         plantId: plant.id,
+        heroTag: PlantDetailScreen.heroTagFor('home', plant.id),
       ),
     );
   }
@@ -283,6 +284,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     child: SpecimenCard(
                                       plant: plant,
                                       plantProvider: widget.plantProvider,
+                                      heroScope: 'home',
                                       onTap: () => _openPlant(plant),
                                       onLongPress: () {
                                         HapticFeedback.lightImpact();

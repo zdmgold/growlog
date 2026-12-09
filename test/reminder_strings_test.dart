@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growlog/l10n/app_localizations.dart';
 import 'package:growlog/models/scan_record.dart';
+import 'package:growlog/screens/plant_detail_screen.dart';
 import 'package:growlog/services/scan_service.dart';
 
 const _langs = ['en', 'es', 'fr', 'de', 'pt', 'ar', 'hi', 'ja', 'ko', 'zh', 'he'];
@@ -51,5 +52,10 @@ void main() {
     expect(unnamed.displayName(ja), '不明な植物');
     final named = ScanService.parse('IS_PLANT: yes\nSPECIES: Aloe\nHEALTH: Healthy', id: 'y', imagePath: '/tmp/y.jpg');
     expect(named.displayName(de), 'Aloe');
+  });
+
+  test('the Hero tag differs per screen, so Home and Garden cards never share one', () {
+    expect(PlantDetailScreen.heroTagFor('home', 'p1'), isNot(PlantDetailScreen.heroTagFor('garden', 'p1')));
+    expect(PlantDetailScreen.heroTagFor('home', 'p1'), isNot(PlantDetailScreen.heroTagFor('home', 'p2')));
   });
 }

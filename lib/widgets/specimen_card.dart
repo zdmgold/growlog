@@ -1,3 +1,4 @@
+import '../screens/plant_detail_screen.dart';
 import 'package:flutter/material.dart';
 import '../models/plant_model.dart';
 import '../providers/plant_provider.dart';
@@ -13,11 +14,16 @@ class SpecimenCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
 
+  /// Which screen shows this card ('home' or 'garden'). Both screens stay alive at once, so the
+  /// Hero tag must differ per screen; the plant page is opened with the same tag.
+  final String heroScope;
+
   const SpecimenCard({
     super.key,
     required this.plant,
     required this.plantProvider,
     required this.onTap,
+    required this.heroScope,
     this.onLongPress,
   });
 
@@ -60,7 +66,7 @@ class SpecimenCard extends StatelessWidget {
                     child: SizedBox(
                       width: double.infinity,
                       child: hasPhoto
-                          ? Hero(tag: 'plant_${plant.id}', child: photo)
+                          ? Hero(tag: PlantDetailScreen.heroTagFor(heroScope, plant.id), child: photo)
                           : photo,
                     ),
                   ),

@@ -35,10 +35,16 @@ class PlantDetailScreen extends StatelessWidget {
   final PlantProvider plantProvider;
   final String plantId;
 
+  /// Matches the Hero tag of the card that opened this page, so the photo flies from that card.
+  final String? heroTag;
+
+  static String heroTagFor(String scope, String plantId) => 'plant_${scope}_$plantId';
+
   const PlantDetailScreen({
     super.key,
     required this.plantProvider,
     required this.plantId,
+    this.heroTag,
   });
 
   @override
@@ -141,7 +147,7 @@ class PlantDetailScreen extends StatelessWidget {
     if (exists == null) return const SkeletonLoader(borderRadius: BorderRadius.zero);
     if (exists == false) return _placeholderHero(isDark);
     return Hero(
-      tag: 'plant_${plant.id}',
+      tag: heroTag ?? 'plant_page_${plant.id}',
       child: Image.file(File(photo.path),
           cacheWidth: ImageSizes.hero, fit: BoxFit.cover),
     );

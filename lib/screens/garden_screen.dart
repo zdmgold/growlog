@@ -56,6 +56,7 @@ class _GardenScreenState extends State<GardenScreen>
         builder: (_) => PlantDetailScreen(
           plantProvider: widget.plantProvider,
           plantId: p.id,
+          heroTag: PlantDetailScreen.heroTagFor('garden', p.id),
         ),
       ),
     );
@@ -233,6 +234,7 @@ class _GardenScreenState extends State<GardenScreen>
                         return SpecimenCard(
                           plant: p,
                           plantProvider: widget.plantProvider,
+                          heroScope: 'garden',
                           onTap: () => _openPlant(p),
                         );
                       },
