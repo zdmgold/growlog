@@ -34,15 +34,15 @@ Items below stay open until the owner closes them. Nothing here has been done.
     ending in the offline-model / own-key choice, and a replay row in Settings, drafted for review first.
 
 ## Found by the seeded screens run (details in docs/i18n-review/README.md)
-9. Still-English text in code: plant reminder notifications and the notification channel (needs a locale without a BuildContext),
-   Paul's no-key reply, "Unknown plant", the saved photo notes "First scan" / "Photo update". Needs new keys in 11 languages.
-10. Duplicate Hero tags "plant_<id>" (debug FlutterError when a plant page opens; release behaviour unchecked).
-11. A RenderFlex overflow in German (21 px) and French (14 px): screen not yet located.
-12. Care-type verb labels used as nouns ("Regar atrasado"), now visible in the care badge in every language.
+9. DONE (ee09b40, 9 Dec 2026): reminder notifications (title and body for the 6 care types), the notification channel name and
+   description, and "Unknown plant" now follow the app language (15 strings x 11 languages; reminders load the saved or phone language without a screen). The saved photo notes ("First scan", "Photo update", "Health check") are never shown on any screen, so they were left alone. Android keeps the channel name from the first time the channel was created. Not seen on a device.
+10. DONE (c797ac6): duplicate Hero tags. Home and Garden both keep specimen cards alive, so the tag is now per screen (plant_home_<id>, plant_garden_<id>) and the plant page uses the tag of the card that opened it. Not seen in a run yet.
+11. DONE (909ee24): the German (21 px) and French (14 px) overflow was the Doctor history tile on the plant page (health pill and date in a Row, 80 ms after the plant page opened); now a Wrap. To be confirmed by the next seeded emulator run.
+12. DONE (7de970b): the care badge and the "logged" snackbar use noun forms (es "Riego atrasado", fr "Arrosage en retard", pt "Rega atrasado"); 6 strings x 11 languages, tested. Other phrases (Mark done, Log, Fewer/More days) still use the plain labels.
 13. DONE (run 47067522004): offline model run in every language, 44/44 checks, see docs/i18n-review/README.md.
 14. Common names of the 107 species are English-only in every language (care_guide.json): needs per-language common names (content
     work) or the Latin name shown first.
-15. Tapping Save in the "Which one is it?" chooser before choosing a candidate: behaviour not verified (first run showed no visible effect).
+15. CLOSED, not a bug (checked in the code 9 Dec): Save is deliberately disabled (greyed) until a candidate is chosen; the sentence above the list asks the user to pick. The first emulator run tapped a disabled button.
 16. Doctor (AI health check) and the cloud scan: not exercised in any language until a key is supplied (item 8).
 
 ### Keyed run result (Groq, run 47475258839 on 9cf4b82, 5 Dec 2026)
