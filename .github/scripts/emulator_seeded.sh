@@ -65,7 +65,7 @@ for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
   tap "$(key $L navSchedule)"; sleep 2; capture_scroll ${L}_schedule
   verify ${L}_schedule $L 0.5 "fmt:dueNowCount:count=15" "fmt:overdueDays:count=$((15+OFF))" "fmt:overdueDays:count=$((5+OFF))" "fmt:overdueDays:count=$((2+OFF))" "fmt:overdueDays:count=$((1+OFF))"
   tap "$(key $L navGarden)"; sleep 2; tap "$(key $L plantsTab)"; sleep 1; capture ${L}_garden
-  verify ${L}_garden $L 0.0 "fmt:plantCountLabel:count=17" plantsTab "fmt:careOverdue:careType=@careTypeWater" "fmt:careDueWithType:count=$((11-OFF)),careType=@careTypeWater"
+  verify ${L}_garden $L 0.0 "fmt:plantCountLabel:count=17" plantsTab "fmt:careOverdue:careType=@careNounWater" "fmt:careDueWithType:count=$((11-OFF)),careType=@careNounWater"
   tap "$(key $L roomsTitle)"; sleep 2; capture ${L}_rooms
   verify ${L}_rooms $L 0.6 "fmt:roomCardAccessibility:count=12,roomName=Room C" "fmt:roomCardAccessibility:count=3,roomName=Room B" "fmt:roomCardAccessibility:count=2,roomName=Room A"
   tap "$(key $L wishlistTitle)"; sleep 2; capture ${L}_wishlist; verify ${L}_wishlist $L 0.5 "text:Wish A" "text:Wish B"
