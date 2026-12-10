@@ -829,10 +829,13 @@ class _DoctorCard extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                Row(
+                                // A Wrap, not a Row: a long pill plus date label (German, French) would overflow.
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 2,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
                                   children: [
                                     ScanHealthPill(health: s.health, compact: true),
-                                    const SizedBox(width: 8),
                                     Text(
                                       scanDateLabel(context, s.createdAt),
                                       style: AppTypography.caption
