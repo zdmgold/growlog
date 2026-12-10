@@ -853,6 +853,12 @@
   "notificationChannelName": "Plant Care Reminders",
   "notificationChannelDescription": "Reminders for watering, fertilizing, and other plant care tasks",
   "unknownPlant": "Unknown plant",
+  "careNounWater": "Watering",
+  "careNounFertilize": "Fertilizing",
+  "careNounMist": "Misting",
+  "careNounRepot": "Repotting",
+  "careNounPrune": "Pruning",
+  "careNounTreat": "Treatment",
   "severityLabel": "Severity: {level}",
   "@severityLabel": {
     "placeholders": {

@@ -9,6 +9,26 @@ import 'app_localizations.dart';
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this)!;
 
+  /// The care type as a noun (Watering, Fertilizing, ...), for phrases like "Watering overdue".
+  /// The plain label is a verb in several languages and reads wrong inside those phrases.
+  String careNoun(CareType t) {
+    final l = l10n;
+    switch (t) {
+      case CareType.water:
+        return l.careNounWater;
+      case CareType.fertilize:
+        return l.careNounFertilize;
+      case CareType.mist:
+        return l.careNounMist;
+      case CareType.repot:
+        return l.careNounRepot;
+      case CareType.prune:
+        return l.careNounPrune;
+      case CareType.treat:
+        return l.careNounTreat;
+    }
+  }
+
   /// The translated name of a care type (Water, Fertilize, ...).
   String careLabel(CareType t) {
     final l = l10n;

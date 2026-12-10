@@ -54,7 +54,7 @@ class NextCareBadge extends StatelessWidget {
       );
     }
 
-    final careType = context.careLabel(nearestType!);
+    final careType = context.careNoun(nearestType!);
     final isOverdue = nearest!.isBefore(now);
     final diff = nearest!.difference(now).inDays;
 

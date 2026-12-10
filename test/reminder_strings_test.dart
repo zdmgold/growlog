@@ -58,4 +58,19 @@ void main() {
     expect(PlantDetailScreen.heroTagFor('home', 'p1'), isNot(PlantDetailScreen.heroTagFor('garden', 'p1')));
     expect(PlantDetailScreen.heroTagFor('home', 'p1'), isNot(PlantDetailScreen.heroTagFor('home', 'p2')));
   });
+
+  test('care badge phrases use noun forms in every language, and they differ from the verb labels where a language needs it', () async {
+    final es = await AppLocalizations.delegate.load(const Locale('es'));
+    expect(es.careOverdue(es.careNounWater), 'Riego atrasado');
+    final fr = await AppLocalizations.delegate.load(const Locale('fr'));
+    expect(fr.careOverdue(fr.careNounWater), 'Arrosage en retard');
+    final pt = await AppLocalizations.delegate.load(const Locale('pt'));
+    expect(pt.careOverdue(pt.careNounWater), 'Rega atrasado');
+    for (final code in _langs) {
+      final l = await AppLocalizations.delegate.load(Locale(code));
+      for (final n in [l.careNounWater, l.careNounFertilize, l.careNounMist, l.careNounRepot, l.careNounPrune, l.careNounTreat]) {
+        expect(n.trim().isNotEmpty, isTrue, reason: code);
+      }
+    }
+  });
 }

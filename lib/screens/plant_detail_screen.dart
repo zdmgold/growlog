@@ -177,7 +177,7 @@ class PlantDetailScreen extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          context.l10n.careLoggedSnackbar(context.careLabel(type), plant.name),
+          context.l10n.careLoggedSnackbar(context.careNoun(type), plant.name),
         ),
       ),
     );

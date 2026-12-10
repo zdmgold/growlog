@@ -22,7 +22,7 @@ Future<void> markCareDone(
   );
   final messenger = ScaffoldMessenger.of(context);
   final l = context.l10n;
-  final careName = context.careLabel(item.type);
+  final careName = context.careNoun(item.type);
   try {
     await provider.addCareLog(item.plant.id, log);
     messenger.showSnackBar(
