@@ -726,6 +726,7 @@
   "aiMayBeWrong": "AI guidance can be wrong. For a serious problem, check with a local nursery.",
   "scanDetailsMissing": "Some details didn't arrive.",
   "getDetails": "Get details",
+  "scanNoCareNumbers": "This result came with no care numbers. After saving, set a care schedule on the plant page.",
   "aiErrKeyRejected": "That key was not accepted. Check it and try again.",
   "aiErrQuota": "This key has reached its limit. Wait a while, or use another provider.",
   "aiErrBusy": "The AI service is busy right now. Please try again in a moment.",

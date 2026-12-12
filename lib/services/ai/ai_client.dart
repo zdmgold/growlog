@@ -70,15 +70,16 @@ class AiClient {
     Uint8List? image,
     String imageMime = 'image/jpeg',
     int maxTokens = 1000,
+    double? temperature,
   }) async {
     lastWasTruncated = false;
     switch (provider.format) {
       case ApiFormat.anthropic:
-        return _anthropic(system, messages, image, imageMime, maxTokens);
+        return _anthropic(system, messages, image, imageMime, maxTokens, temperature);
       case ApiFormat.gemini:
-        return _gemini(system, messages, image, imageMime, maxTokens);
+        return _gemini(system, messages, image, imageMime, maxTokens, temperature);
       case ApiFormat.openai:
-        return _openai(system, messages, image, imageMime);
+        return _openai(system, messages, image, imageMime, temperature);
     }
   }
 
@@ -100,6 +101,7 @@ class AiClient {
     Uint8List? image,
     String mime,
     int maxTokens,
+    double? temperature,
   ) async {
     final msgs = <Map<String, dynamic>>[];
     for (var i = 0; i < messages.length; i++) {
@@ -127,6 +129,7 @@ class AiClient {
     final body = {
       'model': model,
       'max_tokens': maxTokens,
+      if (temperature != null) 'temperature': temperature,
       if (system != null && system.isNotEmpty) 'system': system,
       'messages': msgs,
     };
@@ -164,6 +167,7 @@ class AiClient {
     Uint8List? image,
     String mime,
     int maxTokens,
+    double? temperature,
   ) async {
     final contents = <Map<String, dynamic>>[];
     for (var i = 0; i < messages.length; i++) {
@@ -189,7 +193,10 @@ class AiClient {
           ],
         },
       'contents': contents,
-      'generationConfig': {'maxOutputTokens': maxTokens},
+      'generationConfig': {
+        'maxOutputTokens': maxTokens,
+        if (temperature != null) 'temperature': temperature,
+      },
     };
     final json = await _post(
       Uri.parse('${provider.baseUrl}/v1beta/models/$model:generateContent'),
@@ -235,6 +242,7 @@ class AiClient {
     List<AiMessage> messages,
     Uint8List? image,
     String mime,
+    double? temperature,
   ) async {
     final msgs = <Map<String, dynamic>>[];
     if (system != null && system.isNotEmpty) {
@@ -264,7 +272,12 @@ class AiClient {
         'Authorization': 'Bearer $apiKey',
         'content-type': 'application/json',
       },
-      {'model': model, 'messages': msgs},
+      {
+        'model': model,
+        'messages': msgs,
+        // OpenAI's newer reasoning models reject a temperature, so it is not sent there.
+        if (temperature != null && provider.id != 'openai') 'temperature': temperature,
+      },
     );
     final choices = json['choices'];
     final u = json['usage'];

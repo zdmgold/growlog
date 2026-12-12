@@ -224,6 +224,7 @@
   "aiMayBeWrong": "AI 建议可能有误。若问题严重，请咨询当地花木店。",
   "scanDetailsMissing": "部分详情未能获取。",
   "getDetails": "获取详情",
+  "scanNoCareNumbers": "此结果没有提供养护间隔。保存后，请在植物页面设置养护计划。",
   "aiErrKeyRejected": "该密钥未被接受。请检查后重试。",
   "aiErrQuota": "此密钥已达到额度上限。请稍等片刻，或使用其他服务商。",
   "aiErrBusy": "AI 服务目前繁忙，请稍后重试。",

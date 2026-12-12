@@ -224,6 +224,7 @@
   "aiMayBeWrong": "A orientação da IA pode estar errada. Em caso de problema grave, consulte um viveiro local.",
   "scanDetailsMissing": "Alguns detalhes não chegaram.",
   "getDetails": "Obter detalhes",
+  "scanNoCareNumbers": "Este resultado não trouxe dados de cuidado. Depois de salvar, defina um cronograma de cuidados na página da planta.",
   "aiErrKeyRejected": "Essa chave não foi aceita. Verifique-a e tente novamente.",
   "aiErrQuota": "Essa chave atingiu o limite. Aguarde um pouco ou use outro provedor.",
   "aiErrBusy": "O serviço de IA está ocupado agora. Tente novamente em instantes.",

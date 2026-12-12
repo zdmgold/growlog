@@ -1,3 +1,4 @@
+import '../services/scan_cache.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import '../l10n/l10n_ext.dart';
@@ -306,6 +307,7 @@ class PlantProvider extends ValueNotifier<PlantState> {
       // Plant and scan photo files go with the data, then the scan list refreshes.
       await FileSweeper.clearAllPhotos();
       await ScanStore.instance.load();
+      await ScanCache.clear();
       await NotificationService.cancelAllReminders();
       _imageExistsCache.clear();
       _lastDeleted = null;

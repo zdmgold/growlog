@@ -224,6 +224,7 @@
   "aiMayBeWrong": "Les conseils de l’IA peuvent être erronés. Pour un problème grave, consultez une pépinière locale.",
   "scanDetailsMissing": "Certains détails ne sont pas arrivés.",
   "getDetails": "Obtenir les détails",
+  "scanNoCareNumbers": "Ce résultat ne contient aucun intervalle de soins. Après l’enregistrement, définissez un calendrier de soins sur la page de la plante.",
   "aiErrKeyRejected": "Cette clé n’a pas été acceptée. Vérifiez-la et réessayez.",
   "aiErrQuota": "Cette clé a atteint sa limite. Patientez un peu ou utilisez un autre fournisseur.",
   "aiErrBusy": "Le service d’IA est occupé en ce moment. Réessayez dans un instant.",

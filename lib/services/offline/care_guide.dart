@@ -110,6 +110,31 @@ class CareGuide {
 
   CareEntry? lookup(String species) => _byName?[species];
 
+  /// Test hook: use these entries instead of loading the asset.
+  @visibleForTesting
+  void setEntriesForTest(Map<String, CareEntry>? entries) => _byName = entries;
+
+  /// Finds the entry for a scientific name an AI returned: the full name, then genus and species
+  /// without a cultivar ("Ficus lyrata 'Bambino'"), then a genus-only entry ("Adiantum").
+  CareEntry? lookupLatin(String? latin) {
+    final map = _byName;
+    if (map == null || latin == null) return null;
+    final words = latin
+        .replaceAll(RegExp('[\'\u2018\u2019\u201C\u201D"]'), ' ')
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .toList();
+    if (words.isEmpty) return null;
+    final full = words.join(' ');
+    if (map.containsKey(full)) return map[full];
+    if (words.length >= 2) {
+      final two = '${words[0]} ${words[1]}';
+      if (map.containsKey(two)) return map[two];
+    }
+    return map[words[0]];
+  }
+
   /// Species whose common or Latin name matches the typed text, best first.
   List<CareEntry> search(String query, {int limit = 5, String lang = 'en'}) =>
       searchIn(_byName?.values ?? const [], query, limit: limit, lang: lang);

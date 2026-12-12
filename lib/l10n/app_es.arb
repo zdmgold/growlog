@@ -224,6 +224,7 @@
   "aiMayBeWrong": "La guía de la IA puede equivocarse. Ante un problema grave, consulta con un vivero local.",
   "scanDetailsMissing": "Faltan algunos detalles.",
   "getDetails": "Obtener detalles",
+  "scanNoCareNumbers": "Este resultado no incluyó datos de cuidado. Después de guardar, define un calendario de cuidados en la página de la planta.",
   "aiErrKeyRejected": "No se aceptó esa clave. Revísala e inténtalo de nuevo.",
   "aiErrQuota": "Esta clave alcanzó su límite. Espera un rato o usa otro proveedor.",
   "aiErrBusy": "El servicio de IA está ocupado ahora. Inténtalo de nuevo en un momento.",

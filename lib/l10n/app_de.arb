@@ -224,6 +224,7 @@
   "aiMayBeWrong": "KI-Hinweise können falsch sein. Bei einem ernsten Problem frage eine lokale Gärtnerei.",
   "scanDetailsMissing": "Einige Details fehlen.",
   "getDetails": "Details abrufen",
+  "scanNoCareNumbers": "Dieses Ergebnis enthält keine Pflegewerte. Lege nach dem Speichern auf der Pflanzenseite einen Pflegeplan fest.",
   "aiErrKeyRejected": "Dieser Schlüssel wurde nicht akzeptiert. Prüfe ihn und versuche es erneut.",
   "aiErrQuota": "Dieser Schlüssel hat sein Limit erreicht. Warte eine Weile oder nutze einen anderen Anbieter.",
   "aiErrBusy": "Der KI-Dienst ist gerade ausgelastet. Versuche es gleich noch einmal.",

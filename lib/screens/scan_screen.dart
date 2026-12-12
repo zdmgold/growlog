@@ -110,7 +110,8 @@ class _ScanScreenState extends State<ScanScreen>
     super.dispose();
   }
 
-  Future<void> _run() async {
+  /// [fresh] skips the saved answer for this photo (Try again, Get details).
+  Future<void> _run({bool fresh = false}) async {
     final languageName = appLanguageName(context);
     setState(() {
       _phase = _Phase.analyzing;
@@ -132,6 +133,7 @@ class _ScanScreenState extends State<ScanScreen>
         languageName: languageName,
         plantName: widget.plant?.name,
         plantSpecies: widget.plant?.species,
+        useCache: !fresh,
       );
       if (rec.isPlant) {
         await ScanStore.instance.add(rec);
@@ -181,7 +183,7 @@ class _ScanScreenState extends State<ScanScreen>
     // A scan already saved to the garden keeps its record.
     if (old != null && old.savedPlantId == null) await ScanStore.instance.delete(old);
     if (!mounted) return;
-    await _run();
+    await _run(fresh: true);
   }
 
   Future<void> _saveToGarden() async {
@@ -423,7 +425,7 @@ class _ScanScreenState extends State<ScanScreen>
                   width: double.infinity,
                   height: 52,
                   child: ElevatedButton(
-                    onPressed: _run,
+                    onPressed: () => _run(fresh: true),
                     child: Text(context.l10n.tryAgain),
                   ),
                 ),
@@ -625,6 +627,13 @@ class _ScanScreenState extends State<ScanScreen>
                     if (r.waterDays != null || r.fertilizeDays != null || r.light != null) ...[
                       const SizedBox(height: AppSpacing.lg),
                       _CareCard(record: r, isDark: isDark),
+                    ] else if (r.isPlant) ...[
+                      const SizedBox(height: AppSpacing.lg),
+                      Text(
+                        context.l10n.scanNoCareNumbers,
+                        style: AppTypography.footnote.copyWith(
+                            color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondary),
+                      ),
                     ],
                     if (r.prevention.isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.lg),

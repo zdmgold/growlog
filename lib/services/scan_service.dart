@@ -4,6 +4,8 @@ import '../models/scan_record.dart';
 import 'ai/ai_client.dart';
 import 'ai/ai_providers.dart';
 import 'ai/ai_settings.dart';
+import 'offline/care_guide.dart';
+import 'scan_cache.dart';
 import 'script_check.dart';
 
 /// Identifies a plant and checks its health from one photo.
@@ -75,13 +77,15 @@ PREVENTION:
     String languageName = 'English',
     String? plantName,
     String? plantSpecies,
+    bool useCache = true,
+    @visibleForTesting AiClient? clientOverride,
   }) async {
     final settings = AiSettings.instance;
-    final client = settings.client;
+    final client = clientOverride ?? settings.client;
     if (client == null) {
       throw const AiException('Add your API key first to scan plants.', kind: AiErrorKind.noKey);
     }
-    if (!settings.supportsVision) {
+    if (clientOverride == null && !settings.supportsVision) {
       throw const AiException(
         'The connected AI model cannot read photos. Connect a different provider or model.',
         kind: AiErrorKind.noVision,
@@ -99,17 +103,30 @@ PREVENTION:
         ],
         image: jpegBytes,
         maxTokens: 3000,
+        // Low randomness: the same photo should give the same species and care numbers.
+        temperature: 0.2,
       );
       final wasCut = client.lastWasTruncated;
       return (raw: wasCut ? dropUnfinishedLine(text) : text, cut: wasCut);
     }
 
-    var answer = await ask('');
+    // The same photo with the same provider, model and language gives the same answer without a
+    // new request. "Try again" and "Get details" skip this.
+    final cacheKey = ScanCache.keyFor(
+      jpegBytes,
+      provider: client.provider.id,
+      model: client.model,
+      language: languageName,
+      plantName: plantName,
+      plantSpecies: plantSpecies,
+    );
+    final cached = useCache ? await ScanCache.get(cacheKey) : null;
+    var answer = cached != null ? (raw: cached, cut: false) : await ask('');
     // Some models slip words or characters from another language into the answer. Ask once more,
     // keep the cleaner answer, and fall back to the first one if the second call fails.
     final ignoreSpecies = plantName != null && plantName.trim().isNotEmpty;
     final firstScore = ScriptCheck.foreignScore(answer.raw, languageName, ignoreSpecies: ignoreSpecies);
-    if (firstScore > 0) {
+    if (cached == null && firstScore > 0) {
       debugPrint('Scan answer mixes languages (score $firstScore); asking again.');
       try {
         final again = await ask(
@@ -133,6 +150,8 @@ PREVENTION:
     }
     final cut = answer.cut;
     final raw = answer.raw;
+    if (cached == null && !cut) await ScanCache.put(cacheKey, raw);
+    await CareGuide.instance.load();
     final rec = parse(raw, id: id, imagePath: imagePath, plantId: plantId, incomplete: cut);
     if (cut &&
         (!rec.isPlant ||
@@ -143,7 +162,30 @@ PREVENTION:
         kind: AiErrorKind.cutOff,
       );
     }
-    return applyKnownPlant(rec, plantName, plantSpecies);
+    return applyCareGuide(capConfidence(applyKnownPlant(rec, plantName, plantSpecies)));
+  }
+
+  /// A provider's own "High" confidence was wrong in about half of the measured scans, so it is
+  /// never shown as High: the label would say more than the app knows.
+  static ScanRecord capConfidence(ScanRecord rec) =>
+      rec.confidence.toLowerCase().startsWith('high') ? rec.copyWith(confidence: 'Medium') : rec;
+
+  /// When the species is in the bundled care guide, its watering, feeding and light replace the
+  /// AI's numbers, which varied a lot between scans of the same plant.
+  static ScanRecord applyCareGuide(ScanRecord rec) {
+    if (!rec.isPlant) return rec;
+    final e = CareGuide.instance.lookupLatin(rec.latinName);
+    if (e == null) return rec;
+    return rec.copyWith(
+      waterDays: e.waterDays,
+      fertilizeDays: e.feedDays ?? rec.fertilizeDays,
+      light: switch (e.light) {
+        CareLight.brightIndirect => 'Bright indirect',
+        CareLight.medium => 'Medium',
+        CareLight.low => 'Low',
+        CareLight.direct => 'Direct sun',
+      },
+    );
   }
 
   /// In a health check on a saved plant the name and species are known, so they come from the
