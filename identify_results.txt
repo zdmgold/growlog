@@ -1,0 +1,11 @@
+lang	photo	result	seconds	kind
+ar	0_Monstera_deliciosa	guesses	40	chooser
+he	1_Aloe_vera	guesses	35	confident
+ko	2_Epipremnum_aureum	guesses	40	chooser
+zh	3_Zamioculcas_zamiifolia	guesses	32	confident
+ja	4_Ficus_lyrata	guesses	32	confident
+de	0_Monstera_deliciosa	guesses	32	chooser
+hi	1_Aloe_vera	guesses	39	confident
+fr	2_Epipremnum_aureum	guesses	41	chooser
+es	3_Zamioculcas_zamiifolia	guesses	39	confident
+pt	4_Ficus_lyrata	guesses	31	confident
