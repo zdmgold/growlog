@@ -167,6 +167,15 @@ Items below stay open until the owner closes them. Nothing here has been done.
   Over 4 runs the same photos gave different answers each time, so these counts are not stable.
 - Korean result had no Suggested care card (the model returned no care values); Hindi text quality still poor.
 
+### Seeded screens run on items 9-12 (run 48534714804 on a37b3e2, 10 Dec 2026)
+- Overflow lines: 0 in all 10 languages (the previous seeded run had 21 px in German and 14 px in French). Error lines: 0, so no Hero tag error
+  when plant pages open. This confirms items 10 and 11 on the emulator.
+- Item 12 confirmed on screen: the overdue badge reads "Riego atrasado" (es), "Arrosage en retard" (fr), "Rega atrasado" (pt) and
+  "Gießen überfällig" (de) in the Garden grid.
+- SUMMARY pass=116 fail=5 notfound=58. All 5 failures (ko, ja, de, hi, fr plant P05) are the script: its fast swipe flung the grid past
+  P05 (the screen it ended on showed P15-P17), so the "in 5 days" check never ran. Fixed in 3a84443 (slow scroll, up to 16 tries); not yet re-run.
+- The seeded run does not cover the reminder notification text or "Unknown plant" (item 9), which stay covered by unit tests.
+
 ## Work still to do
 - Review of the care guide and symptom text; native review of all translations.
 - Result caching by image.
