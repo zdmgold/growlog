@@ -92,7 +92,10 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
   void _applySpecies(CareEntry e) {
     _applying = true;
     _speciesController.text = e.species;
-    if (_nameController.text.trim().isEmpty) _nameController.text = e.common;
+    if (_nameController.text.trim().isEmpty) {
+      _nameController.text =
+          e.commonIn(Localizations.localeOf(context).languageCode);
+    }
     _days[CareType.water]!.text = '${e.waterDays}';
     _on[CareType.water] = true;
     final feed = e.feedDays;
@@ -269,7 +272,8 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
             ),
           ),
           _SpeciesSuggestions(
-            matches: CareGuide.instance.search(_query),
+            matches: CareGuide.instance
+                .search(_query, lang: Localizations.localeOf(context).languageCode),
             query: _query,
             showEmpty: _fromSpecies,
             isDark: isDark,
@@ -642,7 +646,7 @@ class _SpeciesSuggestions extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(e.common,
+                                    Text(e.commonIn(Localizations.localeOf(context).languageCode),
                                         style: AppTypography.callout
                                             .copyWith(color: ink)),
                                     Text(e.species,

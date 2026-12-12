@@ -117,6 +117,7 @@ class _OfflineIdentifyScreenState extends State<OfflineIdentifyScreen> {
   /// photo so it survives the camera's temporary file being cleared.
   Future<void> _remember(IdentifyResult r) async {
     if (!r.accepted || r.guesses.isEmpty) return;
+    final lang = Localizations.localeOf(context).languageCode;
     try {
       final id = const Uuid().v4();
       final dir = await getApplicationDocumentsDirectory();
@@ -128,7 +129,7 @@ class _OfflineIdentifyScreenState extends State<OfflineIdentifyScreen> {
         id: id,
         imagePath: stored,
         createdAt: DateTime.now(),
-        commonName: care?.common ?? top.species,
+        commonName: care?.commonIn(lang) ?? top.species,
         latinName: top.species,
         confidence: r.confident ? 'High' : 'Medium',
         source: 'device',
@@ -176,6 +177,7 @@ class _OfflineIdentifyScreenState extends State<OfflineIdentifyScreen> {
   Future<void> _save() async {
     final name = _selected;
     if (name == null || _saving) return;
+    final lang = Localizations.localeOf(context).languageCode;
     setState(() => _saving = true);
     HapticFeedback.mediumImpact();
     try {
@@ -185,7 +187,7 @@ class _OfflineIdentifyScreenState extends State<OfflineIdentifyScreen> {
       final plantId = const Uuid().v4();
       final now = DateTime.now();
       final care = CareGuide.instance.lookup(name);
-      final displayName = care?.common ?? name;
+      final displayName = care?.commonIn(lang) ?? name;
       await widget.plantProvider.addPlant(
         Plant(
           id: plantId,
@@ -458,7 +460,8 @@ class _GuessTile extends StatelessWidget {
                   children: [
                     if (care != null)
                       Text(
-                        care!.common,
+                        care!.commonIn(
+                            Localizations.localeOf(context).languageCode),
                         style: TextStyle(
                           fontFamily: AppTypography.serif,
                           fontSize: 18,
