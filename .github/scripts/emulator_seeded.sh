@@ -24,6 +24,7 @@ ensure_app(){ infront && return 0; say "  (app not in front -> relaunching)"; la
 allow_dialog(){ dump cur; if grep -q "send you notifications" "$OUT/cur.xml" 2>/dev/null; then XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Allow") && { set -- $XY; adb shell input tap "$1" "$2"; sleep 2; say "  (notification dialog: tapped Allow)"; }; fi; }
 tap(){ ensure_app; allow_dialog; dump cur; local XY; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$@") || { say "  NOT FOUND: $*"; NOTFOUND=$((NOTFOUND+1)); return 1; }; set -- $XY; adb shell input tap "$1" "$2"; sleep 2; return 0; }
 scrolldn(){ adb shell input swipe 540 1700 540 600 300; sleep 1; }
+scrollslow(){ adb shell input swipe 540 1700 540 1000 1100; sleep 1; }   # little fling, so a card is not skipped
 key(){ python3 $SC key "$1" "$2"; }
 overflow(){ adb logcat -d -s flutter | grep -c "overflowed"; }
 LAST_OV=0
@@ -35,7 +36,7 @@ verify(){ local name=$1 l=$2 r=$3; shift 3; local xs=""; for s in a b c; do [ -f
 openplant(){ # lang name
   tap "$(key $1 navGarden)"; sleep 2; tap "$(key $1 plantsTab)"; sleep 1
   local PC; PC=$(key $1 openPlantLabel | sed "s/{name}/$2/")
-  for t in 1 2 3 4 5 6 7 8; do tap "$PC" "$2" && break; scrolldn; done; sleep 3; }
+  for t in $(seq 1 16); do tap "$PC" "$2" && break; scrollslow; done; sleep 3; }
 
 say "===== seed the database ====="
 adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1
