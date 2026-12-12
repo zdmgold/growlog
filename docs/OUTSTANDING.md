@@ -40,8 +40,11 @@ Items below stay open until the owner closes them. Nothing here has been done.
 11. DONE (909ee24): the German (21 px) and French (14 px) overflow was the Doctor history tile on the plant page (health pill and date in a Row, 80 ms after the plant page opened); now a Wrap. To be confirmed by the next seeded emulator run.
 12. DONE (7de970b): the care badge and the "logged" snackbar use noun forms (es "Riego atrasado", fr "Arrosage en retard", pt "Rega atrasado"); 6 strings x 11 languages, tested. Other phrases (Mark done, Log, Fewer/More days) still use the plain labels.
 13. DONE (run 47067522004): offline model run in every language, 44/44 checks, see docs/i18n-review/README.md.
-14. Common names of the 107 species are English-only in every language (care_guide.json): needs per-language common names (content
-    work) or the Latin name shown first.
+14. BUILT, not yet seen on a screen (67d11d1, compile check passed, 146 tests): assets/care/common_names.json holds per-language common names
+    for the 107 species. Coverage (names given / 107): es 95, fr 93, de 95, pt 94, ja 97, ko 86, zh 95, he 25, ar 19, hi 13. Blank where the
+    developer was not confident of an established name; those fall back to the English name. Used in the offline result tiles, Save to garden
+    (plant name), the Scans history name and Add Plant (search by local name, prefill). Machine drafts, no native-speaker review. Not
+    confirmed on an emulator yet. Arabic, Hindi and Hebrew are thin and need a native speaker to extend.
 15. CLOSED, not a bug (checked in the code 9 Dec): Save is deliberately disabled (greyed) until a candidate is chosen; the sentence above the list asks the user to pick. The first emulator run tapped a disabled button.
 16. Doctor (AI health check) and the cloud scan: not exercised in any language until a key is supplied (item 8).
 
