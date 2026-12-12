@@ -140,6 +140,8 @@ PYX
       if [ -n "$XY" ]; then set -- $XY; adb shell input tap "$1" "$2"; sleep 3; say "  chooser: tapped the first candidate at ($1,$2)"; capture_scroll ${L}_chosen; verify ${L}_chosen $L 0.6 offCareTitle offCareNote offSecondOpinion saveToGarden
       else say "  chooser: no candidate card found"; fi
     fi
+    NR=$(python3 .github/scripts/names_check.py "$L" "$OUT/${L}_result_"*.xml "$OUT/${L}_chosen"*.xml 2>&1); echo "$NR" >> "$LOG"
+    if echo "$NR" | grep -q "RESULT PASS"; then say "PASS: ${L}_common_name"; PASSES=$((PASSES+1)); elif echo "$NR" | grep -q "RESULT FAIL"; then say "FAIL: ${L}_common_name"; FAILS=$((FAILS+1)); else say "SKIP: ${L}_common_name (no species on screen)"; fi
     for k in 1 2 3 4 5 6; do dump cur; python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$(key $L saveToGarden)" >/dev/null 2>&1 && break; adb shell input swipe 540 1900 540 700 500; sleep 1; done
     if tap "$(key $L saveToGarden)"; then sleep 9; leave_ad; capture ${L}_saved; verify ${L}_saved $L 1.0 navHome navGarden   # saving returns to Home; the alarms count below proves the save
       [ "$IDX" = 1 ] && { say "  alarms mentioning the app after the first save: $(adb shell dumpsys alarm 2>/dev/null | grep -c "$PKG")"; }
