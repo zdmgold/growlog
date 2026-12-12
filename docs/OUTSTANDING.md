@@ -40,7 +40,9 @@ Items below stay open until the owner closes them. Nothing here has been done.
 11. DONE (909ee24): the German (21 px) and French (14 px) overflow was the Doctor history tile on the plant page (health pill and date in a Row, 80 ms after the plant page opened); now a Wrap. To be confirmed by the next seeded emulator run.
 12. DONE (7de970b): the care badge and the "logged" snackbar use noun forms (es "Riego atrasado", fr "Arrosage en retard", pt "Rega atrasado"); 6 strings x 11 languages, tested. Other phrases (Mark done, Log, Fewer/More days) still use the plain labels.
 13. DONE (run 47067522004): offline model run in every language, 44/44 checks, see docs/i18n-review/README.md.
-14. BUILT, not yet seen on a screen (67d11d1, compile check passed, 146 tests): assets/care/common_names.json holds per-language common names
+14. BUILT and CONFIRMED on the emulator (run 48962698970 on 0205b64: SUMMARY pass=54 fail=0 notfound=0, 0 overflow lines, 0 GrowLog error lines;
+    every language's result screen showed the app-language name, or the English fallback where blank; Korean screenshot viewed). Compile check on 67d11d1: 146 tests.
+    Seen in the screenshot: a candidate list can mix a local name with an English fallback (e.g. Korean 포토스 / Satin pothos / 아레카야자). Original entry: assets/care/common_names.json holds per-language common names
     for the 107 species. Coverage (names given / 107): es 95, fr 93, de 95, pt 94, ja 97, ko 86, zh 95, he 25, ar 19, hi 13. Blank where the
     developer was not confident of an established name; those fall back to the English name. Used in the offline result tiles, Save to garden
     (plant name), the Scans history name and Add Plant (search by local name, prefill). Machine drafts, no native-speaker review. Not
