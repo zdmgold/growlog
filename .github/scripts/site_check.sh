@@ -5,7 +5,8 @@ OUT=/tmp/site; mkdir -p $OUT; R=$OUT/report.txt; : > $R
 say(){ echo "$*" | tee -a $R; }
 say "site check $(date -u +%FT%TZ) base=$BASE repo=$(git rev-parse --short HEAD)"
 chk(){ # url-path repo-file
-  local p=$1 f=$2 code ct size body="$OUT/$(echo "$p" | tr '/.' '__').body"
+  local p=$1 f=$2 code body
+  body="$OUT/$(echo "$p" | tr '/.' '__').body"
   code=$(curl -s -L -o "$body" -w "%{http_code}|%{content_type}|%{size_download}" --max-time 40 "$BASE$p")
   local c=${code%%|*}; local rest=${code#*|}
   local same="n/a"
