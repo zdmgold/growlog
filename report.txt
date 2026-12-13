@@ -1,0 +1,28 @@
+site check 2026-12-13T08:04:34Z base=https://growlog.zdmgold.workers.dev repo=ec068f2
+/ -> HTTP 200 | text/html|3409 | identical-to-repo
+/privacy -> HTTP 200 | text/html|5030 | identical-to-repo
+/support -> HTTP 200 | text/html|3130 | identical-to-repo
+/terms -> HTTP 200 | text/html|4311 | identical-to-repo
+/contact -> HTTP 200 | text/html|1336 | identical-to-repo
+/privacy.html -> HTTP 200 | text/html|5030 | identical-to-repo
+/style.css -> HTTP 200 | text/css|2643 | identical-to-repo
+/fonts/Fraunces-700.ttf -> HTTP 200 | font/ttf|73000 | identical-to-repo
+/images/logo.png -> HTTP 200 | image/png|17425 | identical-to-repo
+/images/favicon.png -> HTTP 200 | image/png|3861 | identical-to-repo
+/images/apple-touch-icon.png -> HTTP 200 | image/png|6868 | identical-to-repo
+/badges/google-play.png -> HTTP 200 | image/png|55578 | identical-to-repo
+/badges/app-store.png -> HTTP 200 | image/png|47328 | identical-to-repo
+--- content checks on the live pages
+privacy: has 'Ads and your choices'
+_: no placeholder text
+_: email written out 0 time(s)
+_privacy: no placeholder text
+_privacy: email written out 0 time(s)
+_support: no placeholder text
+_support: email written out 0 time(s)
+_terms: no placeholder text
+_terms: email written out 0 time(s)
+_contact: no placeholder text
+_contact: email written out 1 time(s)
+privacy: no 'never leaves the device' claim found
+privacy: mentions the AI provider/key
