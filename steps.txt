@@ -1,0 +1,36 @@
+===== multi-provider: connect Groq first =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  key typed: 56 of 56 characters (attempt 1)
+PASS: groq connected
+===== connect Google Gemini second =====
+  (app not in front -> relaunching)
+  key typed: 53 of 53 characters (attempt 1)
+PASS: gemini connected as the active provider
+  screen: Back || Connect AI || Connected to Google Gemini | Model | gemini-3.8-flash || Remove key || Switch provider || Anthropic (Claude) | Pay as you go || OpenAI | Pay as you go || Google Gemini | Free tier available | Active || xAI (Grok) | Check pricing || Mistral | Check pricing || Groq | Free tier available | Saved || OpenRouter | Some free models || Cerebras | Free tier available
+PASS: the first provider (Groq) is listed as Saved
+===== switch back to Groq with Use this (no request) =====
+  (app not in front -> relaunching)
+PASS: a saved provider offers Use this
+  (app not in front -> relaunching)
+PASS: Use this switches to Groq
+  AI calls made by switching: 0
+PASS: switching made no AI request
+===== restart: the active provider and the saved key survive =====
+PASS: after a restart Home shows Groq as connected
+  (app not in front -> relaunching)
+PASS: Connect AI shows Groq active after a restart
+PASS: Gemini is still Saved after a restart
+===== remove the saved provider's key =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+PASS: removing a saved key leaves Groq active
+PASS: Gemini is no longer listed as Saved
+===== remove the active key: none stays active =====
+  (app not in front -> relaunching)
+PASS: removing the active key leaves no provider connected
+overflow lines total: 0
+GrowLog-related error lines: 0
+keys leaked into report files: 0
+SUMMARY pass=12 fail=0 notfound=0
