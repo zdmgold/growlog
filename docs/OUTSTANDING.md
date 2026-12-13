@@ -189,3 +189,13 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Nothing has run on a phone since the Nov 5 build, and no signed APK has been
   built or installed. No iPhone run has ever happened.
 - App Store link for the website badge once a listing exists.
+
+## Scan fixes round (5bf5dc0, compile check passed with 158 tests; Groq run 49030234532: pass=41 fail=0 notfound=0)
+- BUILT and seen in the Groq run: care numbers come from the care guide when the species is in it (Aloe vera 14 d / feed 60 d / bright indirect,
+  ZZ 14 / 60 / medium, Ficus elastica 8 / 45 / bright indirect all matched the guide on screen); no result showed High confidence (all Medium);
+  Groq accepted the temperature (0.2); 0 overflow lines, 0 GrowLog error lines.
+- BUILT, covered by unit tests only (never seen on a real provider): answer cache (the run scans each photo once, so it was not exercised),
+  re-ask path (scripted-client tests), "no care numbers" note (all 10 scans had numbers).
+- Run result: 9 of 10 scans completed; the Korean scan hit Groq's free limit twice and showed the localized message. Monstera photo still named a daisy.
+- Not verified: temperature on providers other than Groq (OpenAI is excluded on purpose); guide with no feeding keeps the AI's feeding number.
+- Still open by nature: the model can name a wrong plant; Hindi quality; mixed local/English names in candidate lists (needs native names for ar/hi/he).
