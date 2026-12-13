@@ -61,8 +61,6 @@ leave_ad(){ local t; for t in 1 2 3 4; do dump cur; if { focused | grep -q "AdAc
 
 
 # ---- Keyed run: Groq key connected through the Connect AI screen, then cloud scans from the gallery in 10 languages,
-[ -z "$KEYV" ] && { say "NO KEY IN ENV"; exit 1; }
-say "provider under test: $PROVIDER_TILE"
 screentext(){ python3 - "$1" <<'PYX'
 import re,sys,html
 v=[html.unescape(x).replace("\n"," | ") for x in re.findall(r'(?:text|content-desc)="([^"]+)"',open(sys.argv[1],encoding="utf8").read()) if x.strip()]
@@ -104,6 +102,7 @@ PYX
 
 # ---- Multi-provider switching: connect Groq, then Gemini; Saved marker, Use this without a request, restart, both Remove key paths ----
 GROQ_K="${GROQ_TEST_KEY:-}"; GEM_K="${GEMINI_TEST_KEY:-}"; KEYV=""
+[ -z "$GROQ_K" ] || [ -z "$GEM_K" ] && { say "NO KEY IN ENV"; exit 1; }
 type_key(){ # types the key in small chunks and checks how many characters the field really holds
   local n=${#KEYV} t i got k
   for t in 1 2 3 4; do
