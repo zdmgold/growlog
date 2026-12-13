@@ -1,3 +1,4 @@
+import '../services/offline/offline_model_service.dart';
 import '../services/review_prompt.dart';
 import '../utils/image_sizes.dart';
 import 'dart:io';
@@ -125,7 +126,7 @@ class _ScanScreenState extends State<ScanScreen>
       final stored = '${dir.path}/scan_$id.jpg';
       await File(stored).writeAsBytes(bytes);
 
-      final rec = await ScanService.analyze(
+      final rec0 = await ScanService.analyze(
         bytes,
         id: id,
         imagePath: stored,
@@ -135,6 +136,7 @@ class _ScanScreenState extends State<ScanScreen>
         plantSpecies: widget.plant?.species,
         useCache: !fresh,
       );
+      final rec = await _withDeviceCheck(rec0, stored);
       if (rec.isPlant) {
         await ScanStore.instance.add(rec);
         final plant = widget.plant;
@@ -174,6 +176,21 @@ class _ScanScreenState extends State<ScanScreen>
         _error = context.l10n.scanFailedGeneric;
       });
     }
+  }
+
+  /// Shows "High" confidence only when the on-device model, if installed, names the same species
+  /// for this photo. Without the model, or for a health check on a saved plant, High becomes Medium.
+  Future<ScanRecord> _withDeviceCheck(ScanRecord rec, String photoPath) async {
+    String? deviceTop;
+    if (rec.isPlant && widget.plant == null && OfflineModelService.instance.isInstalled) {
+      try {
+        final r = await OfflineModelService.instance.identify(photoPath);
+        if (r.accepted && r.guesses.isNotEmpty) deviceTop = r.guesses.first.species;
+      } catch (e) {
+        debugPrint('On-device check failed, confidence not confirmed: $e');
+      }
+    }
+    return ScanService.finalConfidence(rec, deviceTop);
   }
 
   /// Asks again after a cut-off answer; the incomplete scan is removed so it is not listed twice.

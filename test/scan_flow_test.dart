@@ -173,9 +173,30 @@ void main() {
       expect(r.waterDays, 9);
     });
 
-    test('High confidence is never shown as High', () async {
-      expect((await run(FakeClient([answer(confidence: 'High')]))).confidence, 'Medium');
-      expect((await run(FakeClient([answer(confidence: 'Low')]), useCache: false)).confidence, 'Low');
+    test('analyze returns the provider confidence unchanged', () async {
+      expect((await run(FakeClient([answer(confidence: 'High')]))).confidence, 'High');
+    });
+
+    test('High is kept only when the on-device model names the same species', () async {
+      final high = (await run(FakeClient([answer(confidence: 'High')])));
+      expect(ScanService.finalConfidence(high, 'Aloe vera').confidence, 'High');
+      expect(ScanService.finalConfidence(high, 'Ficus lyrata').confidence, 'Medium');
+      expect(ScanService.finalConfidence(high, null).confidence, 'Medium');
+    });
+
+    test('Medium and Low are never raised by the check', () async {
+      final med = (await run(FakeClient([answer(confidence: 'Medium')]), useCache: false));
+      final low = (await run(FakeClient([answer(confidence: 'Low')]), useCache: false));
+      expect(ScanService.finalConfidence(med, 'Aloe vera').confidence, 'Medium');
+      expect(ScanService.finalConfidence(low, 'Aloe vera').confidence, 'Low');
+    });
+
+    test('species comparison ignores cultivars and accepts a genus-only entry', () {
+      expect(ScanService.sameSpecies("Ficus lyrata 'Bambino'", 'Ficus lyrata'), isTrue);
+      expect(ScanService.sameSpecies('Adiantum raddianum', 'Adiantum'), isTrue);
+      expect(ScanService.sameSpecies('Ficus lyrata', 'Ficus elastica'), isFalse);
+      expect(ScanService.sameSpecies('Aloe vera', null), isFalse);
+      expect(ScanService.sameSpecies(null, null), isFalse);
     });
   });
 }

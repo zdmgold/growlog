@@ -121,6 +121,7 @@ PREVENTION:
       plantSpecies: plantSpecies,
     );
     final cached = useCache ? await ScanCache.get(cacheKey) : null;
+    if (cached != null) debugPrint('Scan answered from the saved answer (no request).');
     var answer = cached != null ? (raw: cached, cut: false) : await ask('');
     // Some models slip words or characters from another language into the answer. Ask once more,
     // keep the cleaner answer, and fall back to the first one if the second call fails.
@@ -162,13 +163,36 @@ PREVENTION:
         kind: AiErrorKind.cutOff,
       );
     }
-    return applyCareGuide(capConfidence(applyKnownPlant(rec, plantName, plantSpecies)));
+    return applyCareGuide(applyKnownPlant(rec, plantName, plantSpecies));
   }
 
   /// A provider's own "High" confidence was wrong in about half of the measured scans, so it is
-  /// never shown as High: the label would say more than the app knows.
-  static ScanRecord capConfidence(ScanRecord rec) =>
-      rec.confidence.toLowerCase().startsWith('high') ? rec.copyWith(confidence: 'Medium') : rec;
+  /// only shown when the on-device model's top guess is the same species ([deviceTop], a Latin
+  /// name, or null when the model is not installed or gave no answer). Otherwise High becomes
+  /// Medium. Medium and Low are never raised.
+  static ScanRecord finalConfidence(ScanRecord rec, String? deviceTop) {
+    final high = rec.confidence.toLowerCase().startsWith('high');
+    final agrees = sameSpecies(rec.latinName, deviceTop);
+    debugPrint('Confidence check: provider=${rec.confidence} cloud=${rec.latinName} '
+        'device=${deviceTop ?? 'none'} agrees=$agrees');
+    if (!high || agrees) return rec;
+    return rec.copyWith(confidence: 'Medium');
+  }
+
+  /// Same species by genus and species, ignoring cultivar names and quotes. An entry that is only
+  /// a genus ("Adiantum") agrees with any species of that genus.
+  static bool sameSpecies(String? a, String? b) {
+    List<String> words(String? v) => (v ?? '')
+        .toLowerCase()
+        .replaceAll(RegExp('[\'\u2018\u2019\u201C\u201D"]'), ' ')
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .toList();
+    final x = words(a), y = words(b);
+    if (x.isEmpty || y.isEmpty || x[0] != y[0]) return false;
+    if (x.length == 1 || y.length == 1) return true;
+    return x[1] == y[1];
+  }
 
   /// When the species is in the bundled care guide, its watering, feeding and light replace the
   /// AI's numbers, which varied a lot between scans of the same plant.

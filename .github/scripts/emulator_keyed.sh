@@ -190,6 +190,33 @@ for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
   sleep 20   # pacing for the free tier
 done
 
+# ---- Repeat scan: the same photo again in Portuguese, at 200% text size ----
+# The answer should come from the saved answer (no new request, a few seconds), and the result
+# screen is checked for overflow at the largest text size.
+say "===== repeat scan: same photo, pt, font scale 2.0 ====="
+USAGE0=$(adb logcat -d -s flutter | grep -c "AI usage")
+HIT0=$(adb logcat -d -s flutter | grep -c "saved answer (no request)")
+f=${PH[$(( (IDX-1) % NP ))]}; base=$(basename "$f" .jpg); strip_push "$f" "gk_repeat_$base"
+adb shell settings put system font_scale 2.0
+adb shell am force-stop $PKG; adb shell cmd locale set-app-locales $PKG --locales pt >/dev/null 2>&1
+launch 18; OV0=$(overflow); L=pt
+if tap "$(key pt gallery)"; then
+  sleep 5; dump cur
+  XY=$(pick_first_thumb "$OUT/cur.xml") || XY="180 1580"; set -- $XY; adb shell input tap "$1" "$2"
+  T2=$(date +%s); RES=$(wait_result); SECS=$(( $(date +%s) - T2 ))
+  say "  repeat scan ($base) -> $RES after ${SECS}s"
+  capture_scroll pt_repeat_large
+  USAGE1=$(adb logcat -d -s flutter | grep -c "AI usage"); HIT1=$(adb logcat -d -s flutter | grep -c "saved answer (no request)")
+  say "  AI calls made by the repeat scan: $((USAGE1-USAGE0))"; say "  saved-answer hits: $((HIT1-HIT0))"
+  if [ "$RES" = ok ] && [ $((USAGE1-USAGE0)) -eq 0 ] && [ $((HIT1-HIT0)) -ge 1 ]; then say "PASS: repeat scan answered from the saved answer"; PASSES=$((PASSES+1)); else say "FAIL: repeat scan was not answered from the saved answer"; FAILS=$((FAILS+1)); fi
+  say "  result text at 200%: $(for x in a b c; do screentext "$OUT/pt_repeat_large_$x.xml"; done | head -c 900)"
+  OVN=$(( $(overflow) - OV0 )); say "  overflow lines at 200% text: $OVN"
+  if [ "$OVN" -eq 0 ]; then say "PASS: scan result at 200% text has no overflow"; PASSES=$((PASSES+1)); else say "FAIL: overflow on the scan result at 200% text"; FAILS=$((FAILS+1)); fi
+  adb logcat -d -s flutter | grep "Confidence check" | sed 's/^.*flutter *: *//' | cut -c1-200 | while read -r l; do say "  $l"; done
+else say "  gallery not found for the repeat scan"; fi
+adb shell input keyevent 4; sleep 2
+adb shell settings put system font_scale 1.0
+
 # ---- Doctor on a saved plant (English and Arabic) ----
 for entry in en:en ar:ar; do
   L=${entry%%:*}; TAG=${entry#*:}; say "===== Doctor ($L) ====="

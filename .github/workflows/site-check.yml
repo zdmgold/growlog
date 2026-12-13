@@ -1,0 +1,26 @@
+name: Website Check
+
+# Manual only. Fetches the live website and compares it with website/ in this repo.
+# The report goes to the ci-report-site branch. Nothing is built or uploaded.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/scripts/site_check.sh
+      - name: Publish report to ci-report-site branch
+        if: always()
+        run: |
+          set -e
+          cd /tmp/site && rm -rf .git
+          git init -q && git checkout -q -b ci-report-site
+          git config user.name "ci" && git config user.email "ci@example.com"
+          git add report.txt && git commit -qm "site check report"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-report-site
