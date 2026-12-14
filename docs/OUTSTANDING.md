@@ -210,3 +210,16 @@ Items below stay open until the owner closes them. Nothing here has been done.
   re-run needed to confirm. The scan RESULT screen at 200% text rendered (text read) but its layout was not inspected visually.
 - Website (site check): all pages/assets identical to the repo; privacy page has the ads section and AI-key wording; no placeholder text.
 - iOS compile (manual run): both jobs finished with success; report not read.
+
+## Results of the confidence cross-check and 200% text re-run (791ba3d / ab47625)
+- CONFIRMED (keyed Groq re-run 49197038310): SUMMARY pass=46 fail=0 notfound=0; the 94 px overflow on the scan screen is gone (0 overflow lines
+  at 200% text); repeat scan of the same photo made 0 AI calls with 1 saved-answer hit (8 s); the scan result at 200% text read correctly
+  ("Saudavel | Confianca media | Figueira | Ficus ..."), layout not inspected visually. With no model installed every scan logged device=none
+  and 9 of 11 provider answers that said High were shown as Medium.
+- CONFIRMED (crosscheck run 49200806935, model installed + Groq key, 5 real photos, English): SUMMARY pass=6 fail=0. Provider said High on all 5.
+  Device agreed on 3 (Aloe vera, ZZ plant, Ficus lyrata) -> shown High. Device disagreed on 2 -> shown Medium: Monstera photo (cloud
+  Eupatorium capillifolium, device Philodendron bipinnatifidum, both wrong) and Epipremnum photo (cloud Musa acuminata WRONG, device
+  Epipremnum aureum right). Small sample (5 photos, one run, one provider). Medium/Low-stay-unraised is covered by unit tests only.
+- Script notes (not app bugs): 'NOT FOUND: Second opinion with AI' lines are failed first attempts before scrolling; 'offline result: timeout'
+  on 3 photos is my wait loop not detecting the offline result screen within 180 s on the slow emulator (the second-opinion tap still worked).
+- Still unproven: the same flow on a real phone; other providers; non-English languages for the confidence label.
