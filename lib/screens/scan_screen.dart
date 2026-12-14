@@ -395,9 +395,12 @@ class _ScanScreenState extends State<ScanScreen>
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Text(
-                      context.l10n.lookingClosely,
-                      style: AppTypography.callout.copyWith(color: Colors.white),
+                    // Flexible: at large text sizes a long translation wraps instead of overflowing.
+                    Flexible(
+                      child: Text(
+                        context.l10n.lookingClosely,
+                        style: AppTypography.callout.copyWith(color: Colors.white),
+                      ),
                     ),
                   ],
                 ),
