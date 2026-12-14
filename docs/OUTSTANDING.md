@@ -199,3 +199,14 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Run result: 9 of 10 scans completed; the Korean scan hit Groq's free limit twice and showed the localized message. Monstera photo still named a daisy.
 - Not verified: temperature on providers other than Groq (OpenAI is excluded on purpose); guide with no feeding keeps the AI's feeding number.
 - Still open by nature: the model can name a wrong plant; Hindi quality; mixed local/English names in candidate lists (needs native names for ar/hi/he).
+
+## Confidence cross-check, cache, multi-provider (fa7f82c / 263e00a / 791ba3d)
+- BUILT: High confidence is shown only when the on-device model is installed and its top guess is the same species; otherwise Medium. Unit tests
+  only; never run end to end with the model installed (the keyed run has no model: 9 of 11 provider answers said High, all shown as Medium).
+- CONFIRMED (Groq run 49109909278): the answer cache works (repeat scan of the same photo: 0 AI calls, 1 saved-answer hit, 10 s).
+- CONFIRMED (multi-provider run 49109911027): SUMMARY pass=12 fail=0: Groq then Gemini connect, Groq listed Saved, Use this switches with 0 AI
+  requests, survives a restart, removing a saved key leaves the active one, removing the active key leaves none. Gemini connected as gemini-3.8-flash.
+- BUG FOUND (Groq run): the scan screen's 'looking closely' pill overflowed by 94 px at 200% text in Portuguese. Fixed in 791ba3d (Flexible);
+  re-run needed to confirm. The scan RESULT screen at 200% text rendered (text read) but its layout was not inspected visually.
+- Website (site check): all pages/assets identical to the repo; privacy page has the ads section and AI-key wording; no placeholder text.
+- iOS compile (manual run): both jobs finished with success; report not read.
