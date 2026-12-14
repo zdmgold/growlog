@@ -1,0 +1,55 @@
+===== download the offline model (English) =====
+model installed after 194s
+model installed: yes
+total 301620
+drwx------ 2 u0_a192 u0_a192      4096 2026-12-14 03:00 .
+drwxrwx--x 3 u0_a192 u0_a192      4096 2026-12-14 02:57 ..
+-rw------- 1 u0_a192 u0_a192 308645666 2026-12-14 03:00 bioclip2_image_int8.onnx
+-rw------- 1 u0_a192 u0_a192      1337 2026-12-14 03:00 installed.json
+-rw------- 1 u0_a192 u0_a192      2296 2026-12-14 03:00 species.json
+-rw------- 1 u0_a192 u0_a192    164352 2026-12-14 03:00 text_embeddings_fp16.bin
+===== connect Groq (Home > Ask Paul > Add your API key) =====
+  key typed: 56 of 56 characters (attempt 1)
+PASS: groq connected with the offline model installed
+photos available: 5
+===== 0_Monstera_deliciosa =====
+  offline result: ok
+  NOT FOUND: Second opinion with AI
+  second opinion tapped: yes
+  cloud result: ok
+  log: Confidence check: provider=High cloud=Eupatorium capillifolium device=Philodendron bipinnatifidum agrees=false
+PASS: 0_Monstera_deliciosa: shown 'Medium' matches the rule (provider=High device=Philodendron bipinnatifidum agrees=false -> Medium)
+===== 1_Aloe_vera =====
+  offline result: timeout
+  NOT FOUND: Second opinion with AI
+  second opinion tapped: yes
+  cloud result: error
+  after retry: ok
+  log: Confidence check: provider=High cloud=Aloe vera device=Aloe vera agrees=true
+PASS: 1_Aloe_vera: shown 'High' matches the rule (provider=High device=Aloe vera agrees=true -> High)
+===== 2_Epipremnum_aureum =====
+  offline result: ok
+  NOT FOUND: Second opinion with AI
+  second opinion tapped: yes
+  cloud result: ok
+  log: Confidence check: provider=High cloud=Musa acuminata device=Epipremnum aureum agrees=false
+PASS: 2_Epipremnum_aureum: shown 'Medium' matches the rule (provider=High device=Epipremnum aureum agrees=false -> Medium)
+===== 3_Zamioculcas_zamiifolia =====
+  offline result: timeout
+  NOT FOUND: Second opinion with AI
+  second opinion tapped: yes
+  cloud result: ok
+  log: Confidence check: provider=High cloud=Zamioculcas zamiifolia device=Zamioculcas zamiifolia agrees=true
+PASS: 3_Zamioculcas_zamiifolia: shown 'High' matches the rule (provider=High device=Zamioculcas zamiifolia agrees=true -> High)
+===== 4_Ficus_lyrata =====
+  offline result: timeout
+  NOT FOUND: Second opinion with AI
+  second opinion tapped: yes
+  cloud result: ok
+  log: Confidence check: provider=High cloud=Ficus lyrata device=Ficus lyrata agrees=true
+PASS: 4_Ficus_lyrata: shown 'High' matches the rule (provider=High device=Ficus lyrata agrees=true -> High)
+provider said High and the device agreed: 3 photo(s); provider said High and the device disagreed or had no answer: 2 photo(s)
+overflow lines total: 0
+GrowLog-related error lines: 0
+key leaked into report files: 0
+SUMMARY pass=6 fail=0 notfound=5

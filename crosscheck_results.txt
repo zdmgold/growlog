@@ -1,0 +1,6 @@
+photo	offline	provider	device	agrees	shown	expected
+0_Monstera_deliciosa	ok	High	Philodendron bipinnatifidum	false	Medium	Medium
+1_Aloe_vera	timeout	High	Aloe vera	true	High	High
+2_Epipremnum_aureum	ok	High	Epipremnum aureum	false	Medium	Medium
+3_Zamioculcas_zamiifolia	timeout	High	Zamioculcas zamiifolia	true	High	High
+4_Ficus_lyrata	timeout	High	Ficus lyrata	true	High	High
