@@ -1,0 +1,349 @@
+provider under test: Groq
+===== connect Groq through the Connect AI screen (English) =====
+  tapped the key field at (459,2187)
+  key typed: 56 of 56 characters (attempt 1)
+connect result: connected
+  connect screen text: Back || Connect AI || Connected to Groq | Model | qwen/qwen3.8-27b || Remove key || Switch provider || Anthropic (Claude) | Pay as you go || OpenAI | Pay as you go || Google Gemini | Free tier available || xAI (Grok) | Check pricing || Mistral | Check pricing || Groq | Free tier available | Active || OpenRouter | Some free models || Cerebras | Free tier available
+photos available: 5
+===== ar (ar) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_home
+  picked thumbnail (0_Monstera_deliciosa)
+  ar: 0_Monstera_deliciosa -> ok after 9s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_result
+  result text: بصحة جيدة | ثقة متوسطة | نبات الخزامى البري | Bidens pilosa | يظهر النبات في حالة صحية جيدة مع أوراق خضراء زاهية وأزهار بيضاء صغيرة. لا توجد أي علامات مرئية على وجود أمراض أو آفات. | لا يوجد | الخطورة: لا يوجد | ما الذي يجب فعله | 1 | لا حاجة إلى علاج | 2 | لا حاجة إلى علاج | العناية المقترحة | نقاط بداية من الذكاء الاصطناعي. عدّلها بعد أن تتعرّف على نبتتك. | سقي | كل 3 أيام | تسميد | كل 30 يومًا | الضوء | شمس مباشرة | حافظ على صحتها | 1 | إزالة الأعشاب الضارة من حولها | 2 | الحفاظ على رطوبة التربة المناسبة | قد تكون توجيهات الذكاء الاصطناعي خاطئة. في حال وجود مشكلة خطيرة، استشر مشتلًا محليًا. || رجوع || حفظ في الحديقة || اسأل بول || %3Fgclid%3DEAIaIQobChMI2Ovil-zRmAMVMAvbAR3JLinIEAEYASAAEgIr6PD_BwE || إعلان تجريبي
+بصحة جيدة | ثقة متوسطة | نبات الخزامى البري | Bidens pilosa | يظهر النبات في حالة صحية جيدة مع أوراق خضراء زاهية وأزهار بيضاء صغيرة. لا توجد أي علامات مرئية على وجود أمراض أو آفات. | لا يو�
+  AI text language: target-script chars=1365 latin chars=207
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_scans
+  overflow lines in ar: 0
+===== he (he) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_home
+  picked thumbnail (1_Aloe_vera)
+  he: 1_Aloe_vera -> ok after 16s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_result
+  result text: בריא | ודאות בינונית | אלוורה | Aloe vera | הצמחים נראים בריאים, ירוקים ומלאי חיים, והם צומחים היטב באדמה. אין סימנים של מחלות, מזיקים או חוסר במים. | אין | חומרה: אין | מה לעשות | 1 | אין צורך בטיפול | 2 | אין צורך בטיפול | טיפול מומלץ | נקודות פתיחה מה-AI. התאימו אותן כשתכירו את הצמח. | השקיה | כל 14 ימים | דישון | כל 60 ימים | אור | בהיר עקיף | לשמור עליו בריא | 1 | להבטיח ניקוז טוב של האדמה כדי למנוע ריכוז מים סביב השורשים. | 2 | להימנע מהשקיה יתר, שכן האלוורה רגישה ללחות יתר. | הנחיות ה-AI עלולות להיות שגויות. לבעיה חמורה, פנו למשתלה מקומית. || חזרה || שמירה בגינה || שאלו את פול || %3Fgclid%3DEAIaIQobChMI1MWm7ezRmAMVWIzLAR3ooR6HEAEYASAAEgK8VvD_BwE || מודעת בדיקה
+בריא | ודאות בינונית | אלוורה | Aloe vera | הצמחים נראים בריאים, ירוקים ומלאי חיים, והם צומחים היטב באדמה. אין סימנים של מחלות, מזיקים או חוסר במים. | אין | חומרה: אין | מה לעשות | 1 | אין צורך בטיפול | 2 | אין צורך בטיפול | טיפול מומלץ | נקודות פתי
+  AI text language: target-script chars=1224 latin chars=204
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: he_scans
+  overflow lines in he: 0
+===== ko (ko) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_home
+  picked thumbnail (2_Epipremnum_aureum)
+  ko: 2_Epipremnum_aureum -> ok after 17s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_result
+  result text: 건강함 | 신뢰도 보통 | 바나나 | Musa acuminata | 사진 속 바나나 식물은 크고 넓은 잎이 무성하게 자라며 매우 건강한 상태를 보이고 있습니다. 일부 잎 가장자리의 자연스러운 마모와 노란색 변색은 정상적인 성장 과정의 일부로 보입니다. | 없음 | 심각도: 없음 | 해야 할 일 | 1 | 치료 불필요 | 2 | 치료 불필요 | 추천 관리 | AI가 제안한 시작 값입니다. 식물에 익숙해지면 조정하세요. | 물주기 | 3일마다 | 비료주기 | 30일마다 | 빛 | 직사광선 | 건강하게 키우기 | 1 | 과습을 방지하기 위해 배수가 잘 되는 환경을 유지하세요. | 2 | 충분한 양분을 공급하기 위해 정기적으로 비료를 시비하세요. | AI 조언은 틀릴 수 있습니다. 심각한 문제는 가까운 화원에 문의하세요. || 뒤로 || 정원에 저장 || 폴에게 묻기 || playlist%3Flist%3DPLOU2XLYxmsIKX0pUJV3uqp6N3NeHwHh0c%26gclid%3DEAIaIQobChMIi7PRx-3RmAMVQ4jLAR2j9Sk8EAEYASAAEgLh2fD_BwE || 테스트 광고
+건강함 | 신뢰도 보통 | 바나나 | Musa acuminata | 사진 속 바나나 식물은 크고 넓은 잎이 무성하게 자라며 매우 건강한 상태를 보이고 있습니다. 일부 잎 가장자리의 자연스러운 마모와 노란색 변색은 정상적인 성장 과정의 일부로 보입니다. | 없음 | 심각도: 없음 | 해야 할 일 | 1 | 치료 불필요 | 2 | 치료 불필요 | 추천 관리 | AI가 제안
+  AI text language: target-script chars=753 latin chars=333
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ko_scans
+  overflow lines in ko: 0
+===== zh (zh-CN) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_home
+  picked thumbnail (3_Zamioculcas_zamiifolia)
+  zh: 3_Zamioculcas_zamiifolia -> ok after 8s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_result
+  result text: 健康 | 可信度：中 | 金钱树 | Zamioculcas zamiifolia | 这是一株生长旺盛的金钱树，叶片翠绿且富有光泽，整体状态非常健康。植株枝叶茂密，显示出良好的生长环境和养护水平。 | 无 | 严重程度：无 | 怎么做 | 1 | 无需特殊处理 | 2 | 保持当前养护方式 | 建议养护 | 这是 AI 给出的起始建议，熟悉植物后请自行调整。 | 浇水 | 每 14 天 | 施肥 | 每 60 天 | 光照 | 中 | 保持健康 | 1 | 避免盆土长期积水，防止烂根 | 2 | 定期擦拭叶片，保持光合作用效率 | AI 建议可能有误。若问题严重，请咨询当地花木店。 || 返回 || 保存到花园 || 问 Paul || %3Fgclid%3DEAIaIQobChMI7JeboO7RmAMVL5TLAR0F_QgPEAEYASAAEgJhHPD_BwE || 测试广告
+健康 | 可信度：中 | 金钱树 | Zamioculcas zamiifolia | 这是一株生长旺盛的金钱树，叶片翠绿且富有光泽，整体状态非常健康。植株枝叶茂密，显示出良好的生长环境和养护水平。 | 无 | 严重程度：无 | 怎么做 | 1 | 无需特殊处理 | 2 | 保持当前养护方式 | 建议养护 | 这是 AI 给出的起始建议，熟悉植物后请自行调整。 | 浇水 | 每 14 天 | 施肥 | 每 60 天 | 光照 | 中 | 保持健康 | 1 | 避免盆土长期积水，防止烂根 | 2 | 定期擦拭叶片，保持光合作用效率 | AI 建议可能有误。若问题严重，请咨询当地花木店。 || 返回 || 保存到花园 || 问 Paul || %3Fgclid%3DEAIaIQobCh
+  AI text language: target-script chars=531 latin chars=255
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: zh_scans
+  overflow lines in zh: 0
+===== ja (ja) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_home
+  picked thumbnail (4_Ficus_lyrata)
+  ja: 4_Ficus_lyrata -> ok after 8s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_result
+  result text: 健康 | 信頼度：中 | クルミ | Ficus carica | 葉が非常に茂っており、全体的に健康的な状態のクルミの木です。葉の色が鮮やかで、目立った病害や虫害の兆候は見られません。 | 特になし | 重症度：なし | 対処法 | 1 | 治療は不要です | 2 | 定期的な観察を続けます | おすすめのお世話 | AIによる目安です。植物に慣れたら調整してください。 | 水やり | 7日ごと | 施肥 | 30日ごと | 日当たり | 直射日光 | 健康を保つには | 1 | 根元が水浸しにならないよう、適切な排水を維持します | 2 | 春に緩効性肥料を施し、健全な成長を促します | AIのアドバイスは誤っている場合があります。深刻な問題は近くの園芸店に相談してください。 || 戻る || ガーデンに保存 || ポールに聞く || %3Fgclid%3DEAIaIQobChMIpJqX8u7RmAMV8JXLAR0bwQ5DEAEYASAAEgK_dvD_BwE || テスト広告
+健康 | 信頼度：中 | クルミ | Ficus carica | 葉が非常に茂っており、全体的に健康的な状態のクルミの木です。葉の色が鮮やかで、目立った病害や虫害の兆候は見られません。 | 特になし | 重症度：なし | 対処法 | 1 | 治療は不要です | 2 | 定期的な観察を続けます | おすすめのお世話 | AIによる目安です。植物に慣れたら調整してください。 | 水やり | 7日ごと | 施肥 | 30日ごと | 日当たり | 
+  AI text language: target-script chars=762 latin chars=210
+  (interstitial showing: closing it)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ja_scans
+  overflow lines in ja: 0
+===== de (de) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_home
+  picked thumbnail (0_Monstera_deliciosa)
+  de: 0_Monstera_deliciosa -> ok after 9s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_result
+  result text: Gesund | Mittlere Sicherheit | Wilder Gänseblümchen | Erigeron strigosus | Die Pflanze zeigt frische, grüne Blätter und zahlreiche offene Blüten, was auf einen gesunden Zustand hindeutet. Sie wächst üppig und wirkt in ihrer natürlichen Umgebung gut etabliert. | Keine | Schweregrad: Keine | Was zu tun ist | 1 | Keine Behandlung erforderlich | 2 | Keine Behandlung erforderlich | Empfohlene Pflege | Startwerte der KI. Passe sie an, sobald du deine Pflanze kennst. | Gießen | alle 3 Tage | Düngen | alle 30 Tage | Licht | Direkte Sonne | Gesund halten | 1 | Regelmäßig Staunässe vermeiden, um Wurzelfäule vorzubeugen | 2 | Geringe Nährstoffzufuhr im Frühjahr zur Förderung der Blüte | KI-Hinweise können falsch sein. Bei einem ernsten Problem frage eine lokale Gärtnerei. || Zurück || Im Garten speichern || Paul fragen || %3Fgclid%3DEAIaIQobChMIu97-y-_RmAMVG6LLAR3gTiIwEAEYASAAEgIv8vD_BwE || Testanzeige
+Gesund | Mittlere Sicherheit | Wilder Gänseblümchen | Erigeron strigosus | Die Pflanze zeigt frische, grüne Blätter und zahlreiche offene Blüten, was auf einen gesunden Zustand hindeutet. Sie wächst üppig und wirkt in ihrer natürlichen Umgebung gut etabliert. | Keine | Schweregrad: Keine | Was zu tun ist | 1 | Keine Behandlung erforderlich | 2 | Keine Behandlung erforderlich | Empfohlene Pflege | Startwerte der KI. Passe sie an, sobald du deine Pflanze kennst. | Gießen | alle 3 Tage | Düngen | alle 30 Tage | Licht | Direkte Sonne | Gesund halten | 1 | Regelm
+  AI text language: english stopword share=0/396
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: de_scans
+  overflow lines in de: 0
+===== hi (hi) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_home
+  picked thumbnail (1_Aloe_vera)
+  hi: 1_Aloe_vera -> ok after 8s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_result
+  result text: स्वस्थ | मध्यम भरोसा | अलोवेरा | Aloe vera | यह अलोवेरा के पौधे हैं जो मिट्टी में स्वस्थ रूप से उग रहे हैं। पत्तियाँ हरी और मजबूत दिखती हैं, जिससे यह स्पष्ट होता है कि वे अच्छी स्थिति में हैं। | कोई नहीं | गंभीरता: कोई नहीं | क्या करें | 1 | उपचार की आवश्यकता नहीं है | 2 | उपचार की आवश्यकता नहीं है | सुझाई गई देखभाल | AI के सुझाए शुरुआती मान। अपने पौधे को जानने के बाद इन्हें बदलें। | पानी देना | हर 14 दिन | खाद देना | हर 60 दिन | रोशनी | तेज़ अप्रत्यक्ष | इसे स्वस्थ रखें | 1 | जड़ों में पानी जमा न होने दें | 2 | सीधी धूप में रखें | AI की सलाह गलत हो सकती है। गंभीर समस्या हो तो स्थानीय नर्सरी से पूछें। || वापस || बगीचे में स�
+  AI text language: target-script chars=1383 latin chars=210
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: hi_scans
+  overflow lines in hi: 0
+===== fr (fr) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_home
+  picked thumbnail (2_Epipremnum_aureum)
+  fr: 2_Epipremnum_aureum -> ok after 9s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_result
+  result text: En bonne santé | Confiance moyenne | Bananier | Musa | Le bananier est en pleine santé, avec de grandes feuilles vertes et vigoureuses. Il est solidement attaché à un arbre de soutien pour assurer sa stabilité. | Aucune | Gravité : Aucune | Que faire | 1 | Aucun traitement nécessaire | 2 | Aucun traitement nécessaire | Soins suggérés | Points de départ proposés par l’IA. Ajustez-les quand vous connaîtrez votre plante. | Arroser | tous les 3 jours | Fertiliser | tous les 30 jours | Lumière | Soleil direct | La garder en bonne santé | 1 | Assurer un arrosage régulier pour maintenir l'humidité du sol | 2 | Fertiliser régulièrement avec un engrais équilibré | Les conseils de l’IA peuvent être erronés. Pour un problème grave, consultez une pépinière locale. || Retour || Ajouter au jardin || Demander à Paul || %3Fgclid%3DEAIaIQobChMI_P-A9PDRmAMVLqPLAR3VjSBCEAEYASAAEgKfdPD_BwE || Annonce test
+En bonne santé | Confiance moyenne | Bananier | Musa | Le bananier est en pleine santé, avec de grandes feuilles vertes et vigoureuses. Il est solidement attaché à un arbre de soutien pour assurer sa stabilité. | Aucune | Gravité : Aucune | Que faire | 1 | Aucun traitement nécessaire | 2 | Aucun traitement nécessaire | Soins suggérés | Points de départ proposés par l’IA. Ajustez-les quand vous connaîtrez votre plante. | Arroser | tous les 3 jours | Fertiliser | tous les 30 jours | Lumière | Soleil direct | La garder en bonne santé | 1 | Assurer un
+  AI text language: english stopword share=0/411
+  (interstitial showing: closing it)
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: fr_scans
+  overflow lines in fr: 0
+===== es (es) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_home
+  picked thumbnail (3_Zamioculcas_zamiifolia)
+  es: 3_Zamioculcas_zamiifolia -> ok after 16s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_result
+  result text: Saludable | Confianza media | Zamioculcas | Zamioculcas zamiifolia | La planta se encuentra en un estado de salud excelente, con un follaje denso y de color verde intenso. Las hojas presentan un brillo característico que indica una buena hidratación y ausencia de estrés ambiental. | Ninguno | Gravedad: Ninguna | Qué hacer | 1 | No se requiere tratamiento | 2 | No se requiere tratamiento | Cuidados sugeridos | Puntos de partida de la IA. Ajústalos cuando conozcas tu planta. | Regar | cada 14 días | Fertilizar | cada 60 días | Luz | Media | Mantenla sana | 1 | Evitar el exceso de riego para prevenir la pudrición de las raíces | 2 | Limpiar las hojas con un paño húmedo para eliminar el polvo y optimizar la fotosíntesis | La guía de la IA puede equivocarse. Ante un problema grave, consulta con un vivero local. || Atrás || Guardar en el jardín || Pregunta a Paul || %3Fgclid%3DEAIaIQobChMI2crky_HRmAMVb6bLAR1hpjI5EAEYASAAEgK8QPD_BwE || Anuncio de prueba
+Saludable | Confianza media | Zamioculcas | Zamioculcas zamiifolia | La planta se encuentra en un estado de salud excelente, con un follaje denso y de color verde intenso. Las hojas presentan un brillo característico que indica una buena hidratación y ausencia de estrés ambiental. | Ninguno | Gravedad: Ninguna | Qué hacer | 1 | No se requiere tratamiento | 2 | No se requiere tratamiento | Cuidados sugeridos | Puntos de partida de la IA. Ajústalos cuando conozcas tu planta. | Regar | cada 14 días | Fertilizar | ca
+  AI text language: english stopword share=0/462
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: es_scans
+  overflow lines in es: 0
+===== pt (pt) =====
+    ok      navHome
+    ok      navGarden
+    ok      gallery
+    found 3/3 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_home
+  picked thumbnail (4_Ficus_lyrata)
+  pt: 4_Ficus_lyrata -> ok after 8s
+    ok      saveToGarden
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 4/4 (need 3), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_result
+  result text: Saudável | Confiança média | Figueira | Ficus | A árvore apresenta uma copa densa e folhagem verde vibrante, indicando excelente vitalidade. Não há sinais visíveis de estresse hídrico, pragas ou doenças nas folhas. | Nenhuma | Gravidade: Nenhuma | O que fazer | 1 | Nenhum tratamento necessário | 2 | Manter a rotina de cuidados | Cuidados sugeridos | Pontos de partida da IA. Ajuste quando conhecer sua planta. | Regar | a cada 3 dias | Adubar | a cada 30 dias | Luz | Sol direto | Mantenha-a saudável | 1 | Monitorar a umidade do solo para evitar encharcamento | 2 | Realizar poda de limpeza ocasional para manter a estrutura | A orientação da IA pode estar errada. Em caso de problema grave, consulte um viveiro local. || Voltar || Salvar no jardim || Perguntar ao Paul || %3Fgclid%3DEAIaIQobChMIl4zjpPLRmAMVKqfLAR15uR7mEAEYASAAEgIFNvD_BwE || Anúncio de teste
+Saudável | Confiança média | Figueira | Ficus | A árvore apresenta uma copa densa e folhagem verde vibrante, indicando excelente vitalidade. Não há sinais visíveis de estresse hídrico, pragas ou doenças nas folhas. | Nenhuma | Gravidade: Nenhuma | O que fazer | 1 | Nenhum tratamento necessário | 2 | Manter a rotina de cuidados | Cuidados sugeridos | Pontos de partida da IA. Ajuste quando conhecer sua planta. | Regar | a cada 3 dias | Adubar | a cada 30 dias | Luz | Sol direto | Mantenha-a saudável | 1 | Monitorar a umidade do solo para evitar encharcamento | 2 | Realizar poda de limpeza ocasional para man
+  AI text language: english stopword share=0/390
+    ok      inYourGardenOpen
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_saved
+    ok      scansTab
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: pt_scans
+  overflow lines in pt: 0
+===== repeat scan: same photo, pt, font scale 2.0 =====
+  repeat scan (4_Ficus_lyrata) -> ok after 8s
+  AI calls made by the repeat scan: 0
+  saved-answer hits: 1
+PASS: repeat scan answered from the saved answer
+  result text at 200%: Saudável | Confiança média | Figueira | Ficus | A árvore apresenta uma copa densa e folhagem verde vibrante, indicando excelente vitalidade. Não há sinais visíveis de estresse hídrico, pragas ou doenças nas folhas. | Nenhuma | Gravidade: Nenhuma | O que fazer | 1 | Nenhum tratamento necessário | 2 | Manter a rotina de cuidados | Cuidados sugeridos | Pontos de partida da IA. Ajuste quando conhecer sua planta. | Regar | a cada 3 dias | Adubar | a cada 30 dias | Luz | Sol direto | Mantenha-a saudável | 1 | Monitorar a umidade do solo para evitar encharcamento | 2 | Realizar poda de limpeza ocasional para manter a estrutura | A orientação da IA pode estar errada. Em caso de problema grave, consulte um viveiro local. || Voltar || Salvar no jardim || Perguntar ao Paul || %3Fgclid%3DEAIaIQobChMI3ZyM9fLRmAMVEIPLAR1qkS1fEAEYASAAEgLugPD_BwE || Anúncio de teste
+Saudável | Confiança 
+  overflow lines at 200% text: 0
+PASS: scan result at 200% text has no overflow
+  Confidence check: provider=High cloud=Bidens pilosa device=none agrees=false
+  Confidence check: provider=High cloud=Aloe vera device=none agrees=false
+  Confidence check: provider=High cloud=Musa acuminata device=none agrees=false
+  Confidence check: provider=High cloud=Zamioculcas zamiifolia device=none agrees=false
+  Confidence check: provider=High cloud=Ficus carica device=none agrees=false
+  Confidence check: provider=Medium cloud=Erigeron strigosus device=none agrees=false
+  Confidence check: provider=High cloud=Aloe vera device=none agrees=false
+  Confidence check: provider=High cloud=Musa device=none agrees=false
+  Confidence check: provider=High cloud=Zamioculcas zamiifolia device=none agrees=false
+  Confidence check: provider=High cloud=Ficus device=none agrees=false
+  Confidence check: provider=High cloud=Ficus device=none agrees=false
+===== Doctor (en) =====
+  Doctor en: 0_Monstera_deliciosa -> ok after 18s
+  Doctor result text: Healthy | Medium confidence | Bananier | Musa | The photo shows a flowering plant with white daisy-like flowers and deeply lobed leaves, which is clearly not a banana plant (Musa). The visible plant appears vigorous and healthy, with no signs of disease or stress. | Suggested care | Starting points from the AI. Adjust them once you know your plant. | Water | every 3 days | Fertilize | every 30 days | Light | Bright indirect | Keep it healthy | 1 | Monitor for pests | 2 | Maintain consistent moisture | AI guidance can be wrong. For a serious problem, check with a local nursery. || Back || Saved to Bananier || Ask Paul || %3Fgclid%3DEAIaIQobChMIkY-0v_PRmAMVL5TLAR0F_QgPEAEYASAAEgLFWvD_BwE || Test Ad
+Healthy | Medium confidence | Bananier | Musa | The photo shows a flowering plant with white daisy-like flowers and deeply lobed leaves, which is clearly not a banana plant (Musa). The visible plant appears vigorous and healthy, with no signs of disease or stress. | Suggested care | Starting points from the AI. Adjust them once you know your plant. | Water | every 3 days | Fertilize | every 30 days | Light | Bright indirect | Keep it healthy | 1 | Monitor for pests | 2 | Maintain consistent moisture | AI guidance can be wrong. For a serious problem, check with a local nursery. || Back || Saved to Bananier || Ask Paul || %3Fgclid%3DEAIaIQobChMIkY-0v_PRmAMVL5TLAR0F_QgPEAEYASAAEgLFWvD_BwE || Test Ad
+Healthy | Medium confidence | Bananier | Musa | The photo shows a flowering plant with w
+  AI text language: english stopword share=69/312
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 3/3 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: en_d3_result
+    ok      doctorTitle
+    ok      checkHealth
+    found 2/2 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: en_d4_plant_after
+===== Doctor (ar) =====
+  Doctor ar: 1_Aloe_vera -> ok after 8s
+  Doctor result text: بصحة جيدة | ثقة متوسطة | Bananier | Musa | تظهر النباتات في الصورة بصحة جيدة مع أوراق خضراء سليمة، على الرغم من أن الاسم المسجل (الموز) لا يطابق مظهر نبات الصبار الظاهر في الصورة. لا توجد أي علامات واضحة على الأمراض أو الإجهاد البيئي. | لا يوجد | الخطورة: لا يوجد | ما الذي يجب فعله | 1 | لا حاجة إلى علاج | 2 | لا حاجة إلى علاج | العناية المقترحة | نقاط بداية من الذكاء الاصطناعي. عدّلها بعد أن تتعرّف على نبتتك. | سقي | كل 10 أيام | تسميد | كل 60 يومًا | الضوء | شمس مباشرة | حافظ على صحتها | 1 | الحفاظ على رطوبة التربة المعتدلة مع السماح لها بالجفاف بين الريات | 2 | التأكد من توفر ضوء الشمس الكافي للنمو الصحي | قد تكون توجيهات الذكاء الاصطناعي خاطئة. في حال وجود مشكلة خطيرة، استشر مشتلًا محليًا. || رجوع || تم الحفظ في Bananier || اسأل بول || %3Fgclid%3DEAIaIQobChMIyczLmvTRmAMVM6bLAR0WvA2FEAEYASAAEgLTivD_BwE || إعلان تجريبي
+بصحة جيدة | ثقة متوسطة | Bananier | Musa | تظهر النباتات في الصورة بصحة جيدة مع أور�
+  AI text language: target-script chars=1599 latin chars=234
+    ok      suggestedCare
+    ok      keepHealthy
+    ok      aiMayBeWrong
+    found 3/3 (need 2), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_d3_result
+    ok      doctorTitle
+    ok      checkHealth
+    found 2/2 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: ar_d4_plant_after
+AI usage lines (one per model call): 13
+  calls=13 finish reasons={'stop': 13}
+  output tokens: min=2 max=204
+overflow lines total: 0
+error lines: 36
+GrowLog-related error lines: 0
+key leaked into report files: 0
+SUMMARY pass=46 fail=0 notfound=0

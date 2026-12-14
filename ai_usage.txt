@@ -1,0 +1,13 @@
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=2 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=152 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=204 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=176 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=156 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=174 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=180 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=184 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=157 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=189 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=163 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=145 thoughts=? cap=none
+AI usage provider=groq model=qwen/qwen3.8-27b finish=stop output=179 thoughts=? cap=none
