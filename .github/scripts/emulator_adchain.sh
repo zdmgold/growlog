@@ -142,7 +142,7 @@ connect_tile(){ # tile-label key expected-text
 L=en
 focused(){ adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1; }
 # The ad runs inside the app's own process, so window focus cannot tell. Its Close button can.
-in_ad(){ dump cur; grep -q 'content-desc="Close"' "$OUT/cur.xml"; }
+in_ad(){ dump cur; grep -qE '(text|content-desc)="Close"' "$OUT/cur.xml"; }
 adtext(){ dump cur; screentext "$OUT/cur.xml" | tr 'A-Z' 'a-z'; }
 banner_visible(){ adtext | grep -q "test ad"; }
 OFFER="watch 2 videos for half an hour ad-free"
