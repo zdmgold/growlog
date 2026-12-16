@@ -1,3 +1,4 @@
+import '../widgets/ad_offer_widgets.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -184,6 +185,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: ConnectAiCard(onTap: _openAiSetup),
                     ),
                   ),
+                  const SliverToBoxAdapter(child: RewardOfferCard()),
                   if (all.isNotEmpty) ...[
                     SliverToBoxAdapter(
                       child: _SectionTitle(

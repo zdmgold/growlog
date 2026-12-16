@@ -1,3 +1,4 @@
+import '../services/interstitial_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:growlog/l10n/app_localizations.dart';
@@ -228,6 +229,7 @@ class WishlistScreen extends StatelessWidget {
                             onPressed: () {
                               HapticFeedback.mediumImpact();
                               plantProvider.toggleWishlist(plant.id);
+                              InterstitialService.deferred();
                             },
                             child: Text(l10n?.moveToGarden ?? 'Move to Garden'),
                           ),

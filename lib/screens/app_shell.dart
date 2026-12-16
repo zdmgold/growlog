@@ -3,6 +3,7 @@ import '../providers/locale_provider.dart';
 import '../providers/plant_provider.dart';
 import '../providers/theme_provider.dart';
 import '../services/iap_service.dart';
+import '../services/interstitial_service.dart';
 import '../utils/scan_launcher.dart';
 import '../widgets/ad_slot.dart';
 import '../widgets/app_dock.dart';
@@ -34,7 +35,10 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
-  void _go(int i) => setState(() => _index = i);
+  void _go(int i) {
+    if (i != _index) InterstitialService.leaving(); // a tab switch is a screen change
+    setState(() => _index = i);
+  }
 
   @override
   Widget build(BuildContext context) {

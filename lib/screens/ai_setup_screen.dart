@@ -1,3 +1,4 @@
+import '../services/interstitial_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -98,6 +99,7 @@ class _AiSetupScreenState extends State<AiSetupScreen> {
   }
 
   Future<void> _connect() async {
+    InterstitialService.countMoment();
     final p = _selected;
     if (p == null) return;
     await _guard(() => _settings.connect(p, _keyController.text, onStatus: _onStatus),
@@ -106,6 +108,7 @@ class _AiSetupScreenState extends State<AiSetupScreen> {
 
   /// Switches to a provider whose key is already saved. No test call when its model is known.
   Future<void> _useSaved(AiProvider p) async {
+    InterstitialService.countMoment();
     if (_busy) return;
     if (await _settings.useProvider(p.id)) {
       if (mounted) setState(() => _error = null);
@@ -115,6 +118,7 @@ class _AiSetupScreenState extends State<AiSetupScreen> {
   }
 
   Future<void> _removeSaved(AiProvider p) async {
+    InterstitialService.countMoment();
     await _settings.removeKey(p.id);
     if (!mounted) return;
     setState(() {

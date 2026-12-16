@@ -1,3 +1,4 @@
+import '../services/ad_offer_controller.dart';
 import '../services/offline/offline_model_service.dart';
 import '../services/review_prompt.dart';
 import '../utils/image_sizes.dart';
@@ -72,7 +73,7 @@ class _ScanScreenState extends State<ScanScreen>
   Future<void> _interstitial() async {
     final count = !_taskCounted;
     _taskCounted = true;
-    final adShown = await InterstitialService.afterTask(count: count);
+    final adShown = await InterstitialService.afterTask();
     // A finished scan counts towards the review prompt once, however it is left.
     if (count) await ReviewPrompt.recordScan();
     await ReviewPrompt.maybeAsk(adShownNow: adShown);
@@ -89,6 +90,7 @@ class _ScanScreenState extends State<ScanScreen>
   @override
   void initState() {
     super.initState();
+    if (widget.record != null) InterstitialService.deferred(); // a saved scan was opened
     _sweep = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2200),
@@ -105,8 +107,23 @@ class _ScanScreenState extends State<ScanScreen>
     }
   }
 
+  bool _offersBlocked = false;
+
+  /// No offer chip while a scan runs.
+  void _syncOfferBlock(bool analyzing) {
+    if (analyzing == _offersBlocked) return;
+    _offersBlocked = analyzing;
+    if (analyzing) {
+      AdOfferController.instance.block();
+    } else {
+      AdOfferController.instance.unblock();
+    }
+  }
+
   @override
   void dispose() {
+    if (widget.record != null) InterstitialService.leaving(); // a saved scan was left
+    if (_offersBlocked) AdOfferController.instance.unblock();
     _sweep.dispose();
     super.dispose();
   }
@@ -195,6 +212,7 @@ class _ScanScreenState extends State<ScanScreen>
 
   /// Asks again after a cut-off answer; the incomplete scan is removed so it is not listed twice.
   Future<void> _getDetails() async {
+    InterstitialService.countMoment(); // counts at the tap; the ad shows when the result is left
     final old = _record;
     setState(() => _phase = _Phase.analyzing);
     // A scan already saved to the garden keeps its record.
@@ -287,6 +305,7 @@ class _ScanScreenState extends State<ScanScreen>
 
   @override
   Widget build(BuildContext context) {
+    _syncOfferBlock(_phase == _Phase.analyzing);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return PopScope(
       canPop: !_freshResult,

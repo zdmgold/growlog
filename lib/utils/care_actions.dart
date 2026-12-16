@@ -1,3 +1,4 @@
+import '../services/interstitial_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/care_log_model.dart';
@@ -25,6 +26,7 @@ Future<void> markCareDone(
   final careName = context.careNoun(item.type);
   try {
     await provider.addCareLog(item.plant.id, log);
+    InterstitialService.deferred();
     messenger.showSnackBar(
       SnackBar(content: Text(l.careLoggedSnackbar(careName, item.plant.name))),
     );

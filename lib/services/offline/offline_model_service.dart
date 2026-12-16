@@ -1,3 +1,4 @@
+import '../interstitial_service.dart';
 import '../storage_check.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -159,6 +160,7 @@ class OfflineModelService extends ChangeNotifier {
 
   Future<void> download({required bool allowMobileData}) async {
     if (isBusy || isInstalled) return;
+    InterstitialService.countMoment();
     _cancelRequested = false;
     _errorKind = null;
     _progress = 0;

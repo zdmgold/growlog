@@ -1,3 +1,4 @@
+import '../widgets/ad_offer_widgets.dart';
 import '../utils/image_sizes.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -48,7 +49,9 @@ class PlantDetailScreen extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => AdLeaveMoment(child: _buildPage(context));
+
+  Widget _buildPage(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return ListenableBuilder(
@@ -174,6 +177,7 @@ class PlantDetailScreen extends StatelessWidget {
       date: DateTime.now(),
     );
     plantProvider.addCareLog(plant.id, log);
+    InterstitialService.deferred();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -269,7 +273,7 @@ class PlantDetailScreen extends StatelessWidget {
         plantId: plant.id,
         plantProvider: plantProvider,
       ),
-    );
+    ).then((_) => InterstitialService.deferred()); // care schedule saved
   }
 
   void _showOptions(BuildContext context, Plant plant) {
@@ -330,6 +334,7 @@ class PlantDetailScreen extends StatelessWidget {
                 onTap: () {
                   HapticFeedback.lightImpact();
                   plantProvider.toggleDead(plant.id);
+                  InterstitialService.deferred();
                   Navigator.pop(sheetContext);
                 },
               ),
@@ -352,6 +357,7 @@ class PlantDetailScreen extends StatelessWidget {
                           onPressed: () {
                             HapticFeedback.mediumImpact();
                             plantProvider.deletePlant(plant.id);
+                            InterstitialService.deferred();
                             Navigator.pop(dialogContext);
                             Navigator.pop(context);
                           },

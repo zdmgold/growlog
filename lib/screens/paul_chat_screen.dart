@@ -1,3 +1,4 @@
+import '../services/interstitial_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
@@ -53,6 +54,7 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
 
   @override
   void dispose() {
+    InterstitialService.leaving(); // chat closed
     _controller.dispose();
     _scrollController.dispose();
     super.dispose();

@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import '../services/ad_free.dart';
 import 'banner_ad_widget.dart';
 
 /// Shared bottom ad slot used on every screen.
@@ -24,10 +25,11 @@ class AdSlot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final keyboardUp = MediaQuery.viewInsetsOf(context).bottom > 0;
-    return ValueListenableBuilder<bool>(
-      valueListenable: _purchased,
-      builder: (context, purchased, _) {
-        if (purchased || keyboardUp) return const SizedBox.shrink();
+    // Hidden after the Remove Ads purchase and while a rewarded ad-free period runs.
+    return ListenableBuilder(
+      listenable: Listenable.merge([_purchased, AdFree.active]),
+      builder: (context, _) {
+        if (_purchased.value || AdFree.isActive || keyboardUp) return const SizedBox.shrink();
         return const Padding(
           padding: EdgeInsets.only(bottom: 4),
           child: BannerAdWidget(),

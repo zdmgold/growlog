@@ -1,3 +1,4 @@
+import '../services/interstitial_service.dart';
 import '../services/scan_cache.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -302,6 +303,7 @@ class PlantProvider extends ValueNotifier<PlantState> {
   }
 
   Future<void> clearAll() async {
+    InterstitialService.countMoment();
     try {
       await _storage.clearAll();
       // Plant and scan photo files go with the data, then the scan list refreshes.

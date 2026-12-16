@@ -41,6 +41,14 @@ class AdMobService {
         : 'ca-app-pub-3940256099942544/1033173712';
   }
 
+  /// Google's sample rewarded-video units (Android and iOS).
+  static String? get rewardedUnitId {
+    if (!isSupported) return null;
+    return Platform.isIOS
+        ? 'ca-app-pub-3940256099942544/1712485313'
+        : 'ca-app-pub-3940256099942544/5224354917';
+  }
+
   /// Starts the consent step, then the Mobile Ads SDK. Safe to call repeatedly.
   static Future<void> initialize() => ready;
 

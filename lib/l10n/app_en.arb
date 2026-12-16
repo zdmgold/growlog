@@ -727,6 +727,44 @@
   "scanDetailsMissing": "Some details didn't arrive.",
   "getDetails": "Get details",
   "scanNoCareNumbers": "This result came with no care numbers. After saving, set a care schedule on the plant page.",
+  "rewardOfferTitle": "Watch 2 videos for half an hour ad-free",
+  "rewardWatch": "Watch",
+  "rewardWatchMore": "Watch more",
+  "rewardProgress": "{n} of 2 videos watched",
+  "@rewardProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardAdFreeUntil": "Ad-free until {time}",
+  "@rewardAdFreeUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardAdFreeUntilTomorrow": "Ad-free until tomorrow {time}",
+  "@rewardAdFreeUntilTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardExtend": "Extend and stay ad-free longer",
+  "rewardCapped": "That’s all for this hour. More videos are available at {time}",
+  "@rewardCapped": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardNotReady": "No video is ready yet. Try again in a moment.",
+  "rewardClosedEarly": "Watch the whole video to earn the reward.",
   "aiErrKeyRejected": "That key was not accepted. Check it and try again.",
   "aiErrQuota": "This key has reached its limit. Wait a while, or use another provider.",
   "aiErrBusy": "The AI service is busy right now. Please try again in a moment.",

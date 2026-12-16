@@ -1,3 +1,4 @@
+import '../services/ad_offer_controller.dart';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -57,6 +58,7 @@ class _CameraScreenState extends State<CameraScreen>
   @override
   void initState() {
     super.initState();
+    AdOfferController.instance.block();
     WidgetsBinding.instance.addObserver(this);
     _sweep = AnimationController(
       vsync: this,
@@ -67,6 +69,7 @@ class _CameraScreenState extends State<CameraScreen>
 
   @override
   void dispose() {
+    AdOfferController.instance.unblock();
     WidgetsBinding.instance.removeObserver(this);
     _sweep.dispose();
     _controller?.dispose();

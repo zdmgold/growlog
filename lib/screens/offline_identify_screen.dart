@@ -58,6 +58,7 @@ class _OfflineIdentifyScreenState extends State<OfflineIdentifyScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.record != null) InterstitialService.deferred(); // a saved scan was opened
     final rec = widget.record;
     if (rec != null) {
       _openSaved(rec);
@@ -76,7 +77,7 @@ class _OfflineIdentifyScreenState extends State<OfflineIdentifyScreen> {
   Future<void> _interstitial() async {
     final count = !_taskCounted;
     _taskCounted = true;
-    final adShown = await InterstitialService.afterTask(count: count);
+    final adShown = await InterstitialService.afterTask();
     // A finished scan counts towards the review prompt once, however it is left.
     if (count) await ReviewPrompt.recordScan();
     await ReviewPrompt.maybeAsk(adShownNow: adShown);
@@ -231,6 +232,7 @@ class _OfflineIdentifyScreenState extends State<OfflineIdentifyScreen> {
   }
 
   void _secondOpinion() {
+    InterstitialService.countMoment(); // counts at the tap; the ad shows when the result is left
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -240,6 +242,12 @@ class _OfflineIdentifyScreenState extends State<OfflineIdentifyScreen> {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    if (widget.record != null) InterstitialService.leaving(); // a saved scan was left
+    super.dispose();
   }
 
   @override

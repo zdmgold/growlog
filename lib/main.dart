@@ -15,6 +15,8 @@ import 'widgets/ad_slot.dart';
 import 'services/ai/ai_settings.dart';
 import 'services/offline/offline_model_service.dart';
 import 'services/interstitial_service.dart';
+import 'services/rewarded_service.dart';
+import 'widgets/ad_offer_widgets.dart';
 import 'services/scan_store.dart';
 import 'services/iap_service.dart';
 import 'utils/error_handler.dart';
@@ -29,7 +31,9 @@ void main() async {
   await AiSettings.instance.load();
   await OfflineModelService.instance.load();
   await ScanStore.instance.load();
+  unawaited(InterstitialService.init());
   unawaited(InterstitialService.preload());
+  unawaited(RewardedService.instance.init());
   AdMobService.initialize();
 
   await SystemChrome.setPreferredOrientations([
@@ -60,6 +64,8 @@ void main() async {
 }
 
 class GrowLogApp extends StatelessWidget {
+  static final AdNavObserver _adObserver = AdNavObserver();
+
   final PlantProvider plantProvider;
   final ThemeProvider themeProvider;
   final LocaleProvider localeProvider;
@@ -93,6 +99,10 @@ class GrowLogApp extends StatelessWidget {
               // which otherwise has no BuildContext of its own to
               // navigate with. See lib/utils/error_handler.dart.
               navigatorKey: ErrorHandler.navigatorKey,
+              navigatorObservers: [_adObserver],
+              scaffoldMessengerKey: adMessengerKey,
+              builder: (context, child) =>
+                  AdOfferHost(child: child ?? const SizedBox.shrink()),
               scrollBehavior: const FirmScrollBehavior(),
               title: 'GrowLog',
               debugShowCheckedModeBanner: false,

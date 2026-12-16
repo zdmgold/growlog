@@ -1,3 +1,5 @@
+import '../services/interstitial_service.dart';
+import '../widgets/ad_offer_widgets.dart';
 import 'dart:io';
 import '../services/review_prompt.dart';
 import '../services/admob_service.dart';
@@ -64,6 +66,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _clearStorage() async {
+    InterstitialService.countMoment();
     final r = await FileSweeper.clearReclaimable(widget.plantProvider.storage);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -111,6 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _exportData() async {
+    InterstitialService.countMoment();
     final l10n = AppLocalizations.of(context);
     try {
       final path = await ExportService.exportToJson(
@@ -133,6 +137,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _importData() async {
+    InterstitialService.countMoment();
     final l10n = AppLocalizations.of(context);
     try {
       final result = await FilePicker.platform.pickFiles(
@@ -220,6 +225,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _purchaseRemoveAds() async {
+    InterstitialService.countMoment();
     HapticFeedback.mediumImpact();
     try {
       await widget.iapService.purchaseRemoveAds();
@@ -237,6 +243,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _restorePurchases() async {
+    InterstitialService.countMoment();
     HapticFeedback.lightImpact();
     try {
       await widget.iapService.restorePurchases();
@@ -292,6 +299,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onChanged: (mode) {
                   HapticFeedback.lightImpact();
                   widget.themeProvider.setTheme(mode);
+                  InterstitialService.countMoment();
                 },
               );
             },
@@ -422,6 +430,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               return _Group(
                 isDark: isDark,
                 children: [
+                  const RewardSettingsTile(),
                   _SettingsTile(
                     icon: PhosphorRegular.prohibit,
                     label: widget.iapService.removeAdsPrice != null
@@ -480,10 +489,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _SettingsTile(
                 icon: PhosphorRegular.info,
                 label: context.l10n.licencesAndCredits,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const CreditsScreen()),
-                ),
+                onTap: () {
+                  InterstitialService.countMoment();
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const CreditsScreen()),
+                  );
+                },
               ),
               _SettingsTile(
                 icon: PhosphorRegular.chatCircleDots,

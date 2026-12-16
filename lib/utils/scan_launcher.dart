@@ -1,3 +1,4 @@
+import '../services/interstitial_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -53,6 +54,7 @@ class ScanLauncher {
     BuildContext context,
     PlantProvider provider,
   ) async {
+    InterstitialService.countMoment();
     HapticFeedback.mediumImpact();
     if (!await _ensureIdentifier(context)) return;
     if (!context.mounted) return;
@@ -71,6 +73,7 @@ class ScanLauncher {
     BuildContext context,
     PlantProvider provider,
   ) async {
+    InterstitialService.countMoment();
     if (!await _ensureIdentifier(context)) return;
     if (!context.mounted) return;
     final picked = await ImagePicker().pickImage(

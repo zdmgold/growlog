@@ -1,3 +1,4 @@
+import '../widgets/ad_slot.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../l10n/l10n_ext.dart';
@@ -78,9 +79,8 @@ class _SymptomCheckerScreenState extends State<SymptomCheckerScreen> {
 
   /// Interstitial point: leaving the results, by Back or by Start over.
   Future<void> _afterResults(VoidCallback action) async {
-    final count = !_taskCounted;
     _taskCounted = true;
-    await InterstitialService.afterTask(count: count);
+    await InterstitialService.afterTask();
     if (mounted) action();
   }
 
@@ -112,6 +112,7 @@ class _SymptomCheckerScreenState extends State<SymptomCheckerScreen> {
         if (!didPop) _back();
       },
       child: Scaffold(
+        bottomNavigationBar: const SafeArea(top: false, child: AdSlot()),
         backgroundColor: isDark ? AppColors.bgPrimaryDark : AppColors.bgPrimary,
         appBar: AppBar(
           automaticallyImplyLeading: false,

@@ -1,3 +1,4 @@
+import '../services/interstitial_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:growlog/l10n/app_localizations.dart';
@@ -99,6 +100,7 @@ class RoomsScreen extends StatelessWidget {
                           ),
                         );
                       } else {
+                        InterstitialService.deferred();
                         plantProvider.addRoom(
                           Room(
                             id: const Uuid().v4(),
@@ -136,6 +138,7 @@ class RoomsScreen extends StatelessWidget {
             onPressed: () {
               HapticFeedback.mediumImpact();
               plantProvider.deleteRoom(room.id);
+              InterstitialService.deferred();
               Navigator.pop(dialogContext);
             },
             child: Text(
