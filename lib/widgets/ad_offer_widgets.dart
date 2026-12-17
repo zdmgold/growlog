@@ -230,7 +230,7 @@ class _AdOfferHostState extends State<AdOfferHost> with WidgetsBindingObserver {
         PositionedDirectional(
           start: AppSpacing.md,
           end: AppSpacing.md,
-          bottom: MediaQuery.paddingOf(context).bottom + 150,
+          bottom: MediaQuery.paddingOf(context).bottom + 172,
           child: const AdOfferChip(),
         ),
       ],
@@ -245,9 +245,18 @@ class AdNavObserver extends NavigatorObserver {
   }
 
   @override
-  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => _changed(route);
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    _changed(route);
+    // A screen pushed over Home hides the Home card, so the chip may show there.
+    if (route is PageRoute && previousRoute != null) AdOfferController.instance.routePushed();
+  }
+
   @override
-  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => _changed(route);
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    _changed(route);
+    if (route is PageRoute && previousRoute != null) AdOfferController.instance.routePopped();
+  }
+
   @override
   void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
     if (newRoute != null) _changed(newRoute);
@@ -268,12 +277,7 @@ class RewardOfferCard extends StatelessWidget {
         final s = RewardedService.instance.state;
         final now = DateTime.now();
         final r = RewardedService.instance;
-        if (!_offersAvailable ||
-            !AdMobService.adsAllowed ||
-            AdOfferController.instance.cardHidden ||
-            (!r.loaded && !s.isAdFree(now) && s.canWatch(now))) {
-          return const SizedBox.shrink();
-        }
+        if (!AdOfferController.instance.cardEligible) return const SizedBox.shrink();
         final v = buildOfferView(context, s, now);
         final isDark = Theme.of(context).brightness == Brightness.dark;
         return Padding(

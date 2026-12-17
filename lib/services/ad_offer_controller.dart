@@ -27,8 +27,56 @@ class AdOfferController extends ChangeNotifier {
   Timer? _hideTimer;
   Timer? _everyTimer;
 
-  OfferChip? get chip => _blocks > 0 ? null : _chip;
+  bool _onHome = true;
+  int _covered = 0;
+
+  /// Tests set this to decide whether the Home card counts as showing.
+  @visibleForTesting
+  bool? cardEligibleForTest;
+
+  /// The chip steps aside while the Home card is on screen (the card says the same thing), and on
+  /// the camera or while a scan runs.
+  OfferChip? get chip {
+    if (_blocks > 0) return null;
+    if (homeCardShowing) return null;
+    return _chip;
+  }
+
   bool get cardHidden => _cardHidden;
+
+  /// Whether the Home card may be shown right now (it is hidden by its X until the next
+  /// interstitial closes, and when no video is ready and none can be offered).
+  bool get cardEligible {
+    final forced = cardEligibleForTest;
+    if (forced != null) return forced;
+    final r = RewardedService.instance;
+    final s = r.state;
+    final now = DateTime.now();
+    return AdMobService.isSupported &&
+        !AdSlot.isPurchased &&
+        AdMobService.adsAllowed &&
+        !_cardHidden &&
+        (r.loaded || s.isAdFree(now) || !s.canWatch(now));
+  }
+
+  /// The Home tab is in front with nothing pushed on top of it, and its card is showing.
+  bool get homeCardShowing => _onHome && _covered == 0 && cardEligible;
+
+  void setHomeTab(bool onHome) {
+    if (_onHome == onHome) return;
+    _onHome = onHome;
+    scheduleMicrotask(notifyListeners);
+  }
+
+  void routePushed() {
+    _covered++;
+    scheduleMicrotask(notifyListeners);
+  }
+
+  void routePopped() {
+    if (_covered > 0) _covered--;
+    scheduleMicrotask(notifyListeners);
+  }
 
   void start() {
     if (_started) return;

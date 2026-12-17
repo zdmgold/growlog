@@ -1,3 +1,4 @@
+import '../services/ad_offer_controller.dart';
 import 'package:flutter/material.dart';
 import '../providers/locale_provider.dart';
 import '../providers/plant_provider.dart';
@@ -37,6 +38,7 @@ class _AppShellState extends State<AppShell> {
 
   void _go(int i) {
     if (i != _index) InterstitialService.leaving(); // a tab switch is a screen change
+    AdOfferController.instance.setHomeTab(i == 0);
     setState(() => _index = i);
   }
 

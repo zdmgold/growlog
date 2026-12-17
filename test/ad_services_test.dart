@@ -159,6 +159,26 @@ void main() {
       expect(c.cardHidden, isFalse);
     });
 
+    test('the chip steps aside while the Home card is showing', () async {
+      final c = AdOfferController.instance;
+      c.cardEligibleForTest = true;
+      c.afterWatch(RewardShowResult.cappedThisHour);
+      expect(c.chip, isNull, reason: 'Home tab, card showing');
+      c.setHomeTab(false);
+      expect(c.chip, OfferChip.capped, reason: 'another tab');
+      c.setHomeTab(true);
+      expect(c.chip, isNull);
+      c.routePushed(); // a screen opened over Home
+      expect(c.chip, OfferChip.capped);
+      c.routePopped();
+      expect(c.chip, isNull);
+      c.cardEligibleForTest = false; // card closed with its X
+      expect(c.chip, OfferChip.capped);
+      c.cardEligibleForTest = null;
+      c.dismissChip();
+      await pumpEventQueue();
+    });
+
     test('a failed video or an early close shows no chip', () {
       final c = AdOfferController.instance;
       c.afterWatch(RewardShowResult.notReady);
