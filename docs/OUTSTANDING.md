@@ -14,8 +14,9 @@ Items below stay open until the owner closes them. Nothing here has been done.
 6. Real AdMob IDs (the build uses Google's test IDs).
 7. Play Console: registering the upload key and entering the Data safety form.
 
-## Keyed comparison run (needs a key from the owner)
-8. Offline model versus your own AI key. The offline-model run (BioCLIP 2 on the phone) is done first
+## Keyed comparison run
+8. DONE (Groq runs 47762722386, 47993143131, 48151190965, 49030234532; Gemini run 47568497701; crosscheck run 49200806935): offline model versus own AI key
+   was compared in 10 languages; results are in the sections below. Gemini Doctor was never fully exercised (free quota). Original plan: Offline model versus your own AI key. The offline-model run (BioCLIP 2 on the phone) is done first
    in all 10 languages and recorded in docs/i18n-review/README.md. When you supply a free Gemini or
    Groq key, repeat the same run with the key and compare, per language and side by side:
    - identification: species, common name, confidence, health badge;
@@ -181,14 +182,18 @@ Items below stay open until the owner closes them. Nothing here has been done.
   P05 (the screen it ended on showed P15-P17), so the "in 5 days" check never ran. Fixed in 3a84443 (slow scroll, up to 16 tries); not yet re-run.
 - The seeded run does not cover the reminder notification text or "Unknown plant" (item 9), which stay covered by unit tests.
 
-## Work still to do
-- Review of the care guide and symptom text; native review of all translations.
-- Result caching by image.
-- Scan result screen has not been checked at large text sizes.
-- Confirm the website deploys on Cloudflare (/terms, new logo and fonts).
-- Nothing has run on a phone since the Nov 5 build, and no signed APK has been
-  built or installed. No iPhone run has ever happened.
-- App Store link for the website badge once a listing exists.
+## Work still to do (refreshed 17 Dec 2026)
+- Owner decisions: items 1 to 7 above (iOS 16 minimum, iOS tracking prompt, ad consent message in AdMob, model hosting, iNaturalist, real AdMob IDs incl. rewarded
+  units, Play Console upload key and Data safety form).
+- Native-speaker review of all translations, the new ad strings, the common names (Arabic 19, Hindi 13, Hebrew 25 of 107 are thin), and the care guide / symptom text.
+- No signed APK built or installed since 5 Nov; nothing has run on a phone; no iPhone run has ever happened (release R8, real ads, purchases, reminders after
+  restart, review popup, camera on a real device are all unproven).
+- Unit-tested only: 7-minute extend chip, closing a chip, a rewarded video closed early, interstitial reload retries, High-confidence cross-check with the model
+  installed was seen once on the emulator (5 photos, Groq only).
+- Open by nature: cloud models can name a wrong plant; Hindi AI text quality; multi-provider Gemini Doctor not fully run; temperature untested beyond Groq.
+- Older emulator scripts need an ad-closing step now that interstitials fire after the first 4 minutes.
+- App Store link for the website badge once a listing exists; onboarding (item 17) stays open to revisit after real users try the app.
+- DONE since the older list: result caching, scan result at 200% text, website deploy check (all pages identical to the repo).
 
 ## Scan fixes round (5bf5dc0, compile check passed with 158 tests; Groq run 49030234532: pass=41 fail=0 notfound=0)
 - BUILT and seen in the Groq run: care numbers come from the care guide when the species is in it (Aloe vera 14 d / feed 60 d / bright indirect,
