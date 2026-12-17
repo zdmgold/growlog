@@ -223,3 +223,22 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Script notes (not app bugs): 'NOT FOUND: Second opinion with AI' lines are failed first attempts before scrolling; 'offline result: timeout'
   on 3 photos is my wait loop not detecting the offline result screen within 180 s on the slow emulator (the second-opinion tap still worked).
 - Still unproven: the same flow on a real phone; other providers; non-English languages for the confidence label.
+
+## Ad system rebuild: pacing, moment kinds, rewarded ad-free time (7f17d3c .. fa8be8c)
+- BUILT and CONFIRMED on the emulator (ad-chain run 49955899957 on fa8be8c: SUMMARY pass=18 fail=0, 0 overflow lines, 0 GrowLog error lines; the same 18 passed on
+  run 49902891823 before the layout fix): banner on first launch; first-offer card on Home; no interstitial in the first 4 minutes; interstitial on a tab
+  switch after 4 minutes; chip 3 s after the ad closes and gone after ~12 s; Watch plays a rewarded video; '1 of 2 videos watched' sheet; 'Ad-free until ...'
+  after the second; banner off while ad-free; Settings tile shows the end time; both survive a restart. Chip steps aside while the Home card is showing.
+- Compile check on fa8be8c: 194 tests passed, ALL CHECKS PASSED.
+- Rules in the code: 1 counted moment makes an ad due; 4 minute gap; fresh install waits 4 minutes from first launch; no daily/session cap; reload retries every 30 s
+  up to 4 (interstitial) and 10 (rewarded); none while ad-free or after Remove Ads. Rewarded: 2 videos = half an hour, each extra video +15 minutes (hidden),
+  max 4 videos per rolling hour counting the first two; first video remembered 15 minutes; 24-hour cap dropped (stored time stays about an hour at most).
+  Saved reward state is versioned (v1) and rejects tampered values. Banner added on Symptom Checker.
+- Moments: immediate (8 finish points); in-place -> fire at next screen change (care done, wishlist/room edits, care schedule saved, delete/dead);
+  leaving -> fire after the screen settles (tab switch, Paul chat closed, Plant Page left, saved scan left); count only (key connected / Use this / Remove key,
+  language or theme change, backup export/import, Clear All Data, Storage Clear, Licences, Remove Ads purchase/restore, camera/gallery open, model download,
+  app open/background, Second opinion and Get details at the tap, scan finishing). At 1 action per ad the count-only moments change nothing in practice.
+- NOT verified: the 7-minute extend chip, closing a chip with its X, a video closed before the reward (unit tests only); the Android rewarded unit
+  and iOS rewarded unit are Google test IDs; whether Google accepts a reward whose amount is not shown on the chip (policy requires the action and reward to be
+  disclosed; the first offer states '2 videos' and 'half an hour'); times show as '2:49 AM' (Flutter's format, capitals); all new strings are machine drafts;
+  nothing run on a phone or iPhone. Older emulator scripts now meet interstitials after their first 4 minutes and may need an ad-closing step.
