@@ -1,0 +1,37 @@
+===== fresh install: first launch, banner, nothing for 4 minutes =====
+PASS: the banner shows on Home after launch
+PASS: Home shows the first offer card ('Watch 2 videos for half an hour ad-free')
+  home text: growlog || change language || switch to dark theme || settings || good morning || scan or add a plant to begin your garden || plant scan || scan a plant || identify a plant, check its health and start its care plan. || open camera | open camera || gallery | ga
+  (app not in front -> relaunching)
+PASS: no interstitial on a tab switch in the first 4 minutes
+  waiting 221 s so 4 minutes have passed since the first launch
+===== a tab switch after 4 minutes shows the interstitial =====
+  (app not in front -> relaunching)
+PASS: the interstitial appears on a tab switch after 4 minutes
+PASS: the interstitial can be closed
+===== the offer chip: 4 seconds after the ad closes, for 12 seconds =====
+PASS: the offer chip appears after the interstitial closes (seen 3 s after it closed)
+PASS: the chip came about 4 seconds after the ad closed (within 2 to 12 s)
+PASS: the chip hides itself after about 12 seconds
+===== watch two videos from the Home card =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+PASS: tapping Watch plays a rewarded video
+  watching the first video (up to 80 s)
+PASS: the first video can be closed
+  after video 1: dismiss || watch 2 videos for half an hour ad-free || 1 of 2 videos watched || watch || scrim
+PASS: after the first video the sheet shows '1 of 2 videos watched'
+  (app not in front -> relaunching)
+PASS: the sheet's Watch plays the second video
+  after video 2: growlog || change language || switch to dark theme || settings || good morning || scan or add a plant to begin your garden || plant scan || scan a plant || identify a plant, check its health and start its care plan. || open camera | open camera || gallery | gallery || my scans | my scans || ask paul
+PASS: after the second video the message 'Ad-free until ...' shows
+===== ad-free: banners are off =====
+PASS: no banner while ad-free
+PASS: Home shows 'Extend and stay ad-free longer' while ad-free
+PASS: the Settings tile shows 'Ad-free until ...'
+===== restart: ad-free time survives =====
+PASS: after a restart Home still shows 'Ad-free until ...'
+PASS: no banner after the restart while ad-free
+overflow lines total: 0
+GrowLog-related error lines: 0
+SUMMARY pass=18 fail=0 notfound=0
