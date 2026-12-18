@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import '../widgets/ad_slot.dart';
 
 /// Google AdMob, using Google's official sample ad units.
 ///
@@ -87,12 +89,38 @@ class AdMobService {
     final decision = await _runConsent();
     adsAllowed = decision.requestAds;
     if (decision.requestAds && !_sdkStarted) {
+      // On iPhone the system tracking question comes after the consent step and before any ad
+      // is requested, so the advertising identifier can be used if the person allows it.
+      await _requestTrackingIfNeeded();
       try {
         await MobileAds.instance.initialize();
         _sdkStarted = true;
       } catch (e) {
         debugPrint('AdMobService initialize error: $e');
       }
+    }
+  }
+
+  /// Asks Apple's App Tracking Transparency question once, on iPhone only. Ads are shown
+  /// whatever the answer; a "no" only means the advertising identifier is not sent.
+  /// Skipped after the Remove Ads purchase. Never throws.
+  static Future<void> _requestTrackingIfNeeded() async {
+    if (!Platform.isIOS || AdSlot.isPurchased) return;
+    try {
+      var status = await AppTrackingTransparency.trackingAuthorizationStatus;
+      if (status != TrackingStatus.notDetermined) return;
+      // The system only shows the question while the app is in front, so wait for that,
+      // then give the first screen a moment to appear.
+      for (var i = 0; i < 20; i++) {
+        final s = WidgetsBinding.instance.lifecycleState;
+        if (s == null || s == AppLifecycleState.resumed) break;
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+      }
+      await Future<void>.delayed(const Duration(seconds: 1));
+      status = await AppTrackingTransparency.requestTrackingAuthorization();
+      debugPrint('App Tracking Transparency answer: $status');
+    } catch (e) {
+      debugPrint('App Tracking Transparency error: $e');
     }
   }
 

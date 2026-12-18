@@ -73,14 +73,52 @@ class AiClient {
     double? temperature,
   }) async {
     lastWasTruncated = false;
+    final wanted = _temperatureRejected ? null : temperature;
+    try {
+      return await sendRequest(system, messages, image, imageMime, maxTokens, wanted);
+    } on AiException catch (e) {
+      final text = '${e.detail ?? ''} ${e.message}'.toLowerCase();
+      if (wanted != null && e.status == 400 && text.contains('temperature')) {
+        // Some models refuse a temperature. Ask again without it, and remember that.
+        debugPrint('Provider ${provider.id} rejected temperature; asking again without it.');
+        _temperatureRejected = true;
+        return sendRequest(system, messages, image, imageMime, maxTokens, null);
+      }
+      rethrow;
+    }
+  }
+
+  bool _temperatureRejected = false;
+
+  /// Sends one request in the provider's own format. Tests replace this.
+  @visibleForTesting
+  Future<String> sendRequest(
+    String? system,
+    List<AiMessage> messages,
+    Uint8List? image,
+    String imageMime,
+    int maxTokens,
+    double? temperature,
+  ) {
     switch (provider.format) {
       case ApiFormat.anthropic:
-        return _anthropic(system, messages, image, imageMime, maxTokens, temperature);
+        return _anthropic(system, messages, image, imageMime, maxTokens,
+            temperatureFor(provider, temperature));
       case ApiFormat.gemini:
-        return _gemini(system, messages, image, imageMime, maxTokens, temperature);
+        return _gemini(system, messages, image, imageMime, maxTokens,
+            temperatureFor(provider, temperature));
       case ApiFormat.openai:
-        return _openai(system, messages, image, imageMime, temperature);
+        return _openai(system, messages, image, imageMime, temperatureFor(provider, temperature));
     }
+  }
+
+  /// The temperature a provider may be sent. Anthropic's newer models and OpenAI's reasoning
+  /// models refuse a custom temperature, so those two never get one. Everyone else gets the
+  /// value, and a provider that still refuses it is handled by the retry in [complete].
+  @visibleForTesting
+  static double? temperatureFor(AiProvider provider, double? wanted) {
+    if (provider.id == 'anthropic' || provider.id == 'openai') return null;
+    return wanted;
   }
 
   /// One line per call so cap sizing comes from measurement. Never includes the key.

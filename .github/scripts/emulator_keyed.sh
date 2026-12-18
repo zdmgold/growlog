@@ -16,7 +16,18 @@ adb install -r -g "$APK" >/dev/null 2>&1
 adb shell settings put global hide_error_dialogs 1
 adb logcat -c
 shot(){ adb exec-out screencap -p > "$OUT/$1.png"; }
-dump(){ local t; for t in 1 2 3 4 5 6; do adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1; [ "$(grep -o "<node" "$OUT/$1.xml" 2>/dev/null | wc -l)" -ge 5 ] && break; sleep 2; done; }
+_dump_raw(){ local t; for t in 1 2 3 4 5 6; do adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1; [ "$(grep -o "<node" "$OUT/$1.xml" 2>/dev/null | wc -l)" -ge 5 ] && break; sleep 2; done; }
+dump(){ _dump_raw "$@"; guard_ad "${1:-cur}"; }
+# An interstitial can appear after the first 4 minutes (any tab switch). Close it wherever it shows up.
+guard_ad(){ local f="$OUT/${1:-cur}.xml" xy n
+  [ -f "$f" ] || f="$OUT/cur.xml"
+  for n in 1 2 3; do
+    xy=$(python3 .github/scripts/ad_guard.py "$f") || return 0
+    echo "  (interstitial showing: closing it)" >> "${LOG:-/dev/null}"
+    if [ "$n" -lt 3 ]; then adb shell input tap $xy >/dev/null 2>&1; else adb shell input keyevent 4 >/dev/null 2>&1; fi
+    sleep 4; _dump_raw "${1:-cur}"
+    f="$OUT/${1:-cur}.xml"; [ -f "$f" ] || f="$OUT/cur.xml"
+  done; return 0; }
 closed(){ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1; }
 focused(){ adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1; }
 infront(){ focused | grep -q "$PKG"; }
@@ -159,7 +170,7 @@ adb shell input keyevent 4; sleep 2; shot 05_home_connected
 mapfile -t PH < <(ls /tmp/photos/*.jpg 2>/dev/null | sort); NP=${#PH[@]}; say "photos available: $NP"
 printf "lang\tphoto\tresult\tseconds\n" > "$OUT/keyed_results.txt"
 IDX=0
-for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
+for entry in ${KEYED_LANGS:-ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt}; do
   L=${entry%%:*}; TAG=${entry#*:}
   say "===== $L ($TAG) ====="
   f=${PH[$((IDX % NP))]}; base=$(basename "$f" .jpg); IDX=$((IDX+1)); new="gk_${L}_$base"

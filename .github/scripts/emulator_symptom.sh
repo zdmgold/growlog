@@ -13,7 +13,18 @@ adb shell am start -W -n "$PKG/.MainActivity" > "$OUT/start.txt" 2>&1
 sleep 25
 
 shot(){ adb exec-out screencap -p > "$OUT/$1.png"; say "shot $1"; }
-dump(){ for i in 1 2 3; do adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && break; sleep 2; done; adb pull /sdcard/ui.xml "$OUT/${1:-cur}.xml" >/dev/null 2>&1; }
+_dump_raw(){ for i in 1 2 3; do adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && break; sleep 2; done; adb pull /sdcard/ui.xml "$OUT/${1:-cur}.xml" >/dev/null 2>&1; }
+dump(){ _dump_raw "$@"; guard_ad "${1:-cur}"; }
+# An interstitial can appear after the first 4 minutes (any tab switch). Close it wherever it shows up.
+guard_ad(){ local f="$OUT/${1:-cur}.xml" xy n
+  [ -f "$f" ] || f="$OUT/cur.xml"
+  for n in 1 2 3; do
+    xy=$(python3 .github/scripts/ad_guard.py "$f") || return 0
+    echo "  (interstitial showing: closing it)" >> "${LOG:-/dev/null}"
+    if [ "$n" -lt 3 ]; then adb shell input tap $xy >/dev/null 2>&1; else adb shell input keyevent 4 >/dev/null 2>&1; fi
+    sleep 4; _dump_raw "${1:-cur}"
+    f="$OUT/${1:-cur}.xml"; [ -f "$f" ] || f="$OUT/cur.xml"
+  done; return 0; }
 tap(){ dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$@") || { say "NOT FOUND: $*"; return 1; }; set -- $XY; adb shell input tap "$1" "$2"; say "tapped ($1,$2)"; sleep 2; return 0; }
 has(){ dump cur; if grep -qi -- "$1" "$OUT/cur.xml"; then say "PASS: $2"; else say "FAIL: $2"; fi; }
 back(){ adb shell input keyevent 4; sleep 2; }

@@ -48,8 +48,9 @@ sees the device's IP address like any download.
 ## Apple: App privacy labels
 
 - **Data used to track you**: Identifiers (advertising identifier) when the user
-  allows tracking. The app declares App Tracking Transparency in its plist, but no
-  code shows the prompt yet. Decide whether to add it before submission.
+  allows tracking. The app now asks Apple's App Tracking Transparency question on
+  first launch (iPhone only, after the consent step and before any ad is requested;
+  skipped after Remove Ads). Ads still show if the answer is no.
 - **Data linked to you**: none.
 - **Data not linked to you**: Identifiers (device ID via AdMob), Usage Data
   (ad interaction, via AdMob), Photos only if the user sends one to an AI provider

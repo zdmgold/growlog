@@ -14,10 +14,12 @@ class NotificationService {
     tz_data.initializeTimeZones();
 
     const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    // iPhone: the notification question is asked when the first reminder is set (see
+    // _askIosPermission), not at launch, so it never collides with the tracking question.
     const iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
 
     // A failure here must never stop the app from starting. If it fails,
@@ -43,6 +45,21 @@ class NotificationService {
     }
   }
 
+  static bool _askedIos = false;
+
+  /// iPhone only: asks for notification permission once per run, at the first reminder.
+  static Future<void> _askIosPermission() async {
+    if (_askedIos || defaultTargetPlatform != TargetPlatform.iOS) return;
+    _askedIos = true;
+    try {
+      await _notifications
+          .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+          ?.requestPermissions(alert: true, badge: true, sound: true);
+    } catch (e) {
+      debugPrint('NotificationService iOS permission request failed: $e');
+    }
+  }
+
   /// Schedules one care reminder. Never throws: returns false (and logs) if it could not be scheduled.
   static Future<bool> scheduleCareReminder({
     required int id,
@@ -56,6 +73,7 @@ class NotificationService {
     try {
       if (!_initialized) await initialize();
       if (!_initialized) return false;
+      await _askIosPermission();
 
       await _notifications.zonedSchedule(
         id,

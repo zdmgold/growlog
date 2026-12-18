@@ -7,7 +7,18 @@ APK="${APK_PATH:-build/app/outputs/flutter-apk/app-debug.apk}"
 LOG="$OUT/steps.txt"; : > "$LOG"
 say(){ echo "$*" | tee -a "$LOG"; }
 shot(){ adb exec-out screencap -p > "$OUT/$1.png"; say "shot $1"; }
-dump(){ for t in 1 2 3 4 5 6; do adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/cur.xml" >/dev/null 2>&1; [ "$(grep -o '<node' "$OUT/cur.xml" 2>/dev/null | wc -l)" -ge 5 ] && break; sleep 3; done; }
+_dump_raw(){ for t in 1 2 3 4 5 6; do adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/cur.xml" >/dev/null 2>&1; [ "$(grep -o '<node' "$OUT/cur.xml" 2>/dev/null | wc -l)" -ge 5 ] && break; sleep 3; done; }
+dump(){ _dump_raw "$@"; guard_ad "${1:-cur}"; }
+# An interstitial can appear after the first 4 minutes (any tab switch). Close it wherever it shows up.
+guard_ad(){ local f="$OUT/${1:-cur}.xml" xy n
+  [ -f "$f" ] || f="$OUT/cur.xml"
+  for n in 1 2 3; do
+    xy=$(python3 .github/scripts/ad_guard.py "$f") || return 0
+    echo "  (interstitial showing: closing it)" >> "${LOG:-/dev/null}"
+    if [ "$n" -lt 3 ]; then adb shell input tap $xy >/dev/null 2>&1; else adb shell input keyevent 4 >/dev/null 2>&1; fi
+    sleep 4; _dump_raw "${1:-cur}"
+    f="$OUT/${1:-cur}.xml"; [ -f "$f" ] || f="$OUT/cur.xml"
+  done; return 0; }
 tap(){ dump; if grep -q "isn't responding" "$OUT/cur.xml"; then say "ANR dialog: tapping Wait"; XYW=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Wait") && { set -- $XYW; adb shell input tap "$1" "$2"; }; sleep 6; dump; fi; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$@") || { say "NOT FOUND: $*"; return 1; }; set -- $XY; adb shell input tap "$1" "$2"; say "tapped ($1,$2)"; sleep 3; return 0; }
 
 say "apk: $(ls -la "$APK" | awk '{print $5, $9}') | siblings: $(ls -la "$(dirname "$APK")" | awk 'NR>1{printf "%s:%s ", $9, $5}')"
