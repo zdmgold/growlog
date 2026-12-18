@@ -239,6 +239,7 @@
   "aiErrQuota": "Essa chave atingiu o limite. Aguarde um pouco ou use outro provedor.",
   "aiErrBusy": "O serviço de IA está ocupado agora. Tente novamente em instantes.",
   "aiErrNetwork": "Não foi possível acessar o serviço de IA. Verifique sua conexão com a internet.",
+  "aiErrTimeout": "O serviço de IA demorou demais para responder. Tente de novo ou use outro modelo ou provedor.",
   "aiErrEmpty": "A IA devolveu uma resposta vazia. Tente novamente.",
   "aiErrOther": "O serviço de IA retornou um erro ({code}).",
   "aiErrNoVision": "O modelo de IA conectado não consegue ler fotos. Conecte outro provedor ou modelo.",

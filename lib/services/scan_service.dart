@@ -105,6 +105,8 @@ PREVENTION:
         maxTokens: 3000,
         // Low randomness: the same photo should give the same species and care numbers.
         temperature: 0.2,
+        // Thinking models can need well over a minute for a photo.
+        timeout: const Duration(seconds: 120),
       );
       final wasCut = client.lastWasTruncated;
       return (raw: wasCut ? dropUnfinishedLine(text) : text, cut: wasCut);

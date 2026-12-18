@@ -23,6 +23,7 @@ class FakeClient extends AiClient {
     String imageMime = 'image/jpeg',
     int maxTokens = 1000,
     double? temperature,
+    Duration? timeout,
   }) async {
     lastWasTruncated = false;
     final i = calls < replies.length ? calls : replies.length - 1;

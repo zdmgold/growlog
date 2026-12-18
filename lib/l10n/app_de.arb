@@ -239,6 +239,7 @@
   "aiErrQuota": "Dieser Schlüssel hat sein Limit erreicht. Warte eine Weile oder nutze einen anderen Anbieter.",
   "aiErrBusy": "Der KI-Dienst ist gerade ausgelastet. Versuche es gleich noch einmal.",
   "aiErrNetwork": "Der KI-Dienst ist nicht erreichbar. Prüfe deine Internetverbindung.",
+  "aiErrTimeout": "Der KI-Dienst hat zu lange für die Antwort gebraucht. Versuche es erneut oder nutze ein anderes Modell oder einen anderen Anbieter.",
   "aiErrEmpty": "Die KI hat eine leere Antwort geliefert. Versuche es erneut.",
   "aiErrOther": "Der KI-Dienst hat einen Fehler gemeldet ({code}).",
   "aiErrNoVision": "Das verbundene KI-Modell kann keine Fotos lesen. Verbinde einen anderen Anbieter oder ein anderes Modell.",

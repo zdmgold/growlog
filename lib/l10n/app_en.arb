@@ -769,6 +769,7 @@
   "aiErrQuota": "This key has reached its limit. Wait a while, or use another provider.",
   "aiErrBusy": "The AI service is busy right now. Please try again in a moment.",
   "aiErrNetwork": "Could not reach the AI service. Check your internet connection.",
+  "aiErrTimeout": "The AI service took too long to answer. Try again, or use another model or provider.",
   "aiErrEmpty": "The AI sent back an empty answer. Please try again.",
   "aiErrOther": "The AI service returned an error ({code}).",
   "@aiErrOther": {

@@ -239,6 +239,7 @@
   "aiErrQuota": "此密钥已达到额度上限。请稍等片刻，或使用其他服务商。",
   "aiErrBusy": "AI 服务目前繁忙，请稍后重试。",
   "aiErrNetwork": "无法连接 AI 服务。请检查你的网络连接。",
+  "aiErrTimeout": "AI 服务响应时间过长。请重试，或改用其他模型或提供商。",
   "aiErrEmpty": "AI 返回了空白回答，请重试。",
   "aiErrOther": "AI 服务返回了错误（{code}）。",
   "aiErrNoVision": "已连接的 AI 模型无法读取照片。请连接其他服务商或模型。",

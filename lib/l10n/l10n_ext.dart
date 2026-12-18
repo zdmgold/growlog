@@ -96,6 +96,8 @@ extension AiExceptionL10n on AiException {
         return l.aiErrQuota;
       case AiErrorKind.busy:
         return l.aiErrBusy;
+      case AiErrorKind.timeout:
+        return l.aiErrTimeout;
       case AiErrorKind.network:
         return l.aiErrNetwork;
       case AiErrorKind.empty:

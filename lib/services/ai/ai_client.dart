@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
@@ -13,6 +14,7 @@ enum AiErrorKind {
   keyRejected,
   quota,
   busy,
+  timeout,
   network,
   empty,
   cutOff,
@@ -71,8 +73,10 @@ class AiClient {
     String imageMime = 'image/jpeg',
     int maxTokens = 1000,
     double? temperature,
+    Duration? timeout,
   }) async {
     lastWasTruncated = false;
+    _callTimeout = timeout ?? _timeout;
     final wanted = _temperatureRejected ? null : temperature;
     try {
       return await sendRequest(system, messages, image, imageMime, maxTokens, wanted);
@@ -89,6 +93,9 @@ class AiClient {
   }
 
   bool _temperatureRejected = false;
+
+  /// How long the request in progress may take. Scans allow longer than the Connect test.
+  Duration _callTimeout = _timeout;
 
   /// Sends one request in the provider's own format. Tests replace this.
   @visibleForTesting
@@ -350,6 +357,7 @@ class AiClient {
   ) async {
     return AiHttp.send(
       () => http.post(url, headers: headers, body: jsonEncode(body)),
+      timeout: _callTimeout,
     );
   }
 
@@ -422,13 +430,20 @@ class AiClient {
 /// Sends a request and turns any failure into a plain-language [AiException].
 class AiHttp {
   static Future<Map<String, dynamic>> send(
-    Future<http.Response> Function() request,
-  ) async {
+    Future<http.Response> Function() request, {
+    Duration timeout = _timeout,
+  }) async {
     http.Response res;
     try {
-      res = await request().timeout(_timeout);
+      res = await request().timeout(timeout);
     } on AiException {
       rethrow;
+    } on TimeoutException {
+      debugPrint('AI request timed out after ${timeout.inSeconds}s');
+      throw const AiException(
+        'The AI service took too long to answer.',
+        kind: AiErrorKind.timeout,
+      );
     } catch (e) {
       debugPrint('AI network error: ${e.runtimeType}: $e');
       throw const AiException(

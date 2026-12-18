@@ -190,6 +190,7 @@ class AiSettings extends ChangeNotifier {
         case AiErrorKind.quota:
           return 1;
         case AiErrorKind.busy:
+        case AiErrorKind.timeout:
           return 2;
         case AiErrorKind.empty:
           return 3;
