@@ -247,3 +247,22 @@ Items below stay open until the owner closes them. Nothing here has been done.
   and iOS rewarded unit are Google test IDs; whether Google accepts a reward whose amount is not shown on the chip (policy requires the action and reward to be
   disclosed; the first offer states '2 videos' and 'half an hour'); times show as '2:49 AM' (Flutter's format, capitals); all new strings are machine drafts;
   nothing run on a phone or iPhone. Older emulator scripts now meet interstitials after their first 4 minutes and may need an ad-closing step.
+
+## iOS tracking prompt, temperature safety, timeouts, older scripts (d7b7028, f4a0412)
+- BUILT: iOS asks Apple's App Tracking Transparency question on first launch (after the consent step, before any ad is requested, skipped after Remove Ads; ads show
+  whatever the answer). Plugin app_tracking_transparency ^2.0.7. iPhone notification permission moved from launch to the first reminder so the two prompts never
+  collide. Info.plist now has Google's 50 SKAdNetwork identifiers. Privacy page and STORE_PAPERWORK updated. VERIFIED: the unsigned iOS build compiles with the
+  plugin (report for d7b7028 shows Runner.app built). NOT verified: the prompt itself on an iPhone.
+- BUILT: temperature. Anthropic and OpenAI are never sent one (Anthropic's docs say models released after Opus 4.6 reject any value but the default). Others get 0.2;
+  a 400 that mentions temperature is retried once without it and remembered. Unit tests (7). Live: Groq accepted it (several runs); Gemini accepted it earlier
+  (gemini-3.x flash); Mistral, xAI, Cerebras, OpenRouter, Anthropic, OpenAI never tested with a real key.
+- BUILT: a request that times out now says so (new message, 11 languages) instead of 'check your internet connection'; scans wait up to 120 s (Connect and chat
+  stay at 60 s). Evidence: the Gemini run on d7b7028 showed two scans failing after 60 s each with the old network message.
+- Older emulator scripts now close an interstitial wherever it appears (ad_guard.py: WebView plus a Close button). Regression runs on d7b7028: screens 80/80 (guard closed
+  3 ads), seeded 121 pass 0 fail (13 ads), identify 54/54 (10 ads); 0 overflow, 0 GrowLog errors.
+- STILL UNVERIFIED: Gemini Doctor. Gemini runs on d7b7028 and f4a0412 both failed at Connect: HTTP 429 'exceeded your current quota' plus a 503 'high demand', so no
+  scan or Doctor ran. Earlier evidence: Gemini Doctor passed in English once (47568497701); Arabic errored. Needs quota to be available.
+- Hosting: the model pack is the public repo zdmgold/growlog-models, release v1 (manifest + 3 files). The app references no URL in the main growlog repo.
+  Making growlog private does not affect downloads; it does limit GitHub Actions minutes on the free plan, and growlog-models must stay public.
+- Rewarded chip amount: the 15 minutes per extra video is not shown anywhere (chip, Home card, Settings tile all use buildOfferView). The first offer does state
+  '2 videos' and 'half an hour'; the sheet shows '1 of 2 videos watched'; the snackbar shows the new end time after each video.
