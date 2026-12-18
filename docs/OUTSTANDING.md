@@ -182,18 +182,19 @@ Items below stay open until the owner closes them. Nothing here has been done.
   P05 (the screen it ended on showed P15-P17), so the "in 5 days" check never ran. Fixed in 3a84443 (slow scroll, up to 16 tries); not yet re-run.
 - The seeded run does not cover the reminder notification text or "Unknown plant" (item 9), which stay covered by unit tests.
 
-## Work still to do (refreshed 17 Dec 2026)
-- Owner decisions: items 1 to 7 above (iOS 16 minimum, iOS tracking prompt, ad consent message in AdMob, model hosting, iNaturalist, real AdMob IDs incl. rewarded
-  units, Play Console upload key and Data safety form).
-- Native-speaker review of all translations, the new ad strings, the common names (Arabic 19, Hindi 13, Hebrew 25 of 107 are thin), and the care guide / symptom text.
-- No signed APK built or installed since 5 Nov; nothing has run on a phone; no iPhone run has ever happened (release R8, real ads, purchases, reminders after
-  restart, review popup, camera on a real device are all unproven).
-- Unit-tested only: 7-minute extend chip, closing a chip, a rewarded video closed early, interstitial reload retries, High-confidence cross-check with the model
-  installed was seen once on the emulator (5 photos, Groq only).
-- Open by nature: cloud models can name a wrong plant; Hindi AI text quality; multi-provider Gemini Doctor not fully run; temperature untested beyond Groq.
-- Older emulator scripts need an ad-closing step now that interstitials fire after the first 4 minutes.
+## Work still to do (refreshed 18 Dec 2026)
+- Owner decisions: items 1 to 7 above (iOS 16 minimum, ad consent message in AdMob, model hosting choice, iNaturalist, real AdMob IDs incl. rewarded units, Play Console
+  upload key and Data safety form). The iOS tracking prompt is now built (item 2 is done in code; only an iPhone run is missing).
+- Native-speaker review of all translations, the ad and error strings, the common names (Arabic 19, Hindi 13, Hebrew 25 of 107 are thin) and the care guide / symptom text.
+- No signed APK built or installed since 5 Nov; nothing has run on a phone; no iPhone run has ever happened (release R8, real ads, purchases, reminders after restart,
+  the review popup, the tracking prompt and the camera on real devices are all unproven).
+- Gemini Doctor and Gemini scans: blocked by Google's quota (429/503 in the last two runs). Run emulator-keyed-gemini.yml when quota is back.
+- Temperature is untested with real keys for Mistral, xAI, Cerebras, OpenRouter, Anthropic and OpenAI (a 400 retry covers the risk).
+- Unit-tested only: the 7-minute extend chip, closing a chip, a rewarded video closed early, interstitial reload retries.
+- Open by nature: cloud models can name a wrong plant; Hindi AI text quality.
+- Rewarded extension amount (15 minutes) is not shown on the chip; Google's rule on that is unverified.
 - App Store link for the website badge once a listing exists; onboarding (item 17) stays open to revisit after real users try the app.
-- DONE since the older list: result caching, scan result at 200% text, website deploy check (all pages identical to the repo).
+- DONE: result caching, 200% text check, website deploy check, older emulator scripts close interstitials (regression runs pass), tracking prompt, timeout message.
 
 ## Scan fixes round (5bf5dc0, compile check passed with 158 tests; Groq run 49030234532: pass=41 fail=0 notfound=0)
 - BUILT and seen in the Groq run: care numbers come from the care guide when the species is in it (Aloe vera 14 d / feed 60 d / bright indirect,
