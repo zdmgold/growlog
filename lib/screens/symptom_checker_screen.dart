@@ -11,7 +11,19 @@ import '../utils/phosphor_icons.dart';
 class SymptomCheckerScreen extends StatefulWidget {
   /// Shown in the header when the check was started from a plant's page.
   final String? plantName;
-  const SymptomCheckerScreen({super.key, this.plantName});
+
+  /// Option ids ticked when the check opens (for example 'yellowing', from Paul).
+  final Set<String> initialSelected;
+
+  /// Opens this problem's card directly instead of running the check (for example 'rootbound').
+  final String? showProblemId;
+
+  const SymptomCheckerScreen({
+    super.key,
+    this.plantName,
+    this.initialSelected = const {},
+    this.showProblemId,
+  });
 
   @override
   State<SymptomCheckerScreen> createState() => _SymptomCheckerScreenState();
@@ -27,6 +39,13 @@ class _SymptomCheckerScreenState extends State<SymptomCheckerScreen> {
   final Set<String> _selected = {};
 
   String? _lang;
+
+  @override
+  void initState() {
+    super.initState();
+    _selected.addAll(widget.initialSelected);
+    if (widget.showProblemId != null) _showResults = true;
+  }
 
   @override
   void didChangeDependencies() {
@@ -85,7 +104,9 @@ class _SymptomCheckerScreenState extends State<SymptomCheckerScreen> {
   }
 
   void _back() {
-    if (_showResults) {
+    if (widget.showProblemId != null) {
+      Navigator.pop(context); // one card opened directly: Back just closes it
+    } else if (_showResults) {
       _afterResults(() => setState(() => _showResults = false));
     } else if (_step > 0) {
       setState(() => _step--);
@@ -107,7 +128,7 @@ class _SymptomCheckerScreenState extends State<SymptomCheckerScreen> {
     final l10n = context.l10n;
 
     return PopScope(
-      canPop: !_showResults && _step == 0,
+      canPop: widget.showProblemId != null || (!_showResults && _step == 0),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
@@ -202,6 +223,25 @@ class _SymptomCheckerScreenState extends State<SymptomCheckerScreen> {
     final ink = isDark ? AppColors.textPrimaryDark : AppColors.textPrimary;
     final sub = isDark ? AppColors.textSecondaryDark : AppColors.textSecondary;
     final l10n = context.l10n;
+    final single = widget.showProblemId;
+    if (single != null) {
+      final matches = _checker!.problems.where((p) => p.id == single).toList();
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xxl),
+        children: [
+          if (matches.isNotEmpty)
+            _ResultCard(
+              diagnosis: Diagnosis(matches.first, 0, Confidence.mostLikely),
+              isDark: isDark,
+              initiallyOpen: true,
+              showConfidence: false,
+            ),
+          const SizedBox(height: AppSpacing.md),
+          Text(l10n.symptomDisclaimer, style: AppTypography.footnote.copyWith(color: sub)),
+        ],
+      );
+    }
     final found = _checker!.rank(_selected);
 
     return ListView(
@@ -306,10 +346,12 @@ class _ResultCard extends StatelessWidget {
   final Diagnosis diagnosis;
   final bool isDark;
   final bool initiallyOpen;
+  final bool showConfidence;
   const _ResultCard({
     required this.diagnosis,
     required this.isDark,
     required this.initiallyOpen,
+    this.showConfidence = true,
   });
 
   @override
@@ -375,8 +417,9 @@ class _ResultCard extends StatelessWidget {
           leading: Icon(icon, color: tone),
           title: Text(p.name,
               style: AppTypography.headline.copyWith(color: ink)),
-          subtitle: Text(conf,
-              style: AppTypography.footnote.copyWith(color: tone)),
+          subtitle: showConfidence
+              ? Text(conf, style: AppTypography.footnote.copyWith(color: tone))
+              : null,
           children: [
             Text(p.what, style: bodyStyle),
             section(l10n.symptomCheckFirst, Text(p.check, style: bodyStyle)),

@@ -1124,6 +1124,83 @@
   "paulStarter2": "Why are the leaves turning yellow?",
   "paulStarter3": "Does it need more light?",
   "paulStarter4": "When should I repot it?",
+  "paulStarter5": "How often should I feed it?",
+  "paulPickPlant": "Choose a plant",
+  "paulPickPlantTitle": "Which plant?",
+  "paulYourGarden": "Your garden",
+  "paulSearchPlants": "Search plant names",
+  "paulWorksOffline": "Works offline",
+  "paulCheckProblem": "Check a plant problem",
+  "paulAnsWater": "{name}: water about every {days} days to start with. Adjust to your light, pot, season and climate.",
+  "@paulAnsWater": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paulAnsFeed": "{name}: feed about every {days} days to start with.",
+  "@paulAnsFeed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paulAnsLightLow": "{name} does best in low light.",
+  "@paulAnsLightLow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paulAnsLightMedium": "{name} does best in medium light.",
+  "@paulAnsLightMedium": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paulAnsLightBright": "{name} does best in bright, indirect light.",
+  "@paulAnsLightBright": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paulAnsLightDirect": "{name} does best in direct sun.",
+  "@paulAnsLightDirect": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paulAnsLightMore": "Pale or stretched growth can mean too little light. Bleached or scorched patches can mean too much.",
+  "paulAnsYellow": "Yellow leaves have several possible causes. Answer a few questions and I will narrow it down.",
+  "paulAnsRepot": "A plant usually needs a bigger pot when roots circle the pot or poke out of the drainage holes.",
+  "paulAnsNeedPlant": "Choose a plant first and I will use its care guide.",
+  "paulAnsNoData": "I don’t have care details for {name} yet.",
+  "@paulAnsNoData": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paulActOpenChecker": "Open the symptom checker",
+  "remindersOffHint": "Reminders are off. Turn on notifications for GrowLog in your phone settings.",
+  "remindersOpenSettings": "Open settings",
+  "offDownloadHowPlain": "How should it download?",
   "paulGreetingPlant": "You are looking at **{name}**. What would you like to know?",
   "@paulGreetingPlant": {
     "placeholders": {
@@ -1185,11 +1262,18 @@
   "offIdentifyTitle": "Identify plants",
   "offIdentifyChoose": "Choose how GrowLog should recognise your plants.",
   "offUseModel": "Use the offline model",
-  "offUseModelSub": "One-time download, about 309 MB. Works without internet and keeps your photos on this phone.",
+  "offUseModelSub": "One-time download. Works without internet and keeps your photos on this phone.",
   "offUseKey": "Use my own AI key",
   "offUseKeySub": "Connect Anthropic, OpenAI, Google Gemini and more. Free tiers also available.",
   "offDownloadTitle": "Download the offline model",
-  "offDownloadHow": "About 309 MB. How should it download?",
+  "offDownloadHow": "About {size} MB. How should it download?",
+  "@offDownloadHow": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
   "offWifiOnly": "Wi-Fi only",
   "offWifiOnlySub": "Recommended. Starts as soon as you are on Wi-Fi.",
   "offMobileData": "Use mobile data",
@@ -1266,7 +1350,7 @@
       }
     }
   },
-  "offSettingsNotInstalled": "Download to identify plants without internet (about 309 MB)",
+  "offSettingsNotInstalled": "Download to identify plants without internet",
   "offRemoveTitle": "Remove the offline model?",
   "offRemoveBody": "You can download it again later. Your plants and photos are not affected.",
   "offRemove": "Remove",

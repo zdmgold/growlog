@@ -1,3 +1,4 @@
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import '../l10n/l10n_ext.dart';
 import '../services/ad_free.dart';
@@ -5,6 +6,7 @@ import '../services/ad_offer_controller.dart';
 import '../services/admob_service.dart';
 import '../services/ad_rules.dart';
 import '../services/interstitial_service.dart';
+import '../services/notification_service.dart';
 import '../services/rewarded_service.dart';
 import '../utils/constants.dart';
 import '../utils/error_handler.dart';
@@ -204,10 +206,33 @@ class _AdOfferHostState extends State<AdOfferHost> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     AdOfferController.instance.start();
     InterstitialService.countMoment(); // app open
+    NotificationService.remindersBlocked.addListener(_showReminderHint);
+  }
+
+  /// Reminders are off and the phone will not ask again: say so once, with a way to fix it.
+  bool _hinted = false;
+
+  void _showReminderHint() {
+    if (!NotificationService.remindersBlocked.value) return;
+    NotificationService.remindersBlocked.value = false;
+    if (_hinted) return; // once per run, so repeated care taps do not nag
+    _hinted = true;
+    final ctx = ErrorHandler.navigatorKey.currentContext;
+    if (ctx == null || !ctx.mounted) return;
+    final l = ctx.l10n;
+    adMessengerKey.currentState?.showSnackBar(SnackBar(
+      content: Text(l.remindersOffHint),
+      duration: const Duration(seconds: 8),
+      action: SnackBarAction(
+        label: l.remindersOpenSettings,
+        onPressed: () => AppSettings.openAppSettings(type: AppSettingsType.notification),
+      ),
+    ));
   }
 
   @override
   void dispose() {
+    NotificationService.remindersBlocked.removeListener(_showReminderHint);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

@@ -34,30 +34,53 @@ class NotificationService {
       return;
     }
 
-    // Android 13+ needs an explicit runtime permission for notifications.
+    // No permission question here: it is asked when a reminder is created (see _ensurePermission).
+  }
+
+  /// True when the phone refused to show the permission question (the person has already
+  /// said no and the system will not ask again) and reminders are therefore off. The app shows a
+  /// one-line hint when this turns true.
+  static final ValueNotifier<bool> remindersBlocked = ValueNotifier<bool>(false);
+
+  static DateTime? _lastAsk;
+  static bool _lastGranted = true;
+
+  /// How quickly an unanswered request must come back to count as "the system did not ask".
+  static const Duration _blockedWithin = Duration(milliseconds: 700);
+
+  /// Called whenever a reminder is created. If notifications are off, asks again. The phone decides
+  /// whether the question appears: iPhone asks once ever, Android stops after two refusals.
+  /// Several reminders saved together make one request. Never throws.
+  static Future<bool> _ensurePermission() async {
+    final last = _lastAsk;
+    if (last != null && DateTime.now().difference(last) < const Duration(seconds: 10)) {
+      return _lastGranted;
+    }
+    _lastAsk = DateTime.now();
+    var granted = true;
     try {
-      await _notifications
-          .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>()
-          ?.requestNotificationsPermission();
+      final android = _notifications
+          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+      final ios = _notifications
+          .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+      final timer = Stopwatch()..start();
+      if (android != null) {
+        if (await android.areNotificationsEnabled() ?? true) {
+          _lastGranted = true;
+          remindersBlocked.value = false;
+          return true;
+        }
+        granted = await android.requestNotificationsPermission() ?? false;
+      } else if (ios != null) {
+        granted = await ios.requestPermissions(alert: true, badge: true, sound: true) ?? false;
+      }
+      // An answer that comes back at once, and is "no", means the system did not ask.
+      remindersBlocked.value = !granted && timer.elapsed < _blockedWithin;
     } catch (e) {
       debugPrint('NotificationService permission request failed: $e');
     }
-  }
-
-  static bool _askedIos = false;
-
-  /// iPhone only: asks for notification permission once per run, at the first reminder.
-  static Future<void> _askIosPermission() async {
-    if (_askedIos || defaultTargetPlatform != TargetPlatform.iOS) return;
-    _askedIos = true;
-    try {
-      await _notifications
-          .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
-          ?.requestPermissions(alert: true, badge: true, sound: true);
-    } catch (e) {
-      debugPrint('NotificationService iOS permission request failed: $e');
-    }
+    _lastGranted = granted;
+    return granted;
   }
 
   /// Schedules one care reminder. Never throws: returns false (and logs) if it could not be scheduled.
@@ -73,7 +96,7 @@ class NotificationService {
     try {
       if (!_initialized) await initialize();
       if (!_initialized) return false;
-      await _askIosPermission();
+      await _ensurePermission();
 
       await _notifications.zonedSchedule(
         id,

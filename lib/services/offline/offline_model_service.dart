@@ -248,6 +248,24 @@ class OfflineModelService extends ChangeNotifier {
     throw const _KindException(OfflineErrorKind.server);
   }
 
+  /// The pack's size in MB, read from its manifest (null if it cannot be fetched quickly).
+  Future<int?> packSizeMb() async {
+    final known = _manifest?.totalBytes;
+    if (known != null && known > 0) return (known / 1000000).round();
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+    try {
+      final raw =
+          await _fetchText(client, Uri.parse(manifestUrl)).timeout(const Duration(seconds: 8));
+      final m = ModelManifest.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      return (m.totalBytes / 1000000).round();
+    } catch (e) {
+      debugPrint('Pack size not read: $e');
+      return null;
+    } finally {
+      client.close(force: true);
+    }
+  }
+
   Future<String> _fetchText(HttpClient c, Uri uri) async {
     final res = await _get(c, uri);
     if (res.statusCode != 200) {

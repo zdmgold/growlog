@@ -33,6 +33,17 @@ class _GateSheetState extends State<_GateSheet> {
   final _svc = OfflineModelService.instance;
   _Step _step = _Step.choice;
   bool _closing = false;
+  int? _sizeMb;
+  bool _sizeTried = false;
+
+  void _goNetwork() {
+    setState(() => _step = _Step.network);
+    if (_sizeTried) return;
+    _sizeTried = true;
+    _svc.packSizeMb().then((mb) {
+      if (mounted) setState(() => _sizeMb = mb);
+    });
+  }
 
   void _close(bool ok) {
     if (_closing || !mounted) return;
@@ -141,7 +152,7 @@ class _GateSheetState extends State<_GateSheet> {
           title: context.l10n.offUseModel,
           subtitle: context.l10n.offUseModelSub,
           primary: true,
-          onTap: () => setState(() => _step = _Step.network),
+          onTap: _goNetwork,
         ),
         const SizedBox(height: AppSpacing.sm),
         _OptionTile(
@@ -157,7 +168,7 @@ class _GateSheetState extends State<_GateSheet> {
             style: AppTypography.title1.copyWith(color: ink)),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          context.l10n.offDownloadHow,
+          _sizeMb == null ? context.l10n.offDownloadHowPlain : context.l10n.offDownloadHow(_sizeMb!),
           style: AppTypography.callout.copyWith(color: sub),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -231,7 +242,7 @@ class _GateSheetState extends State<_GateSheet> {
           if (failed)
             Expanded(
               child: FilledButton(
-                onPressed: () => setState(() => _step = _Step.network),
+                onPressed: _goNetwork,
                 child: Text(context.l10n.tryAgain),
               ),
             )

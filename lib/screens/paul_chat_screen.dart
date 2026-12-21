@@ -10,7 +10,11 @@ import '../services/paul_ai_service.dart';
 import '../l10n/l10n_ext.dart';
 import '../utils/constants.dart';
 import '../utils/phosphor_icons.dart';
+import '../services/offline/care_guide.dart';
+import '../services/offline/paul_offline.dart';
+import '../services/offline/symptom_checker.dart';
 import 'ai_setup_screen.dart';
+import 'symptom_checker_screen.dart';
 
 class PaulChatScreen extends StatefulWidget {
   final PlantProvider plantProvider;
@@ -35,11 +39,28 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
 
   bool _greeted = false;
 
+  // Offline mode (no AI key): answers come from the care guide and the Symptom Checker.
+  CareEntry? _careEntry;
+  String? _plantLabel;
+  SymptomChecker? _symptoms;
+  String? _symptomsLang;
+  final Map<int, List<PaulAction>> _actions = {};
+
   @override
   void initState() {
     super.initState();
     _aiService.setPlantsContext(widget.plantProvider.activePlants);
     if (widget.plant != null) _aiService.setFocusedPlant(widget.plant!);
+    CareGuide.instance.load().then((_) {
+      if (mounted && widget.plant != null) _choosePlant(widget.plant!);
+    });
+  }
+
+  void _choosePlant(Plant plant) {
+    setState(() {
+      _plantLabel = plant.name;
+      _careEntry = CareGuide.instance.lookupLatin(plant.species);
+    });
   }
 
   @override
@@ -49,6 +70,13 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
       _greeted = true;
       _aiService.languageName = appLanguageName(context);
       _messages.add(ChatMessage(role: 'model', text: _greeting()));
+    }
+    final lang = Localizations.localeOf(context).languageCode;
+    if (_symptomsLang != lang) {
+      _symptomsLang = lang;
+      SymptomChecker.load(lang: lang).then((c) {
+        if (mounted) setState(() => _symptoms = c);
+      }).catchError((Object _) {});
     }
   }
 
@@ -115,9 +143,138 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     HapticFeedback.mediumImpact();
     setState(() {
       _messages.clear();
+      _actions.clear();
       _aiService.clearMemory();
     });
     _addPaulMessage(_greeting());
+  }
+
+  // ---- Offline answers ------------------------------------------------------------------
+
+  List<(PaulQuestion, String)> _offlineQuestions() {
+    final l = context.l10n;
+    return [
+      (PaulQuestion.water, l.paulStarter1),
+      (PaulQuestion.feed, l.paulStarter5),
+      (PaulQuestion.light, l.paulStarter3),
+      (PaulQuestion.yellow, l.paulStarter2),
+      (PaulQuestion.repot, l.paulStarter4),
+    ];
+  }
+
+  String _answerText(PaulAnswer a) {
+    final l = context.l10n;
+    final name = _plantLabel ?? '';
+    switch (a.kind) {
+      case PaulAnswerKind.water:
+        return l.paulAnsWater(name, a.days!);
+      case PaulAnswerKind.feed:
+        return l.paulAnsFeed(name, a.days!);
+      case PaulAnswerKind.light:
+        final base = switch (a.light!) {
+          CareLight.low => l.paulAnsLightLow(name),
+          CareLight.medium => l.paulAnsLightMedium(name),
+          CareLight.brightIndirect => l.paulAnsLightBright(name),
+          CareLight.direct => l.paulAnsLightDirect(name),
+        };
+        return '$base ${l.paulAnsLightMore}';
+      case PaulAnswerKind.yellow:
+        return l.paulAnsYellow;
+      case PaulAnswerKind.repot:
+        return l.paulAnsRepot;
+      case PaulAnswerKind.needPlant:
+        return l.paulAnsNeedPlant;
+      case PaulAnswerKind.noData:
+        return l.paulAnsNoData(name);
+    }
+  }
+
+  void _askOffline(PaulQuestion q, String questionText) {
+    HapticFeedback.selectionClick();
+    final a = PaulOffline.answer(q, entry: _careEntry, hasPlant: _plantLabel != null);
+    final text = _answerText(a);
+    setState(() {
+      _messages.add(ChatMessage(role: 'user', text: questionText));
+      _messages.add(ChatMessage(role: 'model', text: text));
+      if (a.actions.isNotEmpty) _actions[_messages.length - 1] = a.actions;
+    });
+    _scrollToBottom();
+  }
+
+  String? _problemName(String id) {
+    final c = _symptoms;
+    if (c == null) return null;
+    for (final p in c.problems) {
+      if (p.id == id) return p.name;
+    }
+    return null;
+  }
+
+  String? _actionLabel(PaulAction a) {
+    final l = context.l10n;
+    switch (a) {
+      case PaulAction.symptomChecker:
+        return l.paulActOpenChecker;
+      case PaulAction.choosePlant:
+        return l.paulPickPlant;
+      case PaulAction.searchPlants:
+        return l.paulSearchPlants;
+      case PaulAction.problemTooLittleLight:
+      case PaulAction.problemTooMuchLight:
+      case PaulAction.problemRootBound:
+        return _problemName(PaulOffline.problemIds[a]!);
+    }
+  }
+
+  void _runAction(PaulAction a) {
+    switch (a) {
+      case PaulAction.symptomChecker:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => SymptomCheckerScreen(
+              plantName: _plantLabel,
+              initialSelected: const {PaulOffline.yellowingOptionId},
+            ),
+          ),
+        );
+      case PaulAction.choosePlant:
+      case PaulAction.searchPlants:
+        _pickPlant();
+      case PaulAction.problemTooLittleLight:
+      case PaulAction.problemTooMuchLight:
+      case PaulAction.problemRootBound:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => SymptomCheckerScreen(showProblemId: PaulOffline.problemIds[a]),
+          ),
+        );
+    }
+  }
+
+  Future<void> _pickPlant() async {
+    final pick = await showModalBottomSheet<_PlantPick>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _PlantPickerSheet(
+        plants: widget.plantProvider.activePlants,
+        lang: Localizations.localeOf(context).languageCode,
+      ),
+    );
+    if (pick == null || !mounted) return;
+    setState(() {
+      _plantLabel = pick.label;
+      _careEntry = pick.entry;
+    });
+  }
+
+  void _openSymptomChecker() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => SymptomCheckerScreen(plantName: _plantLabel)),
+    );
   }
 
   void _openSetup() {
@@ -162,7 +319,7 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
                       Text(
                         ready
                             ? (ai.provider?.name ?? context.l10n.connectedLabel)
-                            : context.l10n.notConnected,
+                            : context.l10n.paulWorksOffline,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.caption.copyWith(color: sub),
@@ -183,7 +340,13 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
           ),
           body: Column(
             children: [
-              if (!ready) _ConnectBanner(isDark: isDark, onTap: _openSetup),
+              if (!ready)
+                _PlantChipRow(
+                  isDark: isDark,
+                  label: _plantLabel ?? context.l10n.paulPickPlant,
+                  chosen: _plantLabel != null,
+                  onTap: _pickPlant,
+                ),
               Expanded(
                 child: ListView.builder(
                   controller: _scrollController,
@@ -193,6 +356,21 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
                   itemCount: _messages.length + 1,
                   itemBuilder: (context, i) {
                     if (i == _messages.length) {
+                      if (!ready) {
+                        final qs = _offlineQuestions();
+                        return _Starters(
+                          isDark: isDark,
+                          items: [for (final q in qs) q.$2],
+                          onPick: (text) {
+                            for (final q in qs) {
+                              if (q.$2 == text) {
+                                _askOffline(q.$1, text);
+                                return;
+                              }
+                            }
+                          },
+                        );
+                      }
                       if (ready && _messages.length == 1 && !_isTyping) {
                         return _Starters(
                           isDark: isDark,
@@ -207,17 +385,48 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
                       }
                       return const SizedBox.shrink();
                     }
-                    return _MessageBubble(msg: _messages[i], isDark: isDark);
+                    final acts = _actions[i];
+                    final bubble = _MessageBubble(msg: _messages[i], isDark: isDark);
+                    if (acts == null) return bubble;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        bubble,
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                          child: Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.sm,
+                            children: [
+                              for (final a in acts)
+                                if (_actionLabel(a) != null)
+                                  OutlinedButton(
+                                    style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+                                    onPressed: () => _runAction(a),
+                                    child: Text(_actionLabel(a)!),
+                                  ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
                   },
                 ),
               ),
               if (_isTyping) _TypingIndicator(isDark: isDark),
-              _InputBar(
-                controller: _controller,
-                isDark: isDark,
-                enabled: ready,
-                onSend: _send,
-              ),
+              if (ready)
+                _InputBar(
+                  controller: _controller,
+                  isDark: isDark,
+                  enabled: true,
+                  onSend: _send,
+                )
+              else
+                _OfflineBar(
+                  isDark: isDark,
+                  onKey: _openSetup,
+                  onProblem: _openSymptomChecker,
+                ),
             ],
           ),
         );
@@ -241,50 +450,6 @@ class _PaulAvatar extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       child: Icon(PhosphorFill.leaf, color: accent, size: 22),
-    );
-  }
-}
-
-class _ConnectBanner extends StatelessWidget {
-  final bool isDark;
-  final VoidCallback onTap;
-  const _ConnectBanner({required this.isDark, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = isDark ? AppColors.accentLight : AppColors.accent;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0,
-      ),
-      child: Material(
-        color: accent.withOpacity(0.10),
-        borderRadius: BorderRadius.circular(AppRadii.lg),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadii.lg),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: [
-                Icon(PhosphorFill.key, color: accent, size: 22),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Text(
-                    context.l10n.paulNeedsConnection,
-                    style: AppTypography.footnote.copyWith(
-                      color: isDark
-                          ? AppColors.textPrimaryDark
-                          : AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                Icon(PhosphorBold.caretRight, color: accent, size: 16),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -546,6 +711,165 @@ class _InputBar extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// What the person picked in the plant sheet.
+class _PlantPick {
+  final String label;
+  final CareEntry? entry;
+  const _PlantPick(this.label, this.entry);
+}
+
+/// "Choose a plant" chip above the offline chat.
+class _PlantChipRow extends StatelessWidget {
+  final bool isDark;
+  final String label;
+  final bool chosen;
+  final VoidCallback onTap;
+  const _PlantChipRow({
+    required this.isDark,
+    required this.label,
+    required this.chosen,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = isDark ? AppColors.textPrimaryDark : AppColors.textPrimary;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: ActionChip(
+          avatar: Icon(PhosphorRegular.plant, size: 18, color: ink),
+          label: Text(label,
+              style: AppTypography.callout
+                  .copyWith(color: ink, fontWeight: chosen ? FontWeight.w600 : FontWeight.w400)),
+          onPressed: onTap,
+          materialTapTargetSize: MaterialTapTargetSize.padded,
+        ),
+      ),
+    );
+  }
+}
+
+/// Bottom bar with no AI key: the two ways forward, and no dead input field.
+class _OfflineBar extends StatelessWidget {
+  final bool isDark;
+  final VoidCallback onKey;
+  final VoidCallback onProblem;
+  const _OfflineBar({required this.isDark, required this.onKey, required this.onProblem});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.md),
+        child: Row(
+          children: [
+            Expanded(
+              child: FilledButton(
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                onPressed: onKey,
+                child: Text(l.offUseKey, textAlign: TextAlign.center),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                onPressed: onProblem,
+                child: Text(l.paulCheckProblem, textAlign: TextAlign.center),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pick a saved plant, or search the care guide by name.
+class _PlantPickerSheet extends StatefulWidget {
+  final List<Plant> plants;
+  final String lang;
+  const _PlantPickerSheet({required this.plants, required this.lang});
+
+  @override
+  State<_PlantPickerSheet> createState() => _PlantPickerSheetState();
+}
+
+class _PlantPickerSheetState extends State<_PlantPickerSheet> {
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final matches = _query.trim().isEmpty
+        ? const <CareEntry>[]
+        : CareGuide.instance.search(_query, limit: 8, lang: widget.lang);
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.75),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+            children: [
+              Text(l.paulPickPlantTitle, style: AppTypography.title2),
+              const SizedBox(height: AppSpacing.md),
+              TextField(
+                controller: _search,
+                onChanged: (v) => setState(() => _query = v),
+                decoration: InputDecoration(
+                  hintText: l.paulSearchPlants,
+                  prefixIcon: const Icon(PhosphorRegular.magnifyingGlass),
+                ),
+              ),
+              for (final e in matches)
+                ListTile(
+                  minVerticalPadding: 12,
+                  title: Text(e.commonIn(widget.lang)),
+                  subtitle: Text(e.species,
+                      style: const TextStyle(fontStyle: FontStyle.italic)),
+                  onTap: () => Navigator.pop(
+                      context, _PlantPick(e.commonIn(widget.lang), e)),
+                ),
+              if (widget.plants.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.md),
+                Text(l.paulYourGarden, style: AppTypography.caption),
+                for (final plant in widget.plants)
+                  ListTile(
+                    minVerticalPadding: 12,
+                    title: Text(plant.name),
+                    subtitle: (plant.species == null || plant.species!.isEmpty)
+                        ? null
+                        : Text(plant.species!,
+                            style: const TextStyle(fontStyle: FontStyle.italic)),
+                    onTap: () => Navigator.pop(
+                      context,
+                      _PlantPick(plant.name, CareGuide.instance.lookupLatin(plant.species)),
+                    ),
+                  ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
