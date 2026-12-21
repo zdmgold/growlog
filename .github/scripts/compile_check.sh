@@ -40,6 +40,8 @@ if [ -d test ]; then
   tail -n 40 /tmp/test.log >> "$R"
   if [ $RC -ne 0 ]; then
     echo "----- failing test details -----" >> "$R"
+    flutter test --reporter expanded > /tmp/test2.log 2>&1
+    grep -n -B2 -A16 "\[E\]" /tmp/test2.log | head -90 | cut -c1-240 >> "$R"
     python3 - >> "$R" <<'PYX'
 import re
 L = open('/tmp/test.log', encoding='utf8', errors='replace').read().split('\n')
