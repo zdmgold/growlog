@@ -1143,6 +1143,14 @@
     }
   },
   "paulAnsFeed": "{name}: feed about every {days} days to start with.",
+  "paulAnsFeedNone": "{name} does not need regular feeding.",
+  "@paulAnsFeedNone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "@paulAnsFeed": {
     "placeholders": {
       "name": {

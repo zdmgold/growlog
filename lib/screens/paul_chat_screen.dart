@@ -170,6 +170,8 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
         return l.paulAnsWater(name, a.days!);
       case PaulAnswerKind.feed:
         return l.paulAnsFeed(name, a.days!);
+      case PaulAnswerKind.feedNone:
+        return l.paulAnsFeedNone(name);
       case PaulAnswerKind.light:
         final base = switch (a.light!) {
           CareLight.low => l.paulAnsLightLow(name),

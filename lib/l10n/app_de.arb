@@ -369,6 +369,7 @@
   "paulCheckProblem": "Pflanzenproblem prüfen",
   "paulAnsWater": "{name}: Gieße zunächst etwa alle {days} Tage. Passe es an Licht, Topf, Jahreszeit und Klima an.",
   "paulAnsFeed": "{name}: Dünge zunächst etwa alle {days} Tage.",
+  "paulAnsFeedNone": "{name} braucht keinen regelmäßigen Dünger.",
   "paulAnsLightLow": "{name} gedeiht am besten bei wenig Licht.",
   "paulAnsLightMedium": "{name} gedeiht am besten bei mittlerem Licht.",
   "paulAnsLightBright": "{name} gedeiht am besten bei hellem, indirektem Licht.",

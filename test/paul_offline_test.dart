@@ -55,8 +55,20 @@ void main() {
         final w = PaulOffline.answer(PaulQuestion.water, entry: e, hasPlant: true);
         final f = PaulOffline.answer(PaulQuestion.feed, entry: e, hasPlant: true);
         expect(w.days, greaterThan(0), reason: e.species);
-        expect(f.days, greaterThan(0), reason: e.species);
+        if (e.feedDays == null) {
+          expect(f.kind, PaulAnswerKind.feedNone, reason: e.species);
+        } else {
+          expect(f.days, greaterThan(0), reason: e.species);
+        }
       }
+    });
+
+    test('a plant that needs no regular feeding says so (Lithops)', () {
+      final lithops = guide['Lithops']!;
+      expect(lithops.feedDays, isNull);
+      final a = PaulOffline.answer(PaulQuestion.feed, entry: lithops, hasPlant: true);
+      expect(a.kind, PaulAnswerKind.feedNone);
+      expect(a.actions, isEmpty);
     });
   });
 

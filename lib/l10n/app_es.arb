@@ -369,6 +369,7 @@
   "paulCheckProblem": "Revisar un problema de la planta",
   "paulAnsWater": "{name}: riega cada {days} días aproximadamente, como punto de partida. Ajusta según la luz, la maceta, la estación y el clima.",
   "paulAnsFeed": "{name}: abona cada {days} días aproximadamente, como punto de partida.",
+  "paulAnsFeedNone": "{name} no necesita abono regular.",
   "paulAnsLightLow": "{name} prospera con poca luz.",
   "paulAnsLightMedium": "{name} prospera con luz media.",
   "paulAnsLightBright": "{name} prospera con luz brillante indirecta.",

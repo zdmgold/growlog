@@ -369,6 +369,7 @@
   "paulCheckProblem": "식물 문제 확인",
   "paulAnsWater": "{name}: 처음에는 약 {days}일마다 물을 주세요. 빛, 화분, 계절, 기후에 맞게 조절하세요.",
   "paulAnsFeed": "{name}: 처음에는 약 {days}일마다 비료를 주세요.",
+  "paulAnsFeedNone": "{name}은(는) 정기적인 비료가 필요하지 않습니다.",
   "paulAnsLightLow": "{name}은(는) 약한 빛에서 가장 잘 자랍니다.",
   "paulAnsLightMedium": "{name}은(는) 중간 정도의 빛에서 가장 잘 자랍니다.",
   "paulAnsLightBright": "{name}은(는) 밝은 간접광에서 가장 잘 자랍니다.",

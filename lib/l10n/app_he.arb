@@ -369,6 +369,7 @@
   "paulCheckProblem": "בדיקת בעיה בצמח",
   "paulAnsWater": "{name}: מומלץ להתחיל בהשקיה בערך כל {days} ימים. התאימו לפי האור, העציץ, העונה והאקלים.",
   "paulAnsFeed": "{name}: מומלץ להתחיל בדישון בערך כל {days} ימים.",
+  "paulAnsFeedNone": "{name} לא זקוק לדישון קבוע.",
   "paulAnsLightLow": "{name} מרגיש הכי טוב באור חלש.",
   "paulAnsLightMedium": "{name} מרגיש הכי טוב באור בינוני.",
   "paulAnsLightBright": "{name} מרגיש הכי טוב באור בהיר עקיף.",

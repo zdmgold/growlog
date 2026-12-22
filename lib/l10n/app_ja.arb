@@ -369,6 +369,7 @@
   "paulCheckProblem": "植物の不調を調べる",
   "paulAnsWater": "{name}：まずは約{days}日おきに水やりをしてください。光、鉢、季節、気候に合わせて調整してください。",
   "paulAnsFeed": "{name}：まずは約{days}日おきに肥料をあげてください。",
+  "paulAnsFeedNone": "{name}には定期的な肥料は必要ありません。",
   "paulAnsLightLow": "{name}は弱い光で一番よく育ちます。",
   "paulAnsLightMedium": "{name}は中程度の光で一番よく育ちます。",
   "paulAnsLightBright": "{name}は明るい間接光で一番よく育ちます。",

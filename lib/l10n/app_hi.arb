@@ -369,6 +369,7 @@
   "paulCheckProblem": "पौधे की समस्या जाँचें",
   "paulAnsWater": "{name}: शुरुआत में लगभग हर {days} दिन में पानी दें। रोशनी, गमले, मौसम और जलवायु के अनुसार इसे बदलें।",
   "paulAnsFeed": "{name}: शुरुआत में लगभग हर {days} दिन में खाद दें।",
+  "paulAnsFeedNone": "{name} को नियमित खाद की ज़रूरत नहीं होती।",
   "paulAnsLightLow": "{name} कम रोशनी में सबसे अच्छा रहता है।",
   "paulAnsLightMedium": "{name} मध्यम रोशनी में सबसे अच्छा रहता है।",
   "paulAnsLightBright": "{name} तेज़, अप्रत्यक्ष रोशनी में सबसे अच्छा रहता है।",

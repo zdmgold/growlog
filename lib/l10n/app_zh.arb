@@ -369,6 +369,7 @@
   "paulCheckProblem": "检查植物问题",
   "paulAnsWater": "{name}：起初大约每 {days} 天浇一次水。请根据光照、花盆、季节和气候调整。",
   "paulAnsFeed": "{name}：起初大约每 {days} 天施一次肥。",
+  "paulAnsFeedNone": "{name}不需要定期施肥。",
   "paulAnsLightLow": "{name}在弱光下长得最好。",
   "paulAnsLightMedium": "{name}在中等光照下长得最好。",
   "paulAnsLightBright": "{name}在明亮的散射光下长得最好。",

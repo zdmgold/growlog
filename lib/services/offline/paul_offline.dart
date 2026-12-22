@@ -3,7 +3,7 @@ import 'care_guide.dart';
 /// The questions Paul answers with no AI key, from the bundled care guide and Symptom Checker.
 enum PaulQuestion { water, feed, light, yellow, repot }
 
-enum PaulAnswerKind { water, feed, light, yellow, repot, needPlant, noData }
+enum PaulAnswerKind { water, feed, feedNone, light, yellow, repot, needPlant, noData }
 
 /// A button under an answer.
 enum PaulAction {
@@ -57,9 +57,8 @@ class PaulOffline {
         }
         if (q == PaulQuestion.feed) {
           final days = entry.feedDays;
-          if (days == null) {
-            return const PaulAnswer(PaulAnswerKind.noData, actions: [PaulAction.searchPlants]);
-          }
+          // The guide stores "no regular feeding" (Lithops) as no interval.
+          if (days == null) return const PaulAnswer(PaulAnswerKind.feedNone);
           return PaulAnswer(PaulAnswerKind.feed, days: days);
         }
         return PaulAnswer(PaulAnswerKind.light, light: entry.light, actions: const [

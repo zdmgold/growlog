@@ -369,6 +369,7 @@
   "paulCheckProblem": "Vérifier un problème de plante",
   "paulAnsWater": "{name} : arrosez environ tous les {days} jours pour commencer. Ajustez selon la lumière, le pot, la saison et le climat.",
   "paulAnsFeed": "{name} : fertilisez environ tous les {days} jours pour commencer.",
+  "paulAnsFeedNone": "{name} n’a pas besoin d’engrais régulier.",
   "paulAnsLightLow": "{name} se plaît dans une lumière faible.",
   "paulAnsLightMedium": "{name} se plaît dans une lumière moyenne.",
   "paulAnsLightBright": "{name} se plaît dans une lumière vive indirecte.",

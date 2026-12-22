@@ -369,6 +369,7 @@
   "paulCheckProblem": "افحص مشكلة في نبات",
   "paulAnsWater": "{name}: اسقِه كل {days, plural, few{{days} أيام} many{{days} يومًا} other{{days} يوم}} تقريبًا كبداية. عدّل ذلك حسب الإضاءة والوعاء والموسم والمناخ.",
   "paulAnsFeed": "{name}: سمّده كل {days, plural, few{{days} أيام} many{{days} يومًا} other{{days} يوم}} تقريبًا كبداية.",
+  "paulAnsFeedNone": "{name} لا يحتاج إلى تسميد منتظم.",
   "paulAnsLightLow": "{name} ينمو بشكل أفضل في إضاءة منخفضة.",
   "paulAnsLightMedium": "{name} ينمو بشكل أفضل في إضاءة متوسطة.",
   "paulAnsLightBright": "{name} ينمو بشكل أفضل في ضوء ساطع غير مباشر.",

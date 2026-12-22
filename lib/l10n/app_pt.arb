@@ -369,6 +369,7 @@
   "paulCheckProblem": "Verificar um problema da planta",
   "paulAnsWater": "{name}: regue a cada {days} dias, como ponto de partida. Ajuste conforme a luz, o vaso, a estação e o clima.",
   "paulAnsFeed": "{name}: aduba a cada {days} dias, como ponto de partida.",
+  "paulAnsFeedNone": "{name} não precisa de adubação regular.",
   "paulAnsLightLow": "{name} se dá melhor com pouca luz.",
   "paulAnsLightMedium": "{name} se dá melhor com luz média.",
   "paulAnsLightBright": "{name} se dá melhor com luz forte indireta.",
