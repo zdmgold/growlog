@@ -160,7 +160,7 @@ say "===== fresh install, nothing granted ====="
 adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1
 adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 adb shell cmd locale set-app-locales $PKG --locales en >/dev/null 2>&1
-adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep 24
+launch 24
 notif_dialog; [ $? -ne 0 ]; chk "no notification question at launch" $?
 shot p01_launch
 has_t "Scan a plant"; chk "the Home screen is the first thing shown" $?
@@ -182,6 +182,7 @@ say "===== answers ====="
 tap "How often should I water it" || say "  water chip not found"; sleep 2
 has_t "Choose a plant first and I will use its care guide"; chk "water with no plant asks for a plant" $?
 tap "Choose a plant" ; sleep 2
+dump cur; XY=$(python3 .github/scripts/ui_edit.py "$OUT/cur.xml" 0) && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1; }
 adb shell input text "monstera"; sleep 2; shot p03_picker
 tap "Swiss cheese plant" || tap "Monstera deliciosa" || say "  search result not found"; sleep 3
 has_t "water about every 7 days"; WA=$?; [ $WA -eq 0 ] || { has_t "water about every"; WA=$?; }
@@ -209,14 +210,16 @@ adtext | lc | grep -q "symptom\|where"; chk "the symptom checker opens from Paul
 adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
 
 say "===== notification question comes at the first reminder ====="
-tap "Garden" || true; sleep 2
-tap "Add plant" || tap "Add your first plant" || true; sleep 3
-adb shell input text "Fern"; sleep 1
-dump cur; shot p09_addplant
-tap "Save Plant" || tap "Save" || say "  save not found"; sleep 5
-if notif_dialog; then NF=0; else NF=1; fi
+adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
+tap "Garden"; tap "Plants"; tap "Add plant" "Add Plant" "Add new plant"; sleep 2
+scrolldn; scrollup; scrollup; sleep 1
+dump cur; XY=$(python3 .github/scripts/ui_edit.py "$OUT/cur.xml" 0) && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1; adb shell input text "Fern"; sleep 1; adb shell input keyevent 4; sleep 1; }
+tap "Maidenhair fern"; sleep 1; scrolldn; scrolldn; scrolldn
+notif_dialog; [ $? -ne 0 ]; chk "no notification question while filling in the plant" $?
+for t in 1 2 3; do tap "Save Plant" && break; scrolldn; sleep 2; done; sleep 4
+NF=1; for k in 1 2 3 4 5; do notif_dialog && { NF=0; break; }; sleep 2; done
+shot p09_after_save
 chk "the notification question appears when the first reminder is created" $NF
-shot p10_after_save
 adb shell input keyevent 4 >/dev/null 2>&1
 adb logcat -d -s flutter | grep -i -B2 -A40 "overflowed by" | cut -c1-220 > "$OUT/overflow.txt"
 adb logcat -d -s AndroidRuntime:E flutter:E > "$OUT/errors.txt" 2>&1

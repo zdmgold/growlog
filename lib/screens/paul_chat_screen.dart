@@ -837,6 +837,8 @@ class _PlantPickerSheetState extends State<_PlantPickerSheet> {
               const SizedBox(height: AppSpacing.md),
               TextField(
                 controller: _search,
+                // With no saved plants the search is the only way in, so it is ready to type.
+                autofocus: widget.plants.isEmpty,
                 onChanged: (v) => setState(() => _query = v),
                 decoration: InputDecoration(
                   hintText: l.paulSearchPlants,
