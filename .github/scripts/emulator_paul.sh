@@ -212,7 +212,7 @@ adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
 say "===== notification question comes at the first reminder ====="
 sleep 2
 tap "Garden"; tap "Plants"; tap "Add plant" "Add Plant" "Add new plant"; sleep 2
-scrolldn; scrollup; scrollup; sleep 1
+scrollup; scrollup; scrollup; scrollup; sleep 1
 dump cur; XY=$(python3 .github/scripts/ui_edit.py "$OUT/cur.xml" 0) && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1; adb shell input text "Fern"; sleep 1; adb shell input keyevent 4; sleep 1; }
 shot p08b_name_typed
 tap "Maidenhair fern"; sleep 1; shot p08c_suggestion_tapped; scrolldn; scrolldn; scrolldn
