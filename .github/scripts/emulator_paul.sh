@@ -37,6 +37,7 @@ allow_dialog(){ dump cur; if grep -q "take pictures" "$OUT/cur.xml" 2>/dev/null;
 tap(){ ensure_app; allow_dialog; dump cur; local XY; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$@") || { say "  NOT FOUND: $*"; NOTFOUND=$((NOTFOUND+1)); return 1; }; set -- $XY; adb shell input tap "$1" "$2"; sleep 2; return 0; }
 scrolldn(){ adb shell input swipe 540 1700 540 600 300; sleep 1; }
 key(){ python3 $SC key "$1" "$2"; }
+scrollup(){ adb shell input swipe 540 700 540 1800 300; sleep 1; }
 overflow(){ adb logcat -d -s flutter | grep -c "overflowed"; }
 LAST_OV=0
 capture(){ ensure_app; allow_dialog; dump "$1_a"; shot "$1_a"; local ov; ov=$(overflow); if [ "$ov" -gt "$LAST_OV" ]; then say "  OVERFLOW appeared by screen: $1 (count $LAST_OV -> $ov)"; fi; LAST_OV=$ov; }
@@ -165,6 +166,39 @@ notif_dialog; [ $? -ne 0 ]; chk "no notification question at launch" $?
 shot p01_launch
 has_t "Scan a plant"; chk "the Home screen is the first thing shown" $?
 
+say "===== notification question at the first reminder, refused twice, then the hint ====="
+add_plant(){ # name
+  tap "Garden"; tap "Plants"; tap "Add plant" "Add Plant" "Add new plant"; sleep 2
+  scrollup; scrollup; scrollup; scrollup
+  dump cur; XY=$(python3 .github/scripts/ui_edit.py "$OUT/cur.xml" 0) && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1; }
+  adb shell input keyevent KEYCODE_MOVE_END; for k in $(seq 1 30); do echo "input keyevent 67"; done | adb shell >/dev/null 2>&1
+  adb shell input text "Fern"; sleep 1; adb shell input keyevent 4; sleep 1
+  tap "Maidenhair fern"; sleep 1; scrolldn; scrolldn; scrolldn
+  for t in 1 2 3; do tap "Save Plant" && break; scrolldn; sleep 2; done; }
+deny(){ # taps Don't allow on the system dialog
+  local k XY
+  for k in 1 2 3 4 5 6; do dump cur; XY=$(python3 - "$OUT/cur.xml" <<'PYX'
+import re,sys
+import xml.etree.ElementTree as ET
+for n in ET.parse(sys.argv[1]).getroot().iter("node"):
+    if "permission_deny" in n.get("resource-id",""):
+        l,t,r,b=map(int,re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",n.get("bounds")).groups()); print((l+r)//2,(t+b)//2); break
+PYX
+); [ -n "$XY" ] && { set -- $XY; adb shell input tap "$1" "$2"; sleep 2; return 0; }; sleep 2; done; return 1; }
+add_plant; sleep 3; shot n1_first_save
+deny; chk "first reminder: the question appears (refused)" $?
+sleep 12
+add_plant; sleep 3; shot n2_second_save
+deny; chk "second reminder: the question appears again (refused)" $?
+sleep 12
+add_plant; sleep 2
+H=1; for k in 1 2 3; do dump cur; grep -q "Reminders are off" "$OUT/cur.xml" && { H=0; break; }; sleep 1; done
+shot n3_third_save
+chk "third reminder: the 'Reminders are off' line appears" $H
+tap "Open settings"; sleep 4; shot n4_settings
+F=$(focused); say "  focused after Open settings: $F"; echo "$F" | grep -qi "settings"; chk "'Open settings' opens the phone's settings" $?
+adb shell input keyevent 4; sleep 2; launch 6
+
 say "===== Paul with no key ====="
 tap "Ask Paul" || say "  Ask Paul not found"; sleep 4
 shot p02_paul
@@ -209,19 +243,19 @@ shot p08_checker
 adtext | lc | grep -q "symptom\|where"; chk "the symptom checker opens from Paul" $?
 adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
 
-say "===== notification question comes at the first reminder ====="
-sleep 2
-tap "Garden"; tap "Plants"; tap "Add plant" "Add Plant" "Add new plant"; sleep 2
-scrollup; scrollup; scrollup; scrollup; sleep 1
-dump cur; XY=$(python3 .github/scripts/ui_edit.py "$OUT/cur.xml" 0) && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1; adb shell input text "Fern"; sleep 1; adb shell input keyevent 4; sleep 1; }
-shot p08b_name_typed
-tap "Maidenhair fern"; sleep 1; shot p08c_suggestion_tapped; scrolldn; scrolldn; scrolldn
-notif_dialog; [ $? -ne 0 ]; chk "no notification question while filling in the plant" $?
-for t in 1 2 3; do tap "Save Plant" && break; scrolldn; sleep 2; done; sleep 4
-NF=1; for k in 1 2 3 4 5; do notif_dialog && { NF=0; break; }; sleep 2; done
-shot p09_after_save
-chk "the notification question appears when the first reminder is created" $NF
-adb shell input keyevent 4 >/dev/null 2>&1
+say "===== Paul in the other languages ====="
+paul_lang(){ # lang tag name
+  adb shell am force-stop $PKG; adb shell cmd locale set-app-locales $PKG --locales "$2" >/dev/null 2>&1; launch 18
+  tap "$(key $1 askPaul)"; sleep 4; capture "$3"
+  verify "$3" "$1" 0.99 paulWorksOffline offUseKey offUseKeySub paulCheckProblem paulPickPlant paulStarter1 paulStarter2 paulStarter3 paulStarter4 paulStarter5
+  tap "$(key $1 paulStarter1)"; sleep 2; dump "${3}_ans_a"; shot "${3}_ans"
+  verify "${3}_ans" "$1" 0.99 paulAnsNeedPlant; }
+for l in es fr de pt ar hi ja ko zh he; do tag=$l; [ $l = zh ] && tag=zh-CN; paul_lang $l $tag "paul_$l"; done
+say "===== 200% text ====="
+adb shell settings put system font_scale 2.0
+for l in de pt hi; do paul_lang $l $l "big_$l"; done
+adb shell settings put system font_scale 1.0
+
 adb logcat -d -s flutter | grep -i -B2 -A40 "overflowed by" | cut -c1-220 > "$OUT/overflow.txt"
 adb logcat -d -s AndroidRuntime:E flutter:E > "$OUT/errors.txt" 2>&1
 say "overflow lines total: $(overflow)"; say "GrowLog-related error lines: $(grep -ciE 'growlog|flutter' "$OUT/errors.txt")"

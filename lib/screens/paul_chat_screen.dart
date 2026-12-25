@@ -774,22 +774,34 @@ class _OfflineBar extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.md),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
-              child: FilledButton(
-                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                onPressed: onKey,
-                child: Text(l.offUseKey, textAlign: TextAlign.center),
-              ),
+            Text(
+              l.offUseKeySub,
+              textAlign: TextAlign.center,
+              style: AppTypography.footnote.copyWith(
+                  color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondary),
             ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                onPressed: onProblem,
-                child: Text(l.paulCheckProblem, textAlign: TextAlign.center),
-              ),
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                    onPressed: onKey,
+                    child: Text(l.offUseKey, textAlign: TextAlign.center),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                    onPressed: onProblem,
+                    child: Text(l.paulCheckProblem, textAlign: TextAlign.center),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
