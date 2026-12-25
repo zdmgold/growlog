@@ -212,11 +212,18 @@ class _AdOfferHostState extends State<AdOfferHost> with WidgetsBindingObserver {
   /// Reminders are off and the phone will not ask again: say so once, with a way to fix it.
   bool _hinted = false;
 
-  void _showReminderHint() {
+  Future<void> _showReminderHint() async {
     if (!NotificationService.remindersBlocked.value) return;
     NotificationService.remindersBlocked.value = false;
     if (_hinted) return; // once per run, so repeated care taps do not nag
     _hinted = true;
+    // Saving a plant can also bring up a full-screen ad. Wait until it has closed, so the
+    // line is not used up behind it.
+    await Future<void>.delayed(const Duration(seconds: 2));
+    while (InterstitialService.isShowing) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+    }
+    if (!mounted) return;
     final ctx = ErrorHandler.navigatorKey.currentContext;
     if (ctx == null || !ctx.mounted) return;
     final l = ctx.l10n;

@@ -75,6 +75,7 @@ class NotificationService {
         granted = await ios.requestPermissions(alert: true, badge: true, sound: true) ?? false;
       }
       // An answer that comes back at once, and is "no", means the system did not ask.
+      debugPrint('notification permission: granted=$granted after ${timer.elapsedMilliseconds} ms');
       remindersBlocked.value = !granted && timer.elapsed < _blockedWithin;
     } catch (e) {
       debugPrint('NotificationService permission request failed: $e');

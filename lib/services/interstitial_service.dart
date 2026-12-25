@@ -30,6 +30,9 @@ class InterstitialService {
   static InterstitialAd? _ad;
   static bool _loading = false;
   static bool _showing = false;
+
+  /// True while a full-screen ad is covering the app.
+  static bool get isShowing => _showing;
   static bool _pending = false;
   static bool _loaded = false;
   static DateTime? _lastShown;

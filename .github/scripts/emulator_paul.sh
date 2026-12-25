@@ -192,11 +192,12 @@ add_plant; sleep 3; shot n2_second_save
 deny; chk "second reminder: the question appears again (refused)" $?
 sleep 12
 add_plant; sleep 2
-H=1; for k in 1 2 3; do dump cur; grep -q "Reminders are off" "$OUT/cur.xml" && { H=0; break; }; sleep 1; done
-shot n3_third_save
+H=1; for k in 1 2 3 4 5 6; do dump cur; grep -q "Reminders are off" "$OUT/cur.xml" && { H=0; break; }; sleep 1; done
+XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Open settings") && { set -- $XY; adb shell input tap "$1" "$2"; }
 chk "third reminder: the 'Reminders are off' line appears" $H
-tap "Open settings"; sleep 4; shot n4_settings
+sleep 4; shot n4_settings
 F=$(focused); say "  focused after Open settings: $F"; echo "$F" | grep -qi "settings"; chk "'Open settings' opens the phone's settings" $?
+adb logcat -d -s flutter | grep "notification permission:" | sed 's/.*flutter *: /  /' >> "$LOG"
 adb shell input keyevent 4; sleep 2; launch 6
 
 say "===== Paul with no key ====="
@@ -244,11 +245,17 @@ adtext | lc | grep -q "symptom\|where"; chk "the symptom checker opens from Paul
 adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
 
 say "===== Paul in the other languages ====="
+paul_swipe(){ adb shell input swipe 540 1500 540 700 300; sleep 1; }
 paul_lang(){ # lang tag name
   adb shell am force-stop $PKG; adb shell cmd locale set-app-locales $PKG --locales "$2" >/dev/null 2>&1; launch 18
-  tap "$(key $1 askPaul)"; sleep 4; capture "$3"
+  local A XY k; A=$(key $1 askPaul)
+  for k in 1 2 3 4 5 6; do dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$A") && break; XY=""; scrolldn; done
+  [ -n "$XY" ] && { set -- $1 $2 $3 $XY; adb shell input tap "$4" "$5"; } || say "  NOT FOUND: $A"; sleep 4
+  capture "$3"; paul_swipe; dump "$3_b"; shot "$3_b"; paul_swipe; dump "$3_c"; shot "$3_c"
   verify "$3" "$1" 0.99 paulWorksOffline offUseKey offUseKeySub paulCheckProblem paulPickPlant paulStarter1 paulStarter2 paulStarter3 paulStarter4 paulStarter5
+  for k in 1 2 3; do adb shell input swipe 540 700 540 1500 300; sleep 1; done
   tap "$(key $1 paulStarter1)"; sleep 2; dump "${3}_ans_a"; shot "${3}_ans"
+  paul_swipe; dump "${3}_ans_b"; paul_swipe; dump "${3}_ans_c"
   verify "${3}_ans" "$1" 0.99 paulAnsNeedPlant; }
 for l in es fr de pt ar hi ja ko zh he; do tag=$l; [ $l = zh ] && tag=zh-CN; paul_lang $l $tag "paul_$l"; done
 say "===== 200% text ====="
