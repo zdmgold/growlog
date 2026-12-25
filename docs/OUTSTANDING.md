@@ -267,3 +267,16 @@ Items below stay open until the owner closes them. Nothing here has been done.
   Making growlog private does not affect downloads; it does limit GitHub Actions minutes on the free plan, and growlog-models must stay public.
 - Rewarded chip amount: the 15 minutes per extra video is not shown anywhere (chip, Home card, Settings tile all use buildOfferView). The first offer does state
   '2 videos' and 'half an hour'; the sheet shows '1 of 2 videos watched'; the snackbar shows the new end time after each video.
+
+## Notifications at the first reminder, size shown once, Paul works offline (6c2d061 .. 547f8fa)
+- BUILT and CONFIRMED on the emulator (Paul run 51670515835 on 547f8fa: SUMMARY pass=25 fail=0, 0 overflow, 0 GrowLog errors): no notification question at launch;
+  the question appears when the first reminder is created (saving a plant with a care schedule); Paul with no key shows 'Works offline', no 'Not connected', no
+  banner, no greyed field, buttons 'Use my own AI key' and 'Check a plant problem', the 'Choose a plant' chip and five question chips; answers come from the care
+  guide (water 7 days, feed 30 days for Monstera deliciosa), light level with 'Too little light' / 'Too much light' cards, repot opens the Root-bound card,
+  yellow leaves open the symptom checker. Compile check on 5d460c2 / 781b6d5: 215 tests, ALL CHECKS PASSED. iOS unsigned build compiles with the app_settings plugin.
+- BUILT, not exercised on a device: the 'Reminders are off ... Open settings' hint (shown once per run when the phone refuses to show the question; needs two
+  refusals on Android); the download size shown once, read from the pack manifest (about N MB in the download method dialog; falls back to 'How should it download?'
+  when the manifest cannot be fetched); the notification question on iPhone.
+- Found by a test: Lithops (feedDays 0 = no regular feeding) now has its own Paul answer instead of 'no data'.
+- Machine-drafted strings (11 languages): about 26 new or changed; need native review. Care guide holds only water, feed and light per species, so Paul's answers are short.
+- Still open: an offline Paul with free typing needs an on-device language model (Level 2): not started.
