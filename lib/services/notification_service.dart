@@ -37,9 +37,8 @@ class NotificationService {
     // No permission question here: it is asked when a reminder is created (see _ensurePermission).
   }
 
-  /// True when the phone refused to show the permission question (the person has already
-  /// said no and the system will not ask again) and reminders are therefore off. The app shows a
-  /// one-line hint when this turns true.
+  /// True when a reminder was saved and notifications are still off. The app shows a one-line
+  /// hint when this turns true.
   static final ValueNotifier<bool> remindersBlocked = ValueNotifier<bool>(false);
 
   static Future<void> _scheduling = Future<void>.value();
@@ -54,9 +53,6 @@ class NotificationService {
 
   static DateTime? _lastAsk;
   static bool _lastGranted = true;
-
-  /// How quickly an unanswered request must come back to count as "the system did not ask".
-  static const Duration _blockedWithin = Duration(milliseconds: 700);
 
   /// Called whenever a reminder is created. If notifications are off, asks again. The phone decides
   /// whether the question appears: iPhone asks once ever, Android stops after two refusals.
@@ -73,7 +69,6 @@ class NotificationService {
           .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
       final ios = _notifications
           .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
-      final timer = Stopwatch()..start();
       if (android != null) {
         if (await android.areNotificationsEnabled() ?? true) {
           _lastGranted = true;
@@ -85,8 +80,7 @@ class NotificationService {
         granted = await ios.requestPermissions(alert: true, badge: true, sound: true) ?? false;
       }
       // An answer that comes back at once, and is "no", means the system did not ask.
-      debugPrint('notification permission: granted=$granted after ${timer.elapsedMilliseconds} ms');
-      remindersBlocked.value = !granted && timer.elapsed < _blockedWithin;
+      remindersBlocked.value = !granted;
     } catch (e) {
       debugPrint('NotificationService permission request failed: $e');
     }

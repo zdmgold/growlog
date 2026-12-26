@@ -185,19 +185,24 @@ for n in ET.parse(sys.argv[1]).getroot().iter("node"):
         l,t,r,b=map(int,re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",n.get("bounds")).groups()); print((l+r)//2,(t+b)//2); break
 PYX
 ); [ -n "$XY" ] && { set -- $XY; adb shell input tap "$1" "$2"; sleep 2; return 0; }; sleep 2; done; return 1; }
+hint(){ # check name, screenshot
+  local H=1 k
+  for k in 1 2 3 4 5 6; do dump cur; grep -q "Reminders are off" "$OUT/cur.xml" && { H=0; break; }; sleep 1; done
+  XY=""; [ $H = 0 ] && XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Open settings")
+  shot "$2"; [ -n "$XY" ] && { set -- "$1" $XY; adb shell input tap "$2" "$3"; }
+  chk "$1" $H; }
 add_plant; sleep 3; shot n1_first_save
 deny; chk "first reminder: the question appears (refused)" $?
-sleep 12
-add_plant; sleep 3; shot n2_second_save
+hint "first refusal: the 'Reminders are off' line appears" n2_hint
+sleep 4; shot n3_settings; F=$(focused); say "  focused after Open settings: $F"
+echo "$F" | grep -qi "settings"; chk "'Open settings' opens the phone's settings" $?
+adb shell input keyevent 4; sleep 2; launch 6; sleep 8
+add_plant; sleep 3
 deny; chk "second reminder: the question appears again (refused)" $?
-sleep 12
-add_plant; sleep 2
-H=1; for k in 1 2 3 4 5 6; do dump cur; grep -q "Reminders are off" "$OUT/cur.xml" && { H=0; break; }; sleep 1; done
-XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Open settings") && { set -- $XY; adb shell input tap "$1" "$2"; }
-chk "third reminder: the 'Reminders are off' line appears" $H
-sleep 4; shot n4_settings
-F=$(focused); say "  focused after Open settings: $F"; echo "$F" | grep -qi "settings"; chk "'Open settings' opens the phone's settings" $?
-adb logcat -d -s flutter | grep "notification permission:" | sed 's/.*flutter *: /  /' >> "$LOG"
+sleep 4
+adb shell am force-stop $PKG; sleep 2; launch 15
+add_plant; sleep 1
+hint "after two refusals and a restart: the line appears again" n4_hint
 adb shell input keyevent 4; sleep 2; launch 6
 
 say "===== Paul with no key ====="

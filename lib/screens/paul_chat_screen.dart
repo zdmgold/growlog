@@ -34,6 +34,7 @@ class PaulChatScreen extends StatefulWidget {
 class _PaulChatScreenState extends State<PaulChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+  final _lastQuestionKey = GlobalKey();
   final _aiService = PaulAIService();
   final _messages = <ChatMessage>[];
   bool _isTyping = false;
@@ -128,6 +129,16 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     _scrollToBottom();
   }
 
+  void _scrollToLastQuestion() {
+    Future.delayed(const Duration(milliseconds: 150), () {
+      final target = _lastQuestionKey.currentContext;
+      if (target != null && target.mounted) {
+        Scrollable.ensureVisible(target,
+            duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic);
+      }
+    });
+  }
+
   void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 150), () {
       if (_scrollController.hasClients) {
@@ -201,7 +212,12 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
       _messages.add(ChatMessage(role: 'model', text: text));
       if (a.actions.isNotEmpty) _actions[_messages.length - 1] = a.actions;
     });
-    _scrollToBottom();
+    if (_largeText(context)) {
+      // The bar scrolls with the chat here, so the bottom would push the answer out of view.
+      _scrollToLastQuestion();
+    } else {
+      _scrollToBottom();
+    }
   }
 
   String? _problemName(String id) {
@@ -353,6 +369,8 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
               Expanded(
                 child: ListView.builder(
                   controller: _scrollController,
+                  // Keeps the newest question built so it can be scrolled to.
+                  cacheExtent: 2000,
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.md,
                   ),
@@ -399,7 +417,10 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
                       return const SizedBox.shrink();
                     }
                     final acts = _actions[i];
-                    final bubble = _MessageBubble(msg: _messages[i], isDark: isDark);
+                    Widget bubble = _MessageBubble(msg: _messages[i], isDark: isDark);
+                    if (i == _messages.lastIndexWhere((m) => m.role == 'user')) {
+                      bubble = KeyedSubtree(key: _lastQuestionKey, child: bubble);
+                    }
                     if (acts == null) return bubble;
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
