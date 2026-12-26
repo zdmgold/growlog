@@ -194,7 +194,7 @@ hint(){ # check name, screenshot
 add_plant; sleep 3; shot n1_first_save
 deny; chk "first reminder: the question appears (refused)" $?
 hint "first refusal: the 'Reminders are off' line appears" n2_hint
-sleep 4; shot n3_settings; F=$(focused); say "  focused after Open settings: $F"
+sleep 4; shot n3_settings; F=$(adb shell dumpsys activity activities | grep -m1 -iE "ResumedActivity"); say "  focused after Open settings: $F"
 echo "$F" | grep -qi "settings"; chk "'Open settings' opens the phone's settings" $?
 adb shell input keyevent 4; sleep 2; launch 6; sleep 8
 add_plant; sleep 3
@@ -205,6 +205,7 @@ add_plant; sleep 1
 hint "after two refusals and a restart: the line appears again" n4_hint
 adb shell input keyevent 4; sleep 2; launch 6
 
+adb shell am force-stop $PKG; sleep 2; launch 18
 say "===== Paul with no key ====="
 tap "Ask Paul" || say "  Ask Paul not found"; sleep 4
 shot p02_paul
