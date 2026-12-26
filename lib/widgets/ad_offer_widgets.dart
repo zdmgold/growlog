@@ -176,7 +176,10 @@ class AdOfferChip extends StatelessWidget {
                     ),
                   IconButton(
                     onPressed: AdOfferController.instance.dismissChip,
-                    icon: Icon(PhosphorRegular.x, color: scheme.onInverseSurface, size: 18),
+                    icon: Icon(PhosphorRegular.x,
+                        color: scheme.onInverseSurface,
+                        size: 18,
+                        semanticLabel: MaterialLocalizations.of(context).closeButtonTooltip),
                     constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                   ),
                 ],
