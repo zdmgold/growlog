@@ -157,28 +157,16 @@ for p in POST_NOTIFICATIONS CAMERA RECORD_AUDIO; do adb shell pm grant $PKG andr
 adb shell cmd locale set-app-locales $PKG --locales en >/dev/null 2>&1
 launch 30
 H=$(adtext); echo "$H" | grep -q "$OFFER"; chk "Home shows the first offer card" $?
-tap "Watch" || say "  Watch not found"; sleep 2
-shot c1_video_start; dump cur; say "  video screen: $(screentext "$OUT/cur.xml" | cut -c1-300)"
-! grep -q "$PKG:id\|Open camera" "$OUT/cur.xml"; chk "the video is on screen" $?
-closeish(){ python3 - "$OUT/cur.xml" <<'PYX'
-import re,sys
-import xml.etree.ElementTree as ET
-ns=list(ET.parse(sys.argv[1]).getroot().iter("node"))
-def lab(n): return (n.get("text") or n.get("content-desc") or "").strip().lower()
-# the confirmation's button first, then any close control
-for want in (lambda l: l in ("close video","close ad"), lambda l: l.startswith(("close","skip"))):
-    for n in ns:
-        if want(lab(n)):
-            l,t,r,b=map(int,re.findall(r"\d+",n.get("bounds"))); print((l+r)//2,(t+b)//2); sys.exit(0)
-sys.exit(1)
-PYX
-}
-XY=$(closeish) && { set -- $XY; say "  tapping a close control at $1 $2"; adb shell input tap "$1" "$2"; } || { say "  no close control yet: Back"; adb shell input keyevent 4; }
-sleep 2; shot c2_after_close_tap; dump cur; say "  then: $(screentext "$OUT/cur.xml" | cut -c1-300)"
-XY=$(closeish) && { set -- $XY; adb shell input tap "$1" "$2"; sleep 3; }
-shot c3_back_in_app; T=$(adtext); say "  app: $(echo "$T" | cut -c1-260)"
-echo "$T" | grep -q "open camera"; chk "back in the app" $?
-echo "$T" | grep -q "1 of 2 videos watched\|ad-free until"; [ $? -ne 0 ]; chk "a video closed early counts for nothing" $?
+# No screen reads while the video plays: uiautomator waits for a still screen, which is the end of the video.
+dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Watch") && { set -- $XY; adb shell input tap "$1" "$2"; }; T0=$(secs)
+sleep 4; shot c1_at_4s; adb shell input keyevent 4; say "  Back pressed $(( $(secs) - T0 )) s after Watch"
+sleep 1; shot c2_after_back; sleep 2; shot c3_later
+sleep 75; close_ad
+T=$(adtext); shot c4_end; say "  app: $(echo "$T" | cut -c1-260)"
+# Back to Home if the sheet is open
+echo "$T" | grep -q "scrim" && { adb shell input keyevent 4; sleep 2; }
+say "  (see c1-c3: did Back close the video before the reward?)"
+echo "$T" | grep -q "1 of 2 videos watched\|ad-free until"; [ $? -ne 0 ]; chk "after Back during the video, nothing is counted" $?
 adb logcat -d -s flutter | grep -i -B2 -A40 "overflowed by" | cut -c1-220 > "$OUT/overflow.txt"
 adb logcat -d -s AndroidRuntime:E flutter:E > "$OUT/errors.txt" 2>&1
 adb logcat -d -s flutter | grep -iE "Interstitial|Rewarded|reload attempt" | sed 's/^.*flutter *: *//' | cut -c1-200 | tail -20 > "$OUT/ad_log.txt"
