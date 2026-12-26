@@ -323,7 +323,13 @@ class PlantProvider extends ValueNotifier<PlantState> {
   /// SURGICAL FIX: previously only scheduled water/fertilize/mist.
   /// Repot/prune/treat are 3 of the app's advertised 6 care types and
   /// silently never got a reminder. Now schedules all 6 the same way.
-  Future<void> _scheduleRemindersForPlant(Plant plant) async {
+  Future<void> _scheduleRemindersForPlant(Plant plant) {
+    final work = _scheduleNow(plant);
+    NotificationService.track(work);
+    return work;
+  }
+
+  Future<void> _scheduleNow(Plant plant) async {
     if (plant.isDead || plant.isWishlist) {
       _cancelRemindersForPlant(plant.id);
       return;

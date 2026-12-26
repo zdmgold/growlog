@@ -12,6 +12,7 @@ import '../utils/constants.dart';
 import '../utils/phosphor_icons.dart';
 import '../services/offline/care_guide.dart';
 import '../services/offline/paul_offline.dart';
+import '../l10n/app_localizations.dart';
 import '../services/offline/symptom_checker.dart';
 import 'ai_setup_screen.dart';
 import 'symptom_checker_screen.dart';
@@ -355,8 +356,18 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.md,
                   ),
-                  itemCount: _messages.length + 1,
+                  // At large text the pinned bar would leave no room for the chat, so it
+                  // scrolls with it instead.
+                  itemCount: _messages.length + 1 + (!ready && _largeText(context) ? 1 : 0),
                   itemBuilder: (context, i) {
+                    if (i > _messages.length) {
+                      return _OfflineBar(
+                        isDark: isDark,
+                        stacked: true,
+                        onKey: _openSetup,
+                        onProblem: _openSymptomChecker,
+                      );
+                    }
                     if (i == _messages.length) {
                       if (!ready) {
                         final qs = _offlineQuestions();
@@ -423,7 +434,7 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
                   enabled: true,
                   onSend: _send,
                 )
-              else
+              else if (!_largeText(context))
                 _OfflineBar(
                   isDark: isDark,
                   onKey: _openSetup,
@@ -436,6 +447,8 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     );
   }
 }
+
+bool _largeText(BuildContext context) => MediaQuery.textScalerOf(context).scale(16) > 16 * 1.3;
 
 class _PaulAvatar extends StatelessWidget {
   const _PaulAvatar();
@@ -762,9 +775,33 @@ class _PlantChipRow extends StatelessWidget {
 /// Bottom bar with no AI key: the two ways forward, and no dead input field.
 class _OfflineBar extends StatelessWidget {
   final bool isDark;
+  final bool stacked;
   final VoidCallback onKey;
   final VoidCallback onProblem;
-  const _OfflineBar({required this.isDark, required this.onKey, required this.onProblem});
+  const _OfflineBar({required this.isDark, this.stacked = false, required this.onKey, required this.onProblem});
+
+  // Rounded corners, not a pill, so wrapped labels stay inside the button.
+  static final _shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
+
+  Widget _keyButton(AppLocalizations l) => SizedBox(
+        width: double.infinity,
+        child: FilledButton(
+          style: FilledButton.styleFrom(
+              minimumSize: const Size(48, 52), padding: const EdgeInsets.all(12), shape: _shape),
+          onPressed: onKey,
+          child: Text(l.offUseKey, textAlign: TextAlign.center),
+        ),
+      );
+
+  Widget _problemButton(AppLocalizations l) => SizedBox(
+        width: double.infinity,
+        child: OutlinedButton(
+          style: OutlinedButton.styleFrom(
+              minimumSize: const Size(48, 52), padding: const EdgeInsets.all(12), shape: _shape),
+          onPressed: onProblem,
+          child: Text(l.paulCheckProblem, textAlign: TextAlign.center),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -784,25 +821,18 @@ class _OfflineBar extends StatelessWidget {
                   color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondary),
             ),
             const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                    onPressed: onKey,
-                    child: Text(l.offUseKey, textAlign: TextAlign.center),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                    onPressed: onProblem,
-                    child: Text(l.paulCheckProblem, textAlign: TextAlign.center),
-                  ),
-                ),
-              ],
-            ),
+            if (stacked) ...[
+              _keyButton(l),
+              const SizedBox(height: AppSpacing.sm),
+              _problemButton(l),
+            ] else
+              Row(
+                children: [
+                  Expanded(child: _keyButton(l)),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(child: _problemButton(l)),
+                ],
+              ),
           ],
         ),
       ),

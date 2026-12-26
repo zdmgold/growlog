@@ -245,7 +245,7 @@ adtext | lc | grep -q "symptom\|where"; chk "the symptom checker opens from Paul
 adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
 
 say "===== Paul in the other languages ====="
-paul_swipe(){ adb shell input swipe 540 1500 540 700 300; sleep 1; }
+paul_swipe(){ adb shell input swipe 540 1350 540 500 300; sleep 1; }
 paul_lang(){ # lang tag name
   adb shell am force-stop $PKG; adb shell cmd locale set-app-locales $PKG --locales "$2" >/dev/null 2>&1; launch 18
   local A XY k; A=$(key $1 askPaul)

@@ -42,6 +42,16 @@ class NotificationService {
   /// one-line hint when this turns true.
   static final ValueNotifier<bool> remindersBlocked = ValueNotifier<bool>(false);
 
+  static Future<void> _scheduling = Future<void>.value();
+
+  /// Note reminder scheduling that is under way. It may be showing the permission question.
+  static void track(Future<void> work) {
+    _scheduling = work.catchError((Object _) {});
+  }
+
+  /// Completes once reminders being scheduled, and any permission question, are done.
+  static Future<void> get schedulingDone => _scheduling;
+
   static DateTime? _lastAsk;
   static bool _lastGranted = true;
 

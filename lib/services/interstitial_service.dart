@@ -7,6 +7,7 @@ import 'ad_free.dart';
 import 'ad_offer_controller.dart';
 import 'ad_rules.dart';
 import 'admob_service.dart';
+import 'notification_service.dart';
 
 /// Full-screen ads. Every "moment" in the app (finishing a scan, saving a plant, leaving a
 /// screen, changing a setting...) is counted. A moment that can fire an ad shows one when the
@@ -145,6 +146,13 @@ class InterstitialService {
     )) {
       return false;
     }
+    // Never cover the notification question, or hide whether the phone showed it.
+    try {
+      await NotificationService.schedulingDone.timeout(const Duration(seconds: 60));
+    } on TimeoutException {
+      return false;
+    }
+    if (_showing) return false;
     final ad = _ad;
     if (ad == null) {
       // Skipped: nothing is ready. Load again; the moment is not shown later.
