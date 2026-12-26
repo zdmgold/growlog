@@ -218,6 +218,45 @@ if [ $VID -eq 0 ]; then
     BANNER=0; for k in $(seq 1 4); do banner_visible && BANNER=1; sleep 5; done
     [ $BANNER -eq 0 ]; chk "no banner after the restart while ad-free" $?
     shot a10_after_restart
+
+    say "===== the 7-minute extend chip, its X, and a video closed early ====="
+    T_RESTART=$(secs)
+    until_of(){ adtext | grep -oE "ad-free until [0-9: ]+[ap]m" | head -1; }
+    UNTIL=$(until_of); say "  before: $UNTIL"
+    tap "$(key en navGarden)" || say "  Garden tab not found"; sleep 3
+    adtext | grep -q "extend and stay ad-free longer"; [ $? -ne 0 ]; chk "no extend chip before 7 minutes are up" $?
+    wait_chip(){ local end=$(( $(secs) + $1 )); while [ $(secs) -lt $end ]; do dump cur; grep -qi "Extend and stay ad-free longer" "$OUT/cur.xml" && return 0; sleep 1; done; return 1; }
+    # the unlabelled X is the clickable node to the right of the chip's Watch button
+    chip_x(){ python3 - "$OUT/cur.xml" <<'PYX'
+import re,sys
+import xml.etree.ElementTree as ET
+ns=[(n,tuple(map(int,re.findall(r"\d+",n.get("bounds","[0,0][0,0]"))))) for n in ET.parse(sys.argv[1]).getroot().iter("node")]
+w=[b for n,b in ns if (n.get("content-desc") or n.get("text") or "").strip().startswith("Watch") and b[2]-b[0]<500]
+if not w: sys.exit(1)
+l,t,r,bt=w[-1]; y=(t+bt)/2
+c=[b for n,b in ns if n.get("clickable")=="true" and b[0]>=r-5 and b[1]<y<b[3] and b[2]-b[0]<250]
+if not c: sys.exit(1)
+b=c[0]; print((b[0]+b[2])//2,(b[1]+b[3])//2)
+PYX
+}
+    wait_chip 480; C=$?; S=$(secs); chk "the extend chip appears after about 7 minutes (seen $((S-T_RESTART)) s after the restart step)" $C
+    if [ $C -eq 0 ]; then
+      XY=$(chip_x); if [ -n "$XY" ]; then set -- $XY; adb shell input tap "$1" "$2"; shot a11_extend_chip_closed; dump cur
+        G=$(( $(secs) - S )); say "  chip checked $G s after it was first seen"
+        ! grep -qi "Extend and stay ad-free longer" "$OUT/cur.xml" && [ $G -lt 11 ]; chk "the chip's X closes it before its 12 seconds are up" $?
+      else say "  X not found"; chk "the chip's X closes it" 1; fi
+      sleep 15; wait_chip 480; C2=$?; chk "after closing it, the next chip still comes on schedule" $C2
+      if [ $C2 -eq 0 ]; then
+        shot a12_extend_chip_again
+        tap "Watch"; VID3=1; for k in $(seq 1 8); do in_ad && { VID3=0; break; }; sleep 1; done
+        adb shell input keyevent 4; sleep 2; shot a13_early_close
+        dump cur; say "  after Back on the video: $(screentext "$OUT/cur.xml" | cut -c1-300)"
+        for lab in "Close video" "CLOSE VIDEO" "Close Video" "Close"; do XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$lab") && { set -- $XY; adb shell input tap "$1" "$2"; break; }; done
+        sleep 4; in_ad && adb shell input keyevent 4; sleep 3; shot a14_after_early_close
+        tap "$(key en navHome)" >/dev/null 2>&1; sleep 3; NOW=$(until_of); say "  after closing early: $NOW"
+        [ $VID3 -eq 0 ] && [ -n "$NOW" ] && [ "$NOW" = "$UNTIL" ]; chk "a video closed early adds no time" $?
+      fi
+    fi
   fi
 fi
 adb logcat -d -s flutter | grep -i -B2 -A40 "overflowed by" | cut -c1-220 > "$OUT/overflow.txt"
