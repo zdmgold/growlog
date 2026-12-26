@@ -280,3 +280,12 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Found by a test: Lithops (feedDays 0 = no regular feeding) now has its own Paul answer instead of 'no data'.
 - Machine-drafted strings (11 languages): about 26 new or changed; need native review. Care guide holds only water, feed and light per species, so Paul's answers are short.
 - Still open: an offline Paul with free typing needs an on-device language model (Level 2): not started.
+
+## Paul and the reminders hint (26 Dec 2026)
+
+- Decision: no large offline-model download for Paul. With no key, Paul shows the existing own-key line above the two buttons.
+- Emulator run 51961976225 (commit 63a60e9): 54 passed, 0 failed, 0 overflow lines.
+  - "Reminders are off" appears after the first refusal, and again after two refusals and a restart. "Open settings" opens GrowLog's notification settings.
+  - Paul's no-key screen and first answer checked in 11 languages, and at 200% text in de, pt, hi.
+- Fixed on the way: full-screen ads now wait for the notification question; the 0.7 s guess is gone (the line shows whenever notifications stay off, once per app run); at large text Paul's bottom bar scrolls with the chat and the view goes to the answer.
+- Not verified: any real phone or iPhone. None of this is in the 19 Dec APK.
