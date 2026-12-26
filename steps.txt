@@ -1,0 +1,9 @@
+===== a rewarded video closed early =====
+PASS: Home shows the first offer card
+  Back pressed 6 s after Watch
+  app: dismiss || watch 2 videos for half an hour ad-free || 1 of 2 videos watched || watch || scrim
+  (see c1-c3: did Back close the video before the reward?)
+FAIL: after Back during the video, nothing is counted
+overflow lines total: 0
+GrowLog-related error lines: 0
+SUMMARY pass=1 fail=1 notfound=0
