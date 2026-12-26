@@ -289,3 +289,11 @@ Items below stay open until the owner closes them. Nothing here has been done.
   - Paul's no-key screen and first answer checked in 11 languages, and at 200% text in de, pt, hi.
 - Fixed on the way: full-screen ads now wait for the notification question; the 0.7 s guess is gone (the line shows whenever notifications stay off, once per app run); at large text Paul's bottom bar scrolls with the chat and the view goes to the answer.
 - Not verified: any real phone or iPhone. None of this is in the 19 Dec APK.
+
+## Ad extras and Gemini (26 Dec 2026)
+
+- CONFIRMED (ad chain run 52020152982, 4e7d405: 22 passed, 1 failed): no extend chip before 7 minutes; it appears after about 7 minutes;
+  its close button works before the 12 seconds are up; the next one still comes on schedule. The 1 failure was the script (the video had already finished).
+- The chip's close button now has a screen-reader label (542ec4e; compile check passed, 215 tests). The Home card's close button has none yet.
+- A video closed early is still covered by unit tests only: Google's test video ignored Back and showed no close button (run 52026640483).
+- Gemini Doctor still unverified: run 52020106246 got HTTP 429 (quota exceeded) at Connect.

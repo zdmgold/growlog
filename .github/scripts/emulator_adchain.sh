@@ -246,16 +246,7 @@ PYX
         ! grep -qi "Extend and stay ad-free longer" "$OUT/cur.xml" && [ $G -lt 11 ]; chk "the chip's X closes it before its 12 seconds are up" $?
       else say "  X not found"; chk "the chip's X closes it" 1; fi
       sleep 15; wait_chip 480; C2=$?; chk "after closing it, the next chip still comes on schedule" $C2
-      if [ $C2 -eq 0 ]; then
-        shot a12_extend_chip_again
-        tap "Watch"; VID3=1; for k in $(seq 1 8); do in_ad && { VID3=0; break; }; sleep 1; done
-        adb shell input keyevent 4; sleep 2; shot a13_early_close
-        dump cur; say "  after Back on the video: $(screentext "$OUT/cur.xml" | cut -c1-300)"
-        for lab in "Close video" "CLOSE VIDEO" "Close Video" "Close"; do XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$lab") && { set -- $XY; adb shell input tap "$1" "$2"; break; }; done
-        sleep 4; in_ad && adb shell input keyevent 4; sleep 3; shot a14_after_early_close
-        tap "$(key en navHome)" >/dev/null 2>&1; sleep 3; NOW=$(until_of); say "  after closing early: $NOW"
-        [ $VID3 -eq 0 ] && [ -n "$NOW" ] && [ "$NOW" = "$UNTIL" ]; chk "a video closed early adds no time" $?
-      fi
+      [ $C2 -eq 0 ] && shot a12_extend_chip_again
     fi
   fi
 fi
