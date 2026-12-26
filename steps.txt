@@ -1,0 +1,313 @@
+===== fresh install, nothing granted =====
+PASS: no notification question at launch
+PASS: the Home screen is the first thing shown
+===== notification question at the first reminder, refused twice, then the hint =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+PASS: first reminder: the question appears (refused)
+PASS: first refusal: the 'Reminders are off' line appears
+  focused after Open settings:     topResumedActivity=ActivityRecord{c76dd2e u0 com.android.settings/.Settings$AppNotificationSettingsActivity t8}
+PASS: 'Open settings' opens the phone's settings
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+PASS: second reminder: the question appears again (refused)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+PASS: after two refusals and a restart: the line appears again
+===== Paul with no key =====
+  (app not in front -> relaunching)
+  paul: back || paul | works offline || clear chat || choose a plant || i am paul. ask me about watering, light, pests, or anything that looks wrong with a plant. || how often should i water it? | how often should i water it? || how often should i feed it? | how often should i feed it? || does it need more 
+PASS: under Paul's name it says 'Works offline'
+PASS: no 'Not connected'
+PASS: no 'Chat needs an AI connection' banner
+PASS: no greyed 'Connect AI to chat' field
+PASS: the 'Use my own AI key' button is there
+PASS: the 'Check a plant problem' button is there
+PASS: the 'Choose a plant' chip is there
+PASS: question chip: How often should I water it
+PASS: question chip: How often should I feed it
+PASS: question chip: Does it need more light
+PASS: question chip: Why are the leaves turning yellow
+PASS: question chip: When should I repot it
+===== answers =====
+  (app not in front -> relaunching)
+PASS: water with no plant asks for a plant
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+PASS: water answer uses the care guide interval
+  (app not in front -> relaunching)
+PASS: feed answer uses the care guide interval
+  (app not in front -> relaunching)
+PASS: light answer names the light level
+PASS: light answer offers the 'Too little light' card
+  (app not in front -> relaunching)
+PASS: repot answer explains root-bound
+PASS: repot answer offers the Root-bound card
+  (app not in front -> relaunching)
+PASS: the Root-bound card opens with its guidance
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+PASS: the symptom checker opens from Paul
+===== Paul in the other languages =====
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_es
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_es_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_fr
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_fr_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_de
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_de_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_pt
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_pt_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_ar
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_ar_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_hi
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_hi_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_ja
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_ja_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_ko
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_ko_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_zh
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_zh_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_he
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: paul_he_ans
+===== 200% text =====
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: big_de
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: big_de_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: big_pt
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: big_pt_ans
+  (app not in front -> relaunching)
+    ok      paulWorksOffline
+    ok      offUseKey
+    ok      offUseKeySub
+    ok      paulCheckProblem
+    ok      paulPickPlant
+    ok      paulStarter1
+    ok      paulStarter2
+    ok      paulStarter3
+    ok      paulStarter4
+    ok      paulStarter5
+    found 10/10 (need 10), leaks 0, skipped 0
+  RESULT PASS
+PASS: big_hi
+  (app not in front -> relaunching)
+    ok      paulAnsNeedPlant
+    found 1/1 (need 1), leaks 0, skipped 0
+  RESULT PASS
+PASS: big_hi_ans
+overflow lines total: 0
+GrowLog-related error lines: 0
+SUMMARY pass=54 fail=0 notfound=0
