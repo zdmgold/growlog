@@ -11,7 +11,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -73,7 +73,6 @@ jobs:
       - name: Run on emulator
         env:
           GROQ_TEST_KEY: ${{ secrets.GROQ_TEST_KEY }}
-          GEMINI_TEST_KEY: ${{ secrets.GEMINI_TEST_KEY }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -82,7 +81,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
-          script: bash .github/scripts/emulator_paul.sh
+          script: bash .github/scripts/emulator_paulchat.sh
       - name: Publish screenshots and logs
         if: always()
         run: |
