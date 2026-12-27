@@ -222,7 +222,7 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     if (r.summary.isNotEmpty) b.write('\n\n${r.summary}');
     if (r.treatment.isNotEmpty) {
       b.write('\n\n**${l.whatToDo}**\n');
-      b.write(r.treatment.map((t) => '- $t').join('\n'));
+      b.write(r.treatment.toSet().map((t) => '- $t').join('\n'));
     }
     if (r.incomplete) b.write('\n\n${l.scanDetailsMissing}');
     return b.toString();
@@ -230,7 +230,8 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
 
   Future<void> _addPhoto() async {
     if (_isTyping) return;
-    FocusScope.of(context).unfocus();
+    // Drop the field's focus itself, or the keyboard comes back after the camera closes.
+    FocusManager.instance.primaryFocus?.unfocus();
     // Without a key only the downloaded model can look at a photo.
     if (!AiSettings.instance.isConfigured && !OfflineModelService.instance.isInstalled) {
       final ok = await showIdentifierGate(context);

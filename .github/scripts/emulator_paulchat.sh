@@ -151,7 +151,8 @@ tap "Add a photo"; see "Use the offline model" ; chk "photo button offers the do
 tap "Use the offline model"; sleep 2; tap "Use mobile data"; T0=$(date +%s); MODEL=no
 for i in $(seq 1 90); do adb shell run-as $PKG ls files/offline_model_v1/installed.json >/dev/null 2>&1 && { MODEL=yes; break; }; sleep 10; done
 say "  model installed: $MODEL after $(( $(date +%s) - T0 )) s"; sleep 6
-strip_push "$ALOE" paul_aloe; pick_gallery; see "water about every|Which one is it|not sure" 40; chk "offline photo gets a reply in the chat" $?
+strip_push "$ALOE" paul_aloe; pick_gallery; see "Likely .*[0-9]+%|Which one is it|not sure" 40; chk "offline photo is identified in the chat" $?
+! screentext "$OUT/cur.xml" | grep -qiE "gboard|emoji button"; chk "the keyboard stays closed after the camera" $?
 sleep 3; shot 05_offline_photo; dump cur; say "  reply: $(screentext "$OUT/cur.xml" | cut -c1-500)"
 
 say "===== other languages and large text, no key ====="
