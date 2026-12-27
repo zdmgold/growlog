@@ -297,3 +297,11 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - The chip's close button now has a screen-reader label (542ec4e; compile check passed, 215 tests). The Home card's close button has none yet.
 - A video closed early is still covered by unit tests only: Google's test video ignored Back and showed no close button (run 52026640483).
 - Gemini Doctor still unverified: run 52020106246 got HTTP 429 (quota exceeded) at Connect.
+
+## Paul chat with photos (27 Dec 2026)
+
+- Built (a36df6d): typing box and photo button with or without a key; fitted tips; "Ask Paul" from a scan passes the result; no plant chooser or bottom buttons; new rewarded-video line in 11 languages.
+- Emulator run 52185927616: 16 passed, 0 failed, 0 overflow lines, 0 unhandled exceptions. Offline photo (Aloe, 89%), online photo with Groq, follow-up, and scan hand-off seen on screen.
+- Not covered by this run: a key whose model cannot read photos, the "Which one is it?" choice and a plant that is not recognised in chat, a sick-plant result and its tips, the camera shutter (photos came from the gallery), 200% text beyond the tips, languages other than de and ar.
+- The older reminders-hint checks are no longer part of the Paul script (they passed in run 51961976225).
+- Chat photos are not saved to Scans history. New strings are machine drafts. Nothing tried on a real phone.
