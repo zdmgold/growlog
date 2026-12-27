@@ -145,7 +145,7 @@ focused(){ adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head
 in_ad(){ dump cur; grep -qE '(text|content-desc)="Close"' "$OUT/cur.xml" && ! grep -qi "ad-free" "$OUT/cur.xml"; }
 adtext(){ dump cur; screentext "$OUT/cur.xml" | tr 'A-Z' 'a-z'; }
 banner_visible(){ adtext | grep -q "test ad"; }
-OFFER="watch 2 videos for half an hour ad-free"
+OFFER="watch 2 short videos and get half an hour ad-free"
 secs(){ date +%s; }
 # Close a full-screen ad: tap Close when it is on screen, otherwise Back, until the app is in front again.
 close_ad(){ local t; for t in $(seq 1 16); do if ! in_ad; then return 0; fi; dump cur

@@ -341,10 +341,10 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     _careEntry = entry;
     _plantLabel = name;
     final b = StringBuffer('**$name** (*$species*)');
-    if (probability != null) b.write('\n\n${l.offLikely((probability * 100).round())}');
+    if (probability != null) b.write('\n\n${l.offLikely('${(probability * 100).round()}')}');
     if (entry != null) {
-      b.write('\n\n${l.offCareWater(entry.waterDays)}');
-      if (entry.feedDays != null) b.write('\n\n${l.offCareFeed(entry.feedDays!)}');
+      b.write('\n\n${l.offCareWater('${entry.waterDays}')}');
+      if (entry.feedDays != null) b.write('\n\n${l.offCareFeed('${entry.feedDays}')}');
     }
     _showTips = true;
     _choices = const [];
