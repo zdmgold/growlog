@@ -1,0 +1,45 @@
+===== no key, no model: typed chat =====
+PASS: tips are shown
+PASS: no plant chooser or bottom buttons
+PASS: typed watering question about aloe is answered
+PASS: an outside question says it can't answer offline
+PASS: and only then offers the own key
+===== photo without a key: download, then identify =====
+PASS: photo button offers the download
+  model installed: yes after 71 s
+PASS: offline photo is identified in the chat
+PASS: the keyboard stays closed after the camera
+  reply: Back || Paul | Works offline || Clear chat || I can't answer that offline. | Connect Anthropic, OpenAI, Google Gemini and more. Free tiers also available. || Use my own AI key || Aloe vera (Aloe vera) | Likely · 89% | Water about every 14 days | Feed about every 60 days || How often should I water it? | How often should I water it? || How often should I feed it? | How often should I feed it? || Does it need more light? | Does it need more light? || When should I repot it? | When should I repot i
+===== other languages and large text, no key =====
+    ok      paulStarter1
+    ok      paulStarter5
+    ok      paulStarter3
+    ok      paulStarter4
+    found 4/4 (need 4), leaks 0, skipped 0
+  RESULT PASS
+PASS: lang_de
+    ok      paulStarter1
+    ok      paulStarter5
+    ok      paulStarter3
+    ok      paulStarter4
+    found 4/4 (need 4), leaks 0, skipped 0
+  RESULT PASS
+PASS: lang_ar
+PASS: 200% text: a tip is visible
+===== connect the key from Paul's reply =====
+  tapped the key field at (459,2187)
+  key typed: 56 of 56 characters (attempt 1)
+connect result: connected
+PASS: Groq connects
+PASS: online photo: name and health in the chat
+PASS: tips fit the result
+  reply: Back || Paul | Groq || Clear chat || ZZ Plant (Zamioculcas zamiifolia) | Healthy | This ZZ plant is in excellent condition, displaying the characteristic glossy, dark green leaflets arranged along sturdy stems. The foliage appears firm and vibrant, indicating the plant is well-adapted to its current environment. | What to do | • | No treatment needed || How do I keep it healthy? | How do I keep it healthy? || How often should I water it? | How often should I water it? || Does it need more light?
+  follow-up: Back || Paul | Groq || Clear chat || ZZ Plant (Zamioculcas zamiifolia) | Healthy | This ZZ plant is in excellent condition, displaying the characteristic glossy, dark green leaflets arranged along sturdy stems. The foliage appears firm and vibrant, indicating the plant is well-adapted to its current environment. | What to do | • | No treatment needed || How do I keep it healthy? || Your ZZ plant is thriving, so the goal now is simply to avoid overdoing it. These plants are tough but dislike wet feet. | Water deeply only when the soil is completely dry. In winter, this might be once a month. Ke
+PASS: follow-up is answered
+===== Ask Paul from a scan result =====
+PASS: Paul opens from the scan already knowing the result
+  screen: Back || Paul | Groq || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || Aloe (Aloe vera) | Healthy | The image shows several Aloe vera plants growing in a garden bed. They appear to be in good condition with firm, green leaves and no visible signs of disease or pest damage. | What to do | • | No treatment needed || How do I keep it healthy? | How do I keep it healthy? || How often should I water it? | How often should I water it? || Does
+overflow lines: 0
+unhandled exceptions: 0
+key in report files: 0
+SUMMARY pass=16 fail=0 notfound=0
