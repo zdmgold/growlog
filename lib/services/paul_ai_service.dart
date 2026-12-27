@@ -1,11 +1,15 @@
 import '../models/plant_model.dart';
+import '../models/scan_record.dart';
 import 'ai/ai_client.dart';
 import 'ai/ai_settings.dart';
 
 class ChatMessage {
   final String role;
   final String text;
-  ChatMessage({required this.role, required this.text});
+
+  /// A photo the person sent, shown in their bubble.
+  final String? imagePath;
+  ChatMessage({required this.role, required this.text, this.imagePath});
 }
 
 class PaulAIService {
@@ -18,7 +22,20 @@ class PaulAIService {
 
   void setPlantsContext(List<Plant> plants) => _plants = plants;
   void setFocusedPlant(Plant plant) => _focusedPlant = plant;
-  void clearMemory() => _memory.clear();
+  void clearMemory() {
+    _memory.clear();
+    _scanNote = null;
+  }
+
+  String? _scanNote;
+
+  /// The result of the photo this chat is about, so follow-up questions refer to it.
+  void setScanNote(ScanRecord r) {
+    _scanNote = 'The person scanned a photo of a plant. Result: ${r.commonName}'
+        '${r.latinName == null ? '' : ' (${r.latinName})'}, health ${r.health.name}. '
+        '${r.hasIssue ? 'Problem: ${r.issue}. ' : ''}${r.summary} '
+        '${r.treatment.isEmpty ? '' : 'Suggested steps: ${r.treatment.join(' ')}'}';
+  }
 
   List<ChatMessage> get memory => List.unmodifiable(_memory);
 
@@ -51,6 +68,8 @@ class PaulAIService {
         'Mist every ${p.mistFrequencyDays} days.',
       );
     }
+
+    if (_scanNote != null) buffer.writeln('\n$_scanNote');
 
     buffer.writeln(
       '\nIf asked about a specific plant, reference it by name. '

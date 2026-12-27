@@ -158,7 +158,7 @@ adb shell cmd locale set-app-locales $PKG --locales en >/dev/null 2>&1
 launch 24; T_LAUNCH=$(secs)
 B=1; for k in $(seq 1 14); do banner_visible && { B=0; break; }; sleep 5; done
 chk "the banner shows on Home after launch" $B; shot a01_home_banner
-H=$(adtext); echo "$H" | grep -q "$OFFER"; chk "Home shows the first offer card ('Watch 2 videos for half an hour ad-free')" $?
+H=$(adtext); echo "$H" | grep -q "$OFFER"; chk "Home shows the first offer card ('Watch 2 short videos and get half an hour ad-free')" $?
 say "  home text: $(echo "$H" | cut -c1-260)"
 
 tap "$(key en navGarden)" || say "  Garden tab not found"; sleep 6

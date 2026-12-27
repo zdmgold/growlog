@@ -298,6 +298,7 @@ class _ScanScreenState extends State<ScanScreen>
         builder: (_) => PaulChatScreen(
           plantProvider: widget.plantProvider,
           plant: widget.plant,
+          scan: _record,
         ),
       ),
     );

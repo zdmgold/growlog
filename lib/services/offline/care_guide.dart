@@ -110,6 +110,8 @@ class CareGuide {
 
   CareEntry? lookup(String species) => _byName?[species];
 
+  Iterable<CareEntry> get entries => _byName?.values ?? const [];
+
   /// Test hook: use these entries instead of loading the asset.
   @visibleForTesting
   void setEntriesForTest(Map<String, CareEntry>? entries) => _byName = entries;

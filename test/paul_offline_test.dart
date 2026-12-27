@@ -38,15 +38,15 @@ void main() {
       for (final q in [PaulQuestion.water, PaulQuestion.feed, PaulQuestion.light]) {
         final a = PaulOffline.answer(q, hasPlant: false);
         expect(a.kind, PaulAnswerKind.needPlant, reason: '$q');
-        expect(a.actions, [PaulAction.choosePlant]);
+        expect(a.actions, isEmpty);
       }
     });
 
-    test('a plant that is not in the guide says so and offers the search', () {
+    test('a plant that is not in the guide says so', () {
       for (final q in [PaulQuestion.water, PaulQuestion.feed, PaulQuestion.light]) {
         final a = PaulOffline.answer(q, hasPlant: true);
         expect(a.kind, PaulAnswerKind.noData, reason: '$q');
-        expect(a.actions, [PaulAction.searchPlants]);
+        expect(a.actions, isEmpty);
       }
     });
 
@@ -69,6 +69,40 @@ void main() {
       final a = PaulOffline.answer(PaulQuestion.feed, entry: lithops, hasPlant: true);
       expect(a.kind, PaulAnswerKind.feedNone);
       expect(a.actions, isEmpty);
+    });
+  });
+
+  group('typed questions with no AI key', () {
+    const topics = {
+      'paulStarter1': PaulQuestion.water,
+      'paulStarter2': PaulQuestion.yellow,
+      'paulStarter3': PaulQuestion.light,
+      'paulStarter4': PaulQuestion.repot,
+      'paulStarter5': PaulQuestion.feed,
+    };
+
+    test('every built-in tip is understood in all 11 languages', () {
+      var files = 0;
+      for (final f in Directory('lib/l10n').listSync().whereType<File>().where((f) => f.path.endsWith('.arb'))) {
+        files++;
+        final d = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+        for (final e in topics.entries) {
+          expect(PaulOffline.classify(d[e.key] as String), e.value, reason: '${f.path} ${e.key}');
+        }
+      }
+      expect(files, 11);
+    });
+
+    test('questions outside its topics are not guessed at', () {
+      expect(PaulOffline.classify('Is this safe for my cat?'), isNull);
+      expect(PaulOffline.classify('I like carrots'), isNull);
+      expect(PaulOffline.classify('There are brown spots'), PaulQuestion.problem);
+    });
+
+    test('a plant is found by common name, Latin name or a unique genus', () {
+      expect(PaulOffline.plantIn('How often do I water my aloe?', guide.values, 'en')?.species, 'Aloe vera');
+      expect(PaulOffline.plantIn('Aloe vera light', guide.values, 'en')?.species, 'Aloe vera');
+      expect(PaulOffline.plantIn('How are you?', guide.values, 'en'), isNull);
     });
   });
 

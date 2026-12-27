@@ -28,7 +28,7 @@ void main() {
 
   testWidgets('first offer states the two videos and the half hour', (t) async {
     final v = await view(t, RewardState.empty, now);
-    expect(v.title, 'Watch 2 videos for half an hour ad-free');
+    expect(v.title, 'Watch 2 short videos and get half an hour ad-free');
     expect(v.subtitle, isNull);
     expect(v.button, 'Watch');
   });
@@ -36,7 +36,7 @@ void main() {
   testWidgets('after one video the progress line shows', (t) async {
     final s = RewardState(firstVideoAt: plus(-3), videos: [plus(-3)]);
     final v = await view(t, s, now);
-    expect(v.title, 'Watch 2 videos for half an hour ad-free');
+    expect(v.title, 'Watch 2 short videos and get half an hour ad-free');
     expect(v.subtitle, '1 of 2 videos watched');
     expect(v.button, 'Watch more');
   });

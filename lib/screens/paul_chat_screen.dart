@@ -1,8 +1,17 @@
 import '../services/interstitial_service.dart';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import '../models/plant_model.dart';
+import '../models/scan_record.dart';
+import '../services/offline/offline_model_service.dart';
+import '../services/scan_service.dart';
+import '../utils/image_prep.dart';
+import '../utils/image_sizes.dart';
+import '../widgets/identifier_gate_sheet.dart';
+import 'camera_screen.dart';
 import '../providers/plant_provider.dart';
 import '../services/ai/ai_client.dart';
 import '../services/ai/ai_settings.dart';
@@ -11,8 +20,8 @@ import '../l10n/l10n_ext.dart';
 import '../utils/constants.dart';
 import '../utils/phosphor_icons.dart';
 import '../services/offline/care_guide.dart';
+import '../services/offline/identify_math.dart';
 import '../services/offline/paul_offline.dart';
-import '../l10n/app_localizations.dart';
 import '../services/offline/symptom_checker.dart';
 import 'ai_setup_screen.dart';
 import 'symptom_checker_screen.dart';
@@ -21,10 +30,14 @@ class PaulChatScreen extends StatefulWidget {
   final PlantProvider plantProvider;
   final Plant? plant;
 
+  /// Set when Paul is opened from a scan result, so he knows what was found.
+  final ScanRecord? scan;
+
   const PaulChatScreen({
     super.key,
     required this.plantProvider,
     this.plant,
+    this.scan,
   });
 
   @override
@@ -41,6 +54,15 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
 
   bool _greeted = false;
 
+  /// A few tips, shown after the greeting or a photo result until the person writes.
+  bool _showTips = true;
+
+  /// The scan the tips are about, when there is one.
+  ScanRecord? _scan;
+
+  /// Closest matches to pick from when an offline identification is unsure.
+  List<SpeciesGuess> _choices = const [];
+
   // Offline mode (no AI key): answers come from the care guide and the Symptom Checker.
   CareEntry? _careEntry;
   String? _plantLabel;
@@ -54,7 +76,10 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     _aiService.setPlantsContext(widget.plantProvider.activePlants);
     if (widget.plant != null) _aiService.setFocusedPlant(widget.plant!);
     CareGuide.instance.load().then((_) {
-      if (mounted && widget.plant != null) _choosePlant(widget.plant!);
+      if (!mounted) return;
+      if (widget.plant != null) _choosePlant(widget.plant!);
+      final scan = _scan;
+      if (scan != null) _careEntry = CareGuide.instance.lookupLatin(scan.latinName);
     });
   }
 
@@ -72,6 +97,8 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
       _greeted = true;
       _aiService.languageName = appLanguageName(context);
       _messages.add(ChatMessage(role: 'model', text: _greeting()));
+      final scan = widget.scan;
+      if (scan != null && scan.isPlant) _showScan(scan);
     }
     final lang = Localizations.localeOf(context).languageCode;
     if (_symptomsLang != lang) {
@@ -106,6 +133,7 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     HapticFeedback.lightImpact();
 
     setState(() {
+      _showTips = false;
       _messages.add(ChatMessage(role: 'user', text: text));
       _isTyping = true;
       _controller.clear();
@@ -157,22 +185,217 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
       _messages.clear();
       _actions.clear();
       _aiService.clearMemory();
+      _showTips = true;
+      _scan = null;
+      _choices = const [];
+      _plantLabel = null;
+      _careEntry = null;
+      _keyButtonAt = null;
     });
+    if (widget.plant != null) _choosePlant(widget.plant!);
     _addPaulMessage(_greeting());
+  }
+
+  // ---- Photos ---------------------------------------------------------------------------
+
+  /// Says what a scan found and keeps it for follow-up questions.
+  void _showScan(ScanRecord r) {
+    _scan = r;
+    _plantLabel = r.commonName;
+    _careEntry = CareGuide.instance.lookupLatin(r.latinName);
+    _aiService.setScanNote(r);
+    _messages.add(ChatMessage(role: 'model', text: _scanText(r)));
+    _showTips = true;
+  }
+
+  String _scanText(ScanRecord r) {
+    final l = context.l10n;
+    final health = switch (r.health) {
+      ScanHealth.healthy => l.healthHealthy,
+      ScanHealth.watch => l.healthWatch,
+      ScanHealth.attention => l.healthAttention,
+    };
+    final b = StringBuffer('**${r.commonName}**');
+    if (r.latinName != null) b.write(' (*${r.latinName}*)');
+    b.write('\n\n$health');
+    if (r.hasIssue) b.write(': ${r.issue}');
+    if (r.summary.isNotEmpty) b.write('\n\n${r.summary}');
+    if (r.treatment.isNotEmpty) {
+      b.write('\n\n**${l.whatToDo}**\n');
+      b.write(r.treatment.map((t) => '- $t').join('\n'));
+    }
+    if (r.incomplete) b.write('\n\n${l.scanDetailsMissing}');
+    return b.toString();
+  }
+
+  Future<void> _addPhoto() async {
+    if (_isTyping) return;
+    FocusScope.of(context).unfocus();
+    // Without a key only the downloaded model can look at a photo.
+    if (!AiSettings.instance.isConfigured && !OfflineModelService.instance.isInstalled) {
+      final ok = await showIdentifierGate(context);
+      if (!ok || !mounted) return;
+    }
+    final shot = await Navigator.push<CameraResult>(
+      context,
+      MaterialPageRoute(fullscreenDialog: true, builder: (_) => const CameraScreen()),
+    );
+    if (shot == null || !mounted) return;
+    final ai = AiSettings.instance;
+    final offline = OfflineModelService.instance.isInstalled;
+    setState(() {
+      _showTips = false;
+      _choices = const [];
+      _messages.add(ChatMessage(role: 'user', text: '', imagePath: shot.path));
+      _isTyping = true;
+    });
+    _scrollToBottom();
+    if (ai.isConfigured && ai.supportsVision) {
+      await _askAiAboutPhoto(shot.path);
+    } else if (offline) {
+      await _identifyOffline(shot.path);
+    } else {
+      // A key whose model cannot see pictures, and no downloaded model to fall back on.
+      _reply(ai.isConfigured
+          ? const AiException('', kind: AiErrorKind.noVision).localized(context.l10n)
+          : context.l10n.offIdentifyError);
+    }
+  }
+
+  void _reply(String text, {List<PaulAction>? actions}) {
+    if (!mounted) return;
+    setState(() {
+      _messages.add(ChatMessage(role: 'model', text: text));
+      if (actions != null) _actions[_messages.length - 1] = actions;
+      _isTyping = false;
+    });
+    _scrollToBottom();
+  }
+
+  Future<void> _askAiAboutPhoto(String path) async {
+    final languageName = appLanguageName(context);
+    try {
+      final bytes = await compute(prepareImageForAi, path);
+      var rec = await ScanService.analyze(
+        bytes,
+        id: 'chat',
+        imagePath: path,
+        languageName: languageName,
+      );
+      if (!rec.isPlant) {
+        if (mounted) _reply('${context.l10n.notAPlantTitle}. ${context.l10n.notAPlantMessage}');
+        return;
+      }
+      String? deviceTop;
+      if (OfflineModelService.instance.isInstalled) {
+        try {
+          final r = await OfflineModelService.instance.identify(path);
+          if (r.accepted) deviceTop = r.guesses.first.species;
+        } catch (e) {
+          debugPrint('Paul photo device check failed: $e');
+        }
+      }
+      rec = ScanService.finalConfidence(rec, deviceTop);
+      if (!mounted) return;
+      setState(() {
+        _isTyping = false;
+        _showScan(rec);
+      });
+      _scrollToLastQuestion();
+    } on AiException catch (e) {
+      if (mounted) _reply(context.l10n.paulCouldNotAnswer(e.localized(context.l10n)));
+    } catch (e) {
+      debugPrint('Paul photo error: $e');
+      if (mounted) _reply(context.l10n.scanFailedGeneric);
+    }
+  }
+
+  Future<void> _identifyOffline(String path) async {
+    try {
+      await CareGuide.instance.load();
+      final r = await OfflineModelService.instance.identify(path);
+      if (!mounted) return;
+      if (!r.accepted) {
+        _reply('${context.l10n.offNotSure}. ${context.l10n.offNotSureHint}');
+      } else if (r.confident) {
+        _describe(r.guesses.first.species, r.guesses.first.probability);
+      } else {
+        _choices = r.guesses.take(3).toList();
+        _reply('${context.l10n.offWhichOne} ${context.l10n.offPickSub}');
+      }
+    } catch (e) {
+      debugPrint('Paul offline identify error: $e');
+      if (mounted) _reply(context.l10n.offIdentifyError);
+    }
+  }
+
+  String _speciesName(String species) =>
+      CareGuide.instance.lookup(species)?.commonIn(Localizations.localeOf(context).languageCode) ??
+      species;
+
+  /// Name, how sure (for a photo) and the care guide's starting points.
+  void _describe(String species, [double? probability]) {
+    final l = context.l10n;
+    final entry = CareGuide.instance.lookup(species);
+    final name = _speciesName(species);
+    _careEntry = entry;
+    _plantLabel = name;
+    final b = StringBuffer('**$name** (*$species*)');
+    if (probability != null) b.write('\n\n${l.offLikely((probability * 100).round())}');
+    if (entry != null) {
+      b.write('\n\n${l.offCareWater(entry.waterDays)}');
+      if (entry.feedDays != null) b.write('\n\n${l.offCareFeed(entry.feedDays!)}');
+    }
+    _showTips = true;
+    _choices = const [];
+    _reply(b.toString());
+    _scrollToLastQuestion();
   }
 
   // ---- Offline answers ------------------------------------------------------------------
 
-  List<(PaulQuestion, String)> _offlineQuestions() {
-    final l = context.l10n;
-    return [
-      (PaulQuestion.water, l.paulStarter1),
-      (PaulQuestion.feed, l.paulStarter5),
-      (PaulQuestion.light, l.paulStarter3),
-      (PaulQuestion.yellow, l.paulStarter2),
-      (PaulQuestion.repot, l.paulStarter4),
-    ];
+  /// Answers a typed question or tapped tip without a key.
+  void _askOffline(String text) {
+    if (text.trim().isEmpty) return;
+    HapticFeedback.selectionClick();
+    _controller.clear();
+    final lang = Localizations.localeOf(context).languageCode;
+    final q = PaulOffline.classify(text);
+    var named = PaulOffline.plantIn(text, CareGuide.instance.entries, lang);
+    String? label = named?.commonIn(lang);
+    // A plant from the garden can be asked about by the name the person gave it.
+    for (final p in widget.plantProvider.activePlants) {
+      if (p.name.length > 2 && text.toLowerCase().contains(p.name.toLowerCase())) {
+        named = CareGuide.instance.lookupLatin(p.species);
+        label = p.name;
+      }
+    }
+    setState(() {
+      _showTips = false;
+      _choices = const [];
+      _messages.add(ChatMessage(role: 'user', text: text));
+      if (label != null) {
+        _plantLabel = label;
+        _careEntry = named;
+      }
+    });
+    if (q == null) {
+      if (named != null) {
+        _describe(named.species);
+      } else {
+        _reply('${context.l10n.paulAnsCantOffline}\n\n${context.l10n.offUseKeySub}',
+            actions: const []);
+        setState(() => _keyButtonAt = _messages.length - 1);
+      }
+      return;
+    }
+    final a = PaulOffline.answer(q, entry: _careEntry, hasPlant: _plantLabel != null);
+    _reply(_answerText(a), actions: a.actions);
+    if (_largeText(context)) _scrollToLastQuestion();
   }
+
+  /// The reply that offers the person's own key.
+  int? _keyButtonAt;
 
   String _answerText(PaulAnswer a) {
     final l = context.l10n;
@@ -196,6 +419,8 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
         return l.paulAnsYellow;
       case PaulAnswerKind.repot:
         return l.paulAnsRepot;
+      case PaulAnswerKind.problem:
+        return l.paulAnsProblem;
       case PaulAnswerKind.needPlant:
         return l.paulAnsNeedPlant;
       case PaulAnswerKind.noData:
@@ -203,21 +428,10 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     }
   }
 
-  void _askOffline(PaulQuestion q, String questionText) {
-    HapticFeedback.selectionClick();
-    final a = PaulOffline.answer(q, entry: _careEntry, hasPlant: _plantLabel != null);
-    final text = _answerText(a);
-    setState(() {
-      _messages.add(ChatMessage(role: 'user', text: questionText));
-      _messages.add(ChatMessage(role: 'model', text: text));
-      if (a.actions.isNotEmpty) _actions[_messages.length - 1] = a.actions;
-    });
-    if (_largeText(context)) {
-      // The bar scrolls with the chat here, so the bottom would push the answer out of view.
-      _scrollToLastQuestion();
-    } else {
-      _scrollToBottom();
-    }
+  /// Whether the last question was about yellow leaves.
+  bool get _yellow {
+    final i = _messages.lastIndexWhere((m) => m.role == 'user');
+    return i >= 0 && PaulOffline.classify(_messages[i].text) == PaulQuestion.yellow;
   }
 
   String? _problemName(String id) {
@@ -234,10 +448,6 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     switch (a) {
       case PaulAction.symptomChecker:
         return l.paulActOpenChecker;
-      case PaulAction.choosePlant:
-        return l.paulPickPlant;
-      case PaulAction.searchPlants:
-        return l.paulSearchPlants;
       case PaulAction.problemTooLittleLight:
       case PaulAction.problemTooMuchLight:
       case PaulAction.problemRootBound:
@@ -253,13 +463,10 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
           MaterialPageRoute(
             builder: (_) => SymptomCheckerScreen(
               plantName: _plantLabel,
-              initialSelected: const {PaulOffline.yellowingOptionId},
+              initialSelected: _yellow ? const {PaulOffline.yellowingOptionId} : const {},
             ),
           ),
         );
-      case PaulAction.choosePlant:
-      case PaulAction.searchPlants:
-        _pickPlant();
       case PaulAction.problemTooLittleLight:
       case PaulAction.problemTooMuchLight:
       case PaulAction.problemRootBound:
@@ -272,28 +479,20 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
     }
   }
 
-  Future<void> _pickPlant() async {
-    final pick = await showModalBottomSheet<_PlantPick>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => _PlantPickerSheet(
-        plants: widget.plantProvider.activePlants,
-        lang: Localizations.localeOf(context).languageCode,
-      ),
-    );
-    if (pick == null || !mounted) return;
-    setState(() {
-      _plantLabel = pick.label;
-      _careEntry = pick.entry;
-    });
-  }
-
-  void _openSymptomChecker() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => SymptomCheckerScreen(plantName: _plantLabel)),
-    );
+  /// The few tips under the last message, fitted to what Paul knows.
+  List<String> _tips(bool ready) {
+    final l = context.l10n;
+    if (!ready) {
+      return [l.paulStarter1, l.paulStarter5, l.paulStarter3, l.paulStarter4];
+    }
+    final scan = _scan;
+    if (scan == null) {
+      return [l.paulStarter1, l.paulStarter2, l.paulStarter3, l.paulStarter4];
+    }
+    if (scan.health == ScanHealth.healthy) {
+      return [l.paulTipKeep, l.paulStarter1, l.paulStarter3, l.paulStarter4];
+    }
+    return [l.paulTipTreat, l.paulTipCause, l.paulStarter1, l.paulStarter3];
   }
 
   void _openSetup() {
@@ -359,59 +558,42 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
           ),
           body: Column(
             children: [
-              if (!ready)
-                _PlantChipRow(
-                  isDark: isDark,
-                  label: _plantLabel ?? context.l10n.paulPickPlant,
-                  chosen: _plantLabel != null,
-                  onTap: _pickPlant,
-                ),
               Expanded(
                 child: ListView.builder(
                   controller: _scrollController,
-                  // Keeps the newest question built so it can be scrolled to.
+                  // Keeps the last photo or question built so it can be scrolled to.
                   cacheExtent: 2000,
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.md,
                   ),
-                  // At large text the pinned bar would leave no room for the chat, so it
-                  // scrolls with it instead.
-                  itemCount: _messages.length + 1 + (!ready && _largeText(context) ? 1 : 0),
+                  itemCount: _messages.length + 1,
                   itemBuilder: (context, i) {
-                    if (i > _messages.length) {
-                      return _OfflineBar(
-                        isDark: isDark,
-                        stacked: true,
-                        onKey: _openSetup,
-                        onProblem: _openSymptomChecker,
-                      );
-                    }
                     if (i == _messages.length) {
-                      if (!ready) {
-                        final qs = _offlineQuestions();
+                      if (_choices.isNotEmpty) {
                         return _Starters(
                           isDark: isDark,
-                          items: [for (final q in qs) q.$2],
-                          onPick: (text) {
-                            for (final q in qs) {
-                              if (q.$2 == text) {
-                                _askOffline(q.$1, text);
+                          items: [for (final g in _choices) _speciesName(g.species)],
+                          onPick: (name) {
+                            for (final g in _choices) {
+                              if (_speciesName(g.species) == name) {
+                                _describe(g.species);
                                 return;
                               }
                             }
                           },
                         );
                       }
-                      if (ready && _messages.length == 1 && !_isTyping) {
+                      if (_showTips && !_isTyping) {
                         return _Starters(
                           isDark: isDark,
-                          items: [
-                            context.l10n.paulStarter1,
-                            context.l10n.paulStarter2,
-                            context.l10n.paulStarter3,
-                            context.l10n.paulStarter4,
-                          ],
-                          onPick: _send,
+                          items: _tips(ready),
+                          onPick: (text) {
+                            if (ready) {
+                              _send(text);
+                            } else {
+                              _askOffline(text);
+                            }
+                          },
                         );
                       }
                       return const SizedBox.shrink();
@@ -439,6 +621,12 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
                                     onPressed: () => _runAction(a),
                                     child: Text(_actionLabel(a)!),
                                   ),
+                              if (!ready && i == _keyButtonAt)
+                                FilledButton(
+                                  style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                                  onPressed: _openSetup,
+                                  child: Text(context.l10n.offUseKey),
+                                ),
                             ],
                           ),
                         ),
@@ -448,19 +636,19 @@ class _PaulChatScreenState extends State<PaulChatScreen> {
                 ),
               ),
               if (_isTyping) _TypingIndicator(isDark: isDark),
-              if (ready)
-                _InputBar(
-                  controller: _controller,
-                  isDark: isDark,
-                  enabled: true,
-                  onSend: _send,
-                )
-              else if (!_largeText(context))
-                _OfflineBar(
-                  isDark: isDark,
-                  onKey: _openSetup,
-                  onProblem: _openSymptomChecker,
-                ),
+              _InputBar(
+                controller: _controller,
+                isDark: isDark,
+                enabled: true,
+                onSend: () {
+                  if (ready) {
+                    _send();
+                  } else {
+                    _askOffline(_controller.text);
+                  }
+                },
+                onPhoto: _addPhoto,
+              ),
             ],
           ),
         );
@@ -570,7 +758,18 @@ class _MessageBubble extends StatelessWidget {
             bottomRight: Radius.circular(isUser ? AppRadii.sm : AppRadii.lg),
           ),
         ),
-        child: isUser
+        child: msg.imagePath != null
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadii.sm),
+                child: Image.file(
+                  File(msg.imagePath!),
+                  width: 200,
+                  height: 200,
+                  fit: BoxFit.cover,
+                  cacheWidth: ImageSizes.thumb,
+                ),
+              )
+            : isUser
             ? Text(
                 msg.text,
                 style: AppTypography.body.copyWith(
@@ -673,12 +872,14 @@ class _InputBar extends StatelessWidget {
   final bool isDark;
   final bool enabled;
   final VoidCallback onSend;
+  final VoidCallback onPhoto;
 
   const _InputBar({
     required this.controller,
     required this.isDark,
     required this.enabled,
     required this.onSend,
+    required this.onPhoto,
   });
 
   @override
@@ -701,6 +902,12 @@ class _InputBar extends StatelessWidget {
       ),
       child: Row(
         children: [
+          IconButton(
+            tooltip: context.l10n.addAPhoto,
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            icon: Icon(PhosphorRegular.camera, color: accent),
+            onPressed: onPhoto,
+          ),
           Expanded(
             child: TextField(
               controller: controller,
@@ -747,196 +954,6 @@ class _InputBar extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-
-/// What the person picked in the plant sheet.
-class _PlantPick {
-  final String label;
-  final CareEntry? entry;
-  const _PlantPick(this.label, this.entry);
-}
-
-/// "Choose a plant" chip above the offline chat.
-class _PlantChipRow extends StatelessWidget {
-  final bool isDark;
-  final String label;
-  final bool chosen;
-  final VoidCallback onTap;
-  const _PlantChipRow({
-    required this.isDark,
-    required this.label,
-    required this.chosen,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final ink = isDark ? AppColors.textPrimaryDark : AppColors.textPrimary;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: ActionChip(
-          avatar: Icon(PhosphorRegular.plant, size: 18, color: ink),
-          label: Text(label,
-              style: AppTypography.callout
-                  .copyWith(color: ink, fontWeight: chosen ? FontWeight.w600 : FontWeight.w400)),
-          onPressed: onTap,
-          materialTapTargetSize: MaterialTapTargetSize.padded,
-        ),
-      ),
-    );
-  }
-}
-
-/// Bottom bar with no AI key: the two ways forward, and no dead input field.
-class _OfflineBar extends StatelessWidget {
-  final bool isDark;
-  final bool stacked;
-  final VoidCallback onKey;
-  final VoidCallback onProblem;
-  const _OfflineBar({required this.isDark, this.stacked = false, required this.onKey, required this.onProblem});
-
-  // Rounded corners, not a pill, so wrapped labels stay inside the button.
-  static final _shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
-
-  Widget _keyButton(AppLocalizations l) => SizedBox(
-        width: double.infinity,
-        child: FilledButton(
-          style: FilledButton.styleFrom(
-              minimumSize: const Size(48, 52), padding: const EdgeInsets.all(12), shape: _shape),
-          onPressed: onKey,
-          child: Text(l.offUseKey, textAlign: TextAlign.center),
-        ),
-      );
-
-  Widget _problemButton(AppLocalizations l) => SizedBox(
-        width: double.infinity,
-        child: OutlinedButton(
-          style: OutlinedButton.styleFrom(
-              minimumSize: const Size(48, 52), padding: const EdgeInsets.all(12), shape: _shape),
-          onPressed: onProblem,
-          child: Text(l.paulCheckProblem, textAlign: TextAlign.center),
-        ),
-      );
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l.offUseKeySub,
-              textAlign: TextAlign.center,
-              style: AppTypography.footnote.copyWith(
-                  color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondary),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            if (stacked) ...[
-              _keyButton(l),
-              const SizedBox(height: AppSpacing.sm),
-              _problemButton(l),
-            ] else
-              Row(
-                children: [
-                  Expanded(child: _keyButton(l)),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(child: _problemButton(l)),
-                ],
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Pick a saved plant, or search the care guide by name.
-class _PlantPickerSheet extends StatefulWidget {
-  final List<Plant> plants;
-  final String lang;
-  const _PlantPickerSheet({required this.plants, required this.lang});
-
-  @override
-  State<_PlantPickerSheet> createState() => _PlantPickerSheetState();
-}
-
-class _PlantPickerSheetState extends State<_PlantPickerSheet> {
-  final _search = TextEditingController();
-  String _query = '';
-
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final matches = _query.trim().isEmpty
-        ? const <CareEntry>[]
-        : CareGuide.instance.search(_query, limit: 8, lang: widget.lang);
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.75),
-          child: ListView(
-            shrinkWrap: true,
-            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
-            children: [
-              Text(l.paulPickPlantTitle, style: AppTypography.title2),
-              const SizedBox(height: AppSpacing.md),
-              TextField(
-                controller: _search,
-                // With no saved plants the search is the only way in, so it is ready to type.
-                autofocus: widget.plants.isEmpty,
-                onChanged: (v) => setState(() => _query = v),
-                decoration: InputDecoration(
-                  hintText: l.paulSearchPlants,
-                  prefixIcon: const Icon(PhosphorRegular.magnifyingGlass),
-                ),
-              ),
-              for (final e in matches)
-                ListTile(
-                  minVerticalPadding: 12,
-                  title: Text(e.commonIn(widget.lang)),
-                  subtitle: Text(e.species,
-                      style: const TextStyle(fontStyle: FontStyle.italic)),
-                  onTap: () => Navigator.pop(
-                      context, _PlantPick(e.commonIn(widget.lang), e)),
-                ),
-              if (widget.plants.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.md),
-                Text(l.paulYourGarden, style: AppTypography.caption),
-                for (final plant in widget.plants)
-                  ListTile(
-                    minVerticalPadding: 12,
-                    title: Text(plant.name),
-                    subtitle: (plant.species == null || plant.species!.isEmpty)
-                        ? null
-                        : Text(plant.species!,
-                            style: const TextStyle(fontStyle: FontStyle.italic)),
-                    onTap: () => Navigator.pop(
-                      context,
-                      _PlantPick(plant.name, CareGuide.instance.lookupLatin(plant.species)),
-                    ),
-                  ),
-              ],
-            ],
-          ),
-        ),
       ),
     );
   }
