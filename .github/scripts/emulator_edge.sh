@@ -198,15 +198,17 @@ HEALTH="Keep an eye|Needs attention|Healthy|not a plant|No plant|could not"
 new_chat; send_photo "$SICK" sick1; wait_done "$HEALTH"; shot 06_sick_online; reply
 screentext "$OUT/cur.xml" | grep -qiE "Keep an eye|Needs attention"; chk "a sick plant is reported as not healthy" $?
 see "How do I treat this" 3; chk "the 'How do I treat this?' tip is offered" $?
-tap "How do I treat this?"; sleep 30; shot 07_treat; reply; ! screentext "$OUT/cur.xml" | grep -qiE "could not answer|limit"; chk "the treatment question is answered" $?
+sleep 30; if tap "How do I treat this?"; then sleep 30; shot 07_treat; reply; ! screentext "$OUT/cur.xml" | grep -qiE "could not answer|limit"; chk "the treatment question is answered" $?; else chk "the treatment question is answered" 1; fi
 sleep 30; new_chat; send_photo "$THING" thing2; wait_done "$HEALTH"; shot 08_thing_online; reply; screentext "$OUT/cur.xml" | grep -qiE "not a plant|No plant|plant photo"; chk "with a key, a non-plant is called out" $?
 
 say "===== a model that cannot read photos, picked from the dropdown ====="
-adb shell am force-stop $PKG; launch 20; tap "Settings"; sleep 3; tap "Groq" "AI"; sleep 3; shot 09_connect; tap "qwen" "Model"; sleep 2; shot 10_models
-PICK=no; for i in $(seq 1 8); do dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "gpt-oss") && { set -- $XY; adb shell input tap "$1" "$2"; PICK=yes; break; }; adb shell input swipe 540 1500 540 900 300; sleep 1; done
-say "  text-only model picked: $PICK"; sleep 2; shot 11_picked; dump cur; say "  screen: $(screentext "$OUT/cur.xml" | cut -c1-300)"
-sleep 30; new_chat; send_photo "$SICK" sick2; wait_done "Likely|Which one|not sure|cannot|can't|could not|Healthy|Keep an eye|Needs attention"; shot 12_textonly; reply
-screentext "$OUT/cur.xml" | grep -qiE "Likely|Which one is it|read photos|see pictures|not sure"; chk "text-only model: the downloaded model steps in, or Paul says it can't see pictures" $?
+sleep 45; adb shell am force-stop $PKG; launch 20; tap "Settings"; sleep 3; for i in 1 2 3 4; do dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "qwen") && break; XY=""; scrolldn; done
+[ -n "$XY" ] && { set -- $XY; adb shell input tap "$1" "$2"; }; sleep 3; shot 09_connect; tap "qwen"; sleep 2; shot 10_models
+PICK=no; for i in $(seq 1 10); do dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "gpt-oss") && { set -- $XY; adb shell input tap "$1" "$2"; PICK=yes; break; }; adb shell input swipe 540 1500 540 900 300; sleep 1; done
+say "  text-only model picked: $PICK"; sleep 8; shot 11_picked
+[ $PICK = yes ]; chk "a text-only model can be chosen from the dropdown" $?
+if [ $PICK = yes ]; then sleep 30; new_chat; send_photo "$SICK" sick2; wait_done "Likely|Which one|not sure|see pictures|read photos|could not|Healthy|Keep an eye|Needs attention"; shot 12_textonly; reply
+  screentext "$OUT/cur.xml" | grep -qiE "Likely|Which one is it|read photos|see pictures|not sure"; chk "text-only model: the downloaded model steps in" $?; fi
 adb logcat -d -s flutter | grep -E "AI error|Paul photo" | sed 's/^.*flutter *: *//' | cut -c1-250 >> "$LOG"
 
 adb logcat -d -s flutter | grep -i -A6 "overflowed\|Unhandled Exception" | cut -c1-200 > "$OUT/overflow.txt"

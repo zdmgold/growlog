@@ -81,6 +81,14 @@ class AiClient {
     try {
       return await sendRequest(system, messages, image, imageMime, maxTokens, wanted);
     } on AiException catch (e) {
+      final cap = replyCapFrom(e);
+      if (provider.format == ApiFormat.openai && cap != null && _replyCaps[_capKey] != cap) {
+        // The key allows fewer reply tokens a minute than the provider assumes when no
+        // limit is sent. Ask again with one, and keep sending it for this model.
+        debugPrint('Provider ${provider.id} needs a reply limit of $cap.');
+        _replyCaps[_capKey] = cap;
+        return sendRequest(system, messages, image, imageMime, maxTokens, wanted);
+      }
       final text = '${e.detail ?? ''} ${e.message}'.toLowerCase();
       if (wanted != null && e.status == 400 && text.contains('temperature')) {
         // Some models refuse a temperature. Ask again without it, and remember that.
@@ -93,6 +101,23 @@ class AiClient {
   }
 
   bool _temperatureRejected = false;
+
+  static final Map<String, int> _replyCaps = {};
+  String get _capKey => '${provider.id}/$model';
+
+  /// The reply limit sent for this model, once a provider has asked for one.
+  int? get replyCap => _replyCaps[_capKey];
+
+  /// Reads "output tokens per minute (OTPM): Limit 1000, Requested 2048" and returns a
+  /// limit safely under it, or null when the error is about something else.
+  @visibleForTesting
+  static int? replyCapFrom(AiException e) {
+    if (e.status != 429 && e.status != 413) return null;
+    final m = RegExp(r'output tokens per minute[^:]*:\s*limit\s+(\d+),\s*requested\s+\d+',
+            caseSensitive: false)
+        .firstMatch(e.detail ?? e.message);
+    return m == null ? null : int.parse(m.group(1)!) * 3 ~/ 4;
+  }
 
   /// How long the request in progress may take. Scans allow longer than the Connect test.
   Duration _callTimeout = _timeout;
@@ -320,6 +345,7 @@ class AiClient {
       {
         'model': model,
         'messages': msgs,
+        if (replyCap != null) 'max_completion_tokens': replyCap,
         // OpenAI's newer reasoning models reject a temperature, so it is not sent there.
         if (temperature != null && provider.id != 'openai') 'temperature': temperature,
       },

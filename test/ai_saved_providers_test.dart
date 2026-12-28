@@ -16,6 +16,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     store = MemoryAiKeyStore();
     s = AiSettings.test(store);
+    s.visionCheck = (provider, key, model) async => null; // no network in tests
   });
 
   test('connecting a second provider keeps the first one saved', () async {
@@ -119,5 +120,18 @@ void main() {
     // No stored model for it, so switching needs the key test (connectSaved), not a silent switch.
     expect(await again.useProvider(a.id), isFalse);
     expect(again.provider?.id, b.id);
+  });
+
+  test('choosing another model checks again whether it reads photos', () async {
+    final p = kAiProviders.firstWhere((x) => x.id == 'groq');
+    await s.saveForTest(p, 'k', 'sees', true, ['sees', 'blind']);
+    s.visionCheck = (provider, key, model) async => model != 'blind';
+    await s.selectModel('blind');
+    expect(s.supportsVision, isFalse);
+    await s.selectModel('sees');
+    expect(s.supportsVision, isTrue);
+    s.visionCheck = (provider, key, model) async => null; // quota: keep what is known
+    await s.selectModel('blind');
+    expect(s.supportsVision, isTrue);
   });
 }

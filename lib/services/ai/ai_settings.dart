@@ -274,7 +274,37 @@ class AiSettings extends ChangeNotifier {
     } catch (e) {
       debugPrint('AiSettings.selectModel error: $e');
     }
+    // Another model may or may not read photos, so ask it.
+    final p = provider;
+    if (p == null) return;
+    final sees = await visionCheck(p, s.key, model);
+    if (sees == null || s.model != model) return;
+    s.vision = sees;
     notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_kVision(id), sees);
+    } catch (e) {
+      debugPrint('AiSettings.selectModel error: $e');
+    }
+  }
+
+  /// True or false when the model did or did not accept a picture; null when the answer
+  /// says nothing about that (no connection, quota).
+  @visibleForTesting
+  Future<bool?> Function(AiProvider, String key, String model) visionCheck = _checkVision;
+
+  static Future<bool?> _checkVision(AiProvider p, String key, String model) async {
+    try {
+      await AiClient(provider: p, apiKey: key, model: model).complete(
+        messages: const [AiMessage('user', 'Reply with the single word OK.')],
+        image: _testJpeg(),
+        maxTokens: 512,
+      );
+      return true;
+    } on AiException catch (e) {
+      return e.status == 400 ? false : null;
+    }
   }
 
   /// Deletes one provider's key and what was stored for it. If it was the active one, no
