@@ -123,7 +123,7 @@ void main() {
   });
 
   test('choosing another model checks again whether it reads photos', () async {
-    final p = kAiProviders.firstWhere((x) => x.id == 'groq');
+    final p = aiProviders.firstWhere((x) => x.id == 'groq');
     await s.saveForTest(p, 'k', 'sees', true, ['sees', 'blind']);
     s.visionCheck = (provider, key, model) async => model != 'blind';
     await s.selectModel('blind');
