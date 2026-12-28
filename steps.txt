@@ -1,0 +1,35 @@
+===== no key: download, unclear and unknown photos =====
+  model installed: yes
+  shutter tapped at 540,2140
+  reply: Back || Paul | Works offline || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || I'm not sure what this is. It doesn't look like a plant I know yet. Try a closer photo of a leaf or the whole plant in good light. || Add a photo || Send
+PASS: a photo taken with the shutter gets a reply
+  reply: Back || Paul | Works offline || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || I'm not sure what this is. It doesn't look like a plant I know yet. Try a closer photo of a leaf or the whole plant in good light. || Add a photo || Send
+PASS: offline, a plant outside the 107 is not named with confidence
+  reply: Back || Paul | Works offline || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || I'm not sure what this is. It doesn't look like a plant I know yet. Try a closer photo of a leaf or the whole plant in good light. || Add a photo || Send
+PASS: offline, a non-plant is not named
+  reply: Back || Paul | Works offline || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || I'm not sure what this is. It doesn't look like a plant I know yet. Try a closer photo of a leaf or the whole plant in good light. || Add a photo || Send
+===== with a Groq key: sick plant, non-plant =====
+  tapped the key field at (459,2187)
+  key typed: 56 of 56 characters (attempt 1)
+connect result: connected
+PASS: Groq connects
+  reply: Back || Paul | Groq || Clear chat || Fig (Ficus carica) | Needs attention: Powdery mildew | The leaves are covered in a distinct white, powdery coating, which is a classic sign of a powdery mildew infection. This fungal issue is likely caused by high humidity and poor air circulation around the foliage. | What to do | • | Remove and dispose of the most heavily affected leaves to reduce the fungal load. | • | Apply a fungicide labeled for powdery mildew, such as neem oil or a sulfur-based spray. || How do I treat this? | How do I treat this? || What caused it? | What caused it? || How often sho
+PASS: a sick plant is reported as not healthy
+PASS: the 'How do I treat this?' tip is offered
+  reply: Back || Paul | Groq || Clear chat || Fig (Ficus carica) | Needs attention: Powdery mildew | The leaves are covered in a distinct white, powdery coating, which is a classic sign of a powdery mildew infection. This fungal issue is likely caused by high humidity and poor air circulation around the foliage. | What to do | • | Remove and dispose of the most heavily affected leaves to reduce the fungal load. | • | Apply a fungicide labeled for powdery mildew, such as neem oil or a sulfur-based spray. || How do I treat this? || Your fig is showing signs of powdery mildew, likely due to high humidity 
+PASS: the treatment question is answered
+  reply: Back || Paul | Groq || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || That doesn’t look like a plant. Try again with a clear, close photo of a leaf or the whole plant. || Add a photo || Send
+FAIL: with a key, a non-plant is called out
+     screen: Back || Paul | Groq || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || That doesn’t look like a plant. Try again with a clear, close photo of a leaf or the whole plant. || Add a photo || Send
+===== a model that cannot read photos, picked from the dropdown =====
+  text-only model picked: yes
+PASS: a text-only model can be chosen from the dropdown
+  reply: Back || Paul | Groq || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || I'm not sure what this is. It doesn't look like a plant I know yet. Try a closer photo of a leaf or the whole plant in good light. || Add a photo || Send
+PASS: text-only model: the downloaded model steps in
+AI error status=429 detail=Request too large for model `qwen/qwen3.8-27b` in organization `org_01ks2jjsx6fn1t70pnb3tvy9cw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens e
+AI error status=429 detail=Request too large for model `qwen/qwen3.8-27b` in organization `org_01ks2jjsx6fn1t70pnb3tvy9cw` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens e
+AI error status=400 detail=messages[0].content must be a string
+overflow lines: 0
+unhandled exceptions: 0
+key in report files: 0
+SUMMARY pass=9 fail=1 notfound=0
