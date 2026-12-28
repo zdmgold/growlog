@@ -305,3 +305,11 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Not covered by this run: a key whose model cannot read photos, the "Which one is it?" choice and a plant that is not recognised in chat, a sick-plant result and its tips, the camera shutter (photos came from the gallery), 200% text beyond the tips, languages other than de and ar.
 - The older reminders-hint checks are no longer part of the Paul script (they passed in run 51961976225).
 - Chat photos are not saved to Scans history. New strings are machine drafts. Nothing tried on a real phone.
+
+## Edge cases (28 Dec 2026)
+
+- Emulator run 52227764597 (68e67a5): 9 passed, 1 failed; the failure was the check's wording (Paul did say "That doesn't look like a plant").
+- Seen: shutter photo; offline unknown plant and non-plant answered "not sure"; with Groq a sick leaf was flagged (powdery mildew) and the treatment question answered; a text-only model picked from the dropdown was detected and the downloaded model stepped in.
+- Fixed: Groq's 1,000 reply tokens a minute limit (the app retries with a limit); photo support is re-checked when the model changes.
+- Not seen: the "Which one is it?" choice inside Paul's chat.
+- Languages: run of 28 Dec, 69 passed, 0 failed.
