@@ -521,3 +521,119 @@ Interface strings: 514. Flagged: 6.
 | 511 | storageCleared | Cleared {size} | {size}을(를) 지웠습니다 | Erased {size} | OK |
 | 512 | privacyChoices | Privacy choices | 개인정보 선택 | Privacy choices | OK |
 | 513 | rateGrowLog | Rate GrowLog | GrowLog 평가하기 | Rate GrowLog | OK |
+
+## Symptom Checker labels (59, all OK)
+
+| English | Korean |
+|---|---|
+| Leaves | 잎 |
+| Stems | 줄기 |
+| Roots or soil | 뿌리 또는 흙 |
+| Whole plant | 식물 전체 |
+| Flowers | 꽃 |
+| Yellowing leaves | 잎이 노랗게 변함 |
+| Brown tips or edges | 끝이나 가장자리가 갈색 |
+| Brown spots | 갈색 반점 |
+| Black spots | 검은 반점 |
+| Wilting or drooping | 시들거나 처짐 |
+| White powdery coating | 하얀 가루 같은 막 |
+| White cotton-like fluff | 하얀 솜 같은 덩어리 |
+| Sticky residue | 끈적한 물질 |
+| Black film that wipes off | 닦이는 검은 막 |
+| Fine webbing | 가는 거미줄 |
+| Visible insects | 벌레가 보임 |
+| Tiny flies | 작은 날파리 |
+| Holes or chewed leaves | 구멍이나 갉아먹은 잎 |
+| Long, stretched growth | 길게 웃자람 |
+| Curling or distorted leaves | 잎이 말리거나 뒤틀림 |
+| Mushy or soft base | 밑동이 물러짐 |
+| No new growth | 새순이 없음 |
+| Pale or bleached patches | 색이 바랜 부분 |
+| Small or pale new leaves | 새 잎이 작거나 연함 |
+| Leaves dropping | 잎이 떨어짐 |
+| Blister-like bumps under leaves | 잎 뒷면의 물집 같은 돌기 |
+| Hard brown bumps on stems or leaves | 줄기나 잎의 단단한 갈색 혹 |
+| Tiny pale dots on leaves | 잎에 작은 연한 점 |
+| White or grey crust on soil or pot | 흙이나 화분의 하얀색 또는 회색 염분 막 |
+| Grey fuzzy mould | 회색의 솜털 같은 곰팡이 |
+| Orange or rusty powdery spots | 주황색 또는 녹슨 색의 가루 반점 |
+| Older leaves first | 오래된 잎부터 |
+| New leaves first | 새 잎부터 |
+| Along the edges | 가장자리를 따라 |
+| Between green veins | 초록 잎맥 사이 |
+| Patchy, in spots | 군데군데 얼룩 |
+| Even across the plant | 식물 전체에 고르게 |
+| Soil stays wet for days | 흙이 며칠씩 젖어 있음 |
+| Soil is bone dry for long periods | 흙이 오랫동안 바싹 마름 |
+| Watering is irregular | 물 주는 주기가 불규칙함 |
+| Pot has no drainage hole | 화분에 배수 구멍이 없음 |
+| Soil is hard or water runs straight through | 흙이 딱딱하거나 물이 그냥 빠져나감 |
+| Roots circle the pot or poke out the holes | 뿌리가 화분 안에서 돌거나 구멍으로 나옴 |
+| Low light spot | 빛이 적은 곳 |
+| Strong direct sun | 강한 직사광선 |
+| Near a heater or very hot spot | 난방기 근처나 매우 더운 곳 |
+| Cold window or draft | 차가운 창가나 외풍 |
+| Very dry air | 공기가 매우 건조함 |
+| Humid with little air movement | 습하고 공기가 잘 안 통함 |
+| Hard or chlorinated tap water | 센물이거나 염소가 많은 수돗물 |
+| Not fed for six months or more | 6개월 이상 비료를 주지 않음 |
+| Fed heavily or often | 비료를 많이 또는 자주 줌 |
+| Moved to a new spot recently | 최근 자리를 옮김 |
+| Repotted recently | 최근 분갈이함 |
+| Bought recently | 최근 구입함 |
+| Winter or cool season | 겨울 또는 서늘한 계절 |
+| Plant just finished flowering | 꽃이 막 끝남 |
+| A nearby plant has pests | 근처 식물에 해충이 있음 |
+| Otherwise growing well | 그 외에는 잘 자라고 있음 |
+
+## Symptom Checker problems (41; 1 flagged, quantities match)
+
+- powdery_mildew, step 4: UNCLEAR. "물 1리터에 베이킹소다 1작은술을 뿌립니다" does not say to dissolve it. Proposed: "물 1리터에 베이킹소다 1작은술을 녹여 뿌립니다".
+
+| Problem | Korean (all fields) | Back-translation (condensed) |
+|---|---|---|
+| overwatering | 물을 너무 많이 줌 / 흙이 계속 젖어 있어 뿌리가 공기를 충분히 얻지 못합니다. / 손가락을 흙에 3~5cm 넣어 봅니다. 아직 젖어 있으면 물주기를 미룹니다. / 위쪽 몇 센티미터가 마를 때까지 물주기를 멈춥니다. ; 물이 화분에서 잘 빠지는지 확인하고 받침의 물을 비웁니다. ; 흙이 속까지 흠뻑 젖었다면 밝고 통풍이 잘되는 곳으로 옮겨 더 빨리 마르게 합니다. / 흙 윗부분이 만졌을 때 마른 경우에만 물을 주고, 배수 구멍이 있는 화분을 사용합니다. / 밑동이 물러지거나 냄새가 나면 뿌리 썩음으로 보고 대처하세요. | Overwatering: wet soil; finger 3–5 cm; wait till top dry; empty saucer; airy; holed pot; soft/smelly: root rot. |
+| underwatering | 물 부족 / 식물이 필요한 만큼 물을 받지 못하고 있습니다. / 화분을 들어 보세요. 가볍고 속까지 흙이 말랐다면 목이 마른 것입니다. / 바닥으로 물이 나올 때까지 천천히 주고 받침의 물을 비웁니다. ; 흙이 화분 가장자리에서 오그라들어 떨어졌다면 화분을 20~30분 동안 아래에서 물에 담급니다. ; 며칠 뒤 다시 확인하고 규칙적인 주기를 만듭니다. / 흙을 정기적으로 확인하고 조금씩 말고 충분히 물을 줍니다. / 몇 주 규칙적으로 물을 줘도 잎이 마른 상태라면 뿌리가 상했을 수 있습니다. | Underwatering: light pot; water till out; bottom soak 20–30 min; water plenty. |
+| inconsistent_watering | 불규칙한 물주기 / 너무 젖었다가 너무 마르기를 반복하면 뿌리가 스트레스를 받습니다. / 생각해 보세요. 흙이 흠뻑 젖었다가 바싹 마르기를 여러 번 반복했나요? / 간단한 루틴을 정하세요. 매주 같은 날 흙을 확인합니다. ; 매번 충분히 주고, 다음 물주기 전에 윗부분이 마르게 둡니다. ; 루틴이 안정되면 많이 상한 잎을 잘라냅니다. / 달력만이 아니라 흙 상태를 보고 판단하세요. / 안정된 루틴에도 새 잎이 계속 상한다면 빛과 뿌리를 확인하세요. | Irregular: swings; same weekday; trim; judge by soil. |
+| root_rot | 뿌리 썩음 / 뿌리가 젖은 채로 죽어 물러져서 식물이 물을 마시지 못합니다. / 식물을 화분에서 꺼냅니다. 건강한 뿌리는 단단하고 연한 색입니다. 썩은 뿌리는 갈색이나 검은색으로 물렁하고 신 냄새가 납니다. / 식물을 꺼내 물렁하고 어두운 뿌리를 모두 깨끗한 가위로 자릅니다. ; 새 배수 좋은 흙을 넣은 구멍 있는 깨끗한 화분에 다시 심습니다. ; 이후에는 물을 적게 주고 밝은 간접광에 둡니다. / 배수가 좋은 흙을 쓰고 화분을 물에 담가 두지 마세요. / 뿌리의 절반 이상이 없어졌거나 줄기 밑동이 물러졌다면 회복하지 못할 수 있습니다. 가능하면 건강한 줄기에서 꺾꽂이를 하세요. | Root rot: unpot; brown/black sour; cut; draining mix; bright indirect; over half gone: may not recover. |
+| edema | 부종(물집) / 뿌리가 잎이 내보낼 수 있는 것보다 많은 물을 흡수해서 세포가 작은 혹처럼 부풀어 오릅니다. / 잎 뒷면에 물집 같은 작은 돌기가 있는지 보세요. 갈색이 되고 코르크처럼 변할 수 있습니다. / 물을 덜 자주 주고, 물주기 사이에 흙이 조금 더 마르게 합니다. ; 빛과 통풍을 더 줍니다. ; 완전히 상한 잎이 아니면 떼지 마세요. 이미 생긴 돌기는 낫지 않습니다. / 공기가 서늘하고 습할 때 물주기를 피하고 식물을 밝게 둡니다. / 돌기와 함께 줄기나 잎이 물러졌다면 뿌리 썩음이 없는지 확인하세요. | Edema: bumps; water less; light, air; soft too: roots. |
+| tap_water_burn | 수돗물의 미네랄이나 염소로 인한 타들어감 / 수돗물의 염분이나 염소가 쌓여 잎끝을 태웁니다. / 흙이나 화분 가장자리의 하얀 염분 막과 갈색으로 마른 끝을 찾아보세요. / 수돗물은 하룻밤 받아 두었다가 쓰거나 빗물, 정수한 물을 사용합니다. ; 몇 달에 한 번 많은 물로 흙을 씻어 염분을 배출합니다. ; 원하면 갈색 끝을 깨끗한 가위로 잘라도 됩니다. 다시 초록색이 되지는 않습니다. / 가능하면 연수를 쓰고 가끔 화분을 씻어 줍니다. / 피해가 계속 번지면 습도와 비료도 확인하세요. | Mineral/chlorine: white film; stand overnight; flush; trim; else humidity, feed. |
+| low_humidity | 낮은 습도 / 건조한 공기는 식물이 보충하는 것보다 빠르게 잎 가장자리의 수분을 빼앗습니다. / 여러 잎의 끝이 갈색으로 바삭하다면, 특히 난방하는 겨울이라면 건조한 공기 때문입니다. / 식물을 난방기, 환기구, 외풍에서 멀리 둡니다. ; 식물을 함께 모아 두거나 가습기를 사용합니다. ; 물주기는 꾸준히 합니다. 분무는 효과가 매우 적고 반점이 생길 수 있습니다. / 습도를 좋아하는 식물은 라디에이터와 에어컨에서 멀리 둡니다. / 꾸준히 관리해도 식물 전체가 마른다면 응애 같은 해충을 찾아보세요. | Dry air: crisp tips; away from heat; humidifier; misting little; else mites. |
+| too_little_light | 빛 부족 / 빛이 충분하지 않아 식물이 웃자라고 성장이 느려졌습니다. / 새순과 오래된 잎을 비교해 보세요. 잎 사이 간격이 길고 새 잎이 작고 연하다면 빛이 부족한 것입니다. / 더 밝은 곳, 가능하면 간접광이 드는 창가로 옮깁니다. ; 고르게 자라도록 1~2주마다 화분을 돌려 줍니다. ; 봄에 길고 잎이 없는 줄기를 잘라 더 풍성하게 자라도록 합니다. / 방의 빛에 맞는 식물을 고르거나 식물 생장등을 추가하세요. / 밝은 곳에서도 계속 나빠진다면 물주기와 뿌리를 확인하세요. | Low light: stretch; brighter; turn; prune spring; grow light. |
+| too_much_light | 직사광선 과다(볕에 탐) / 강한 햇빛이 잎 조직을 태워 옅거나 갈색인 부분을 남깁니다. / 피해는 창 쪽 면에 생기며 말라 있거나 색이 바랬습니다. / 식물을 창에서 떼어 놓거나 얇은 커튼으로 빛을 걸러 줍니다. ; 건강한 잎은 자르지 마세요. 심하게 탄 잎만 제거합니다. ; 햇빛을 더 주려면 조금씩 늘립니다. / 1~2주에 걸쳐 빛을 점차 늘립니다. / 새 잎도 탄다면 그 자리가 너무 강하니 식물을 옮기세요. | Sunburn: window side; curtain; remove badly burnt; 1–2 weeks. |
+| light_change | 갑작스러운 빛 변화 / 아주 다른 곳으로 옮기면 적응하는 동안 잎이 떨어지거나 노래질 수 있습니다. / 최근 다른 방, 창, 또는 계절에 따른 빛의 변화가 있었나요? / 새 자리에 그대로 두고 몇 주 동안 다시 옮기지 마세요. ; 물주기는 꾸준히 유지합니다. ; 적응하는 동안 어느 정도 잎이 떨어질 수 있습니다. / 가능하면 식물을 조금씩 옮기세요. / 4~6주가 지나도 나빠지면 다른 원인을 확인하세요. | Light change: moved; leave weeks; 4–6 weeks then other causes. |
+| cold_draft | 추위나 외풍으로 인한 손상 / 찬 공기로 잎 세포가 무너져 젖은 듯한 어두운 부분이 생깁니다. / 식물이 차가운 유리에 붙어 있거나 문 근처, 외풍이 드는 곳에 있는지 확인하세요. / 차가운 유리와 외풍에서 멀리 옮깁니다. ; 서늘한 곳을 좋아하는 식물이 아니라면 약 12~15°C 이상으로 유지합니다. ; 많이 상한 잎을 잘라냅니다. / 열대 식물은 따뜻하게 두고 추운 날씨에는 열린 창에서 멀리 둡니다. / 줄기가 물러지거나 검게 변하면 줄기 썩음으로 보고 대처하세요. | Cold: wet dark patches; above 12–15 °C; soft/black: stem rot. |
+| heat_stress | 열 스트레스 / 높은 온도는 식물을 마르게 하고 시듦과 타는 증상을 일으킵니다. / 식물이 난방기, 라디에이터, 매우 뜨거운 창턱 가까이에 있는지 확인하세요. / 더 시원하고 그늘진 곳으로 옮깁니다. ; 흙을 확인하고 말랐다면 물을 줍니다. ; 뜨거운 바람이 나오는 곳에서 멀리 둡니다. / 매우 더운 자리를 피하고 여름에는 식물을 창에서 조금 떨어뜨립니다. / 옮긴 뒤에도 잎이 바삭하면 해충과 뿌리를 확인하세요. | Heat: heater; shade; water if dry. |
+| nitrogen_deficiency | 질소 부족 / 식물에 질소가 모자라 새순으로 영양을 보내느라 오래된 잎이 옅어집니다. / 오래된 잎이 고르게 노래지고 성장이 느리며 마지막 비료 이후 오랜 시간이 지났는지 보세요. / 균형 잡힌 실내식물용 비료를 표시된 양의 절반으로 줍니다. ; 비료는 성장기, 보통 봄과 여름에만 줍니다. ; 마른 식물이나 스트레스를 받은 식물에는 주지 마세요. 먼저 물을 줍니다. / 성장기에는 정기적으로 약하게 비료를 줍니다. / 몇 번 비료를 준 뒤에도 노란색이 계속되면 뿌리, 빛, 물주기를 확인하세요. | Nitrogen: even yellow old leaves; half dose; growth; water first. |
+| magnesium_deficiency | 마그네슘 부족 / 오래된 잎의 잎맥 사이가 노래지고 잎맥은 초록색으로 남습니다. / 오래된 잎에서 초록 잎맥과 그 사이의 노란색을 찾아보세요. / 미량 원소가 든 균형 잡힌 비료를 절반 농도로 줍니다. ; 물주기와 배수가 정상인지 확인하세요. 상태가 나쁜 뿌리는 영양분을 흡수하지 못합니다. ; 마그네슘 문제라고 확신하지 않는 한 엡섬 소금은 넣지 마세요. / 성장기에는 종합 비료를 사용합니다. / 많은 잎으로 빠르게 퍼지면 뿌리와 물주기를 확인하세요. | Magnesium: green veins; half dose micro; no Epsom unless sure. |
+| iron_deficiency | 철분 부족 / 식물이 철분을 이용하지 못해 새 잎의 잎맥 사이가 노래집니다. / 새 잎에서 초록 잎맥과 노란 조직을 찾아보세요. / 표시된 양대로 킬레이트 철이 든 비료를 사용합니다. ; 흙이 물에 잠기지 않았는지 확인하세요. 젖은 뿌리는 철분 흡수를 막습니다. ; 수돗물이 매우 센물이면 더 부드러운 물을 사용합니다. / 물을 너무 많이 주는 것과 아주 센물을 피합니다. / 물주기와 비료를 바로잡은 뒤에도 새 잎이 노랗다면 뿌리를 확인하세요. | Iron: new leaves; chelated label dose; softer water. |
+| fertiliser_burn | 비료로 인한 타들어감 / 비료가 너무 많으면 염분이 남아 뿌리와 잎 가장자리를 태웁니다. / 비료를 준 직후 흙의 하얀 염분 막과 갈색으로 바삭한 가장자리를 찾아보세요. / 화분을 많은 물로 완전히 빠지게 하며 서너 번 씻어 냅니다. ; 최소 두 달 동안 비료를 주지 않습니다. ; 표면의 염분 막을 걷어 내고, 두꺼우면 그 층을 새 흙으로 바꿉니다. / 절반 농도로, 성장기에만, 촉촉한 흙에 줍니다. / 씻어 낸 뒤에도 뿌리가 어둡고 물러 보이면 뿌리 손상을 확인하세요. | Fertiliser burn: flush 3–4; stop 2 months; half dose moist. |
+| rootbound | 뿌리가 꽉 찬 화분 / 뿌리가 화분을 가득 채워 충분한 물과 영양분을 흡수하지 못합니다. / 식물을 화분에서 꺼냅니다. 바깥쪽을 감싸 도는 빽빽한 뿌리 덩어리가 있다면 뿌리가 꽉 찬 것입니다. / 한 치수 큰 화분(2~5cm 더 넓은)에 새 배양토로 다시 심습니다. ; 분갈이 전에 바깥쪽 뿌리를 조심스럽게 풀어 줍니다. ; 이후 물을 충분히 주고 일주일 동안 강한 햇빛을 피합니다. / 성장에 따라 1~2년마다 봄에 분갈이합니다. / 분갈이 후 식물 상태가 나빠지면 뿌리 썩음을 확인하세요. | Root-bound: 2–5 cm wider; loosen; no strong sun a week; 1–2 years. |
+| compacted_soil | 다져진 흙 / 오래되거나 무거운 흙은 다져져서 물이 고이거나 뿌리를 지나치고 빠져나갑니다. / 물을 주고 지켜보세요. 물이 위에 고이거나 아래로 한꺼번에 빠져나가면 흙이 다져진 것입니다. / 윗부분 흙을 젓가락으로 조심스럽게 풀어 줍니다. ; 펄라이트나 바크를 섞은 새롭고 공기가 잘 통하는 흙에 다시 심습니다. ; 물이 스며들도록 천천히 여러 번에 나누어 줍니다. / 1~2년마다 배양토를 갈아 줍니다. / 분갈이 후에도 계속 시들면 뿌리를 확인하세요. | Compacted: chopstick; perlite/bark; stages; 1–2 years. |
+| poor_drainage | 배수 불량 / 물이 화분에서 빠져나가지 못해 뿌리가 물에 잠겨 있습니다. / 화분에 배수 구멍이 있고 받침이 비어 있는지 확인하세요. / 구멍이 있는 화분으로 옮기거나, 재배 포트를 장식 화분 안에 넣어 둡니다. ; 배수가 좋은 흙을 사용합니다. ; 물을 준 뒤 받침의 물을 비웁니다. / 항상 배수 구멍이 있는 화분을 사용합니다. / 흙에서 냄새가 나거나 밑동이 물러지면 뿌리 썩음을 확인하세요. | Poor drainage: holes; grow pot inside decorative; smell: rot. |
+| mineral_crust | 흙 위의 미네랄 막 / 물과 비료의 염분이 하얀색이나 회색 막으로 쌓입니다. / 흙이나 화분 가장자리에 딱딱한 하얀색 또는 회색 막이 있는지 찾아보세요. / 막을 긁어내고 위쪽 2cm의 흙을 바꿉니다. ; 맑은 물이 나올 때까지 화분을 물로 씻어 냅니다. ; 가능하면 더 부드러운 물을 사용합니다. / 가끔 씻어 주고 비료를 너무 많이 주지 마세요. / 잎끝이 계속 갈색으로 변하면 새 배양토로 분갈이하세요. | Crust: scrape 2 cm; flush; repot. |
+| spider_mites | 응애(점박이응애) / 아주 작은 응애가 즙을 빨아 연한 점과 가는 거미줄을 남깁니다. / 잎 아래에 흰 종이를 대고 가볍게 두드려 보세요. 움직이는 작은 점이나 거미줄이 있으면 응애입니다. / 다른 식물과 분리합니다. ; 젖은 천으로 잎의 앞뒤를 닦거나 샤워기로 식물을 씻어 냅니다. ; 순한 비누 용액(물 1리터에 순한 주방세제 몇 방울)을 뿌립니다. 먼저 잎 하나에 시험하고, 몇 주 동안 5~7일마다 반복합니다. ; 응애는 건조한 공기에서 번성하므로 습도를 높입니다. / 잎 뒷면을 정기적으로 확인하고 매우 건조한 공기를 피합니다. / 거미줄이 퍼지거나 잎이 노래져 빠르게 떨어지면 처치를 계속하고 식물을 격리해 두세요. | Spider mites: white paper; isolate; wipe/shower; mild soap drops per litre, 5–7 days; humidity. |
+| mealybugs | 가루깍지벌레 / 흰 솜털로 덮인 작고 부드러운 곤충이 잎 겨드랑이에서 주로 즙을 빨아 먹습니다. / 잎 겨드랑이와 줄기에 하얀 솜 같은 덩어리가 있는지 찾아보세요. / 식물을 격리합니다. ; 소독용 알코올을 적신 면봉으로 벌레를 하나씩 문지릅니다(먼저 잎 하나에 시험). ; 순한 비누 용액으로 식물을 닦고 몇 주 동안 매주 반복합니다. / 새 식물은 다른 식물 옆에 두기 전에 살펴봅니다. / 뿌리까지 번졌다면(흙 속의 하얀 솜털) 분갈이하고 흙도 처치하세요. | Mealybugs: cotton; disinfectant alcohol swab; soap weekly; roots: repot. |
+| scale | 깍지벌레 / 줄기와 잎의 작고 단단한 혹이 즙을 빨아 먹고 끈적한 분비물을 남깁니다. / 손톱으로 긁어낼 수 있는 갈색이나 베이지색 혹이 줄기나 잎맥에 있는지 찾아보세요. / 식물을 격리합니다. ; 소독용 알코올을 적신 면봉으로 긁어내거나 닦아 냅니다. ; 순한 비누 용액으로 식물을 닦고 몇 주 동안 매주 반복합니다. / 구입하거나 분갈이할 때 줄기와 잎 뒷면을 확인합니다. / 식물이 계속 나빠지면 처치를 더 오래 반복하고 격리를 유지하세요. | Scale: nail; alcohol; soap weekly. |
+| fungus_gnats | 뿌리파리 / 작은 검은 파리가 계속 젖어 있는 흙에 알을 낳습니다. / 특히 물을 준 뒤 흙 주변에 작고 검은 파리가 있는지 보세요. / 물주기 사이에 위쪽 3~5cm의 흙이 마르게 합니다. ; 성충을 잡기 위해 노란 끈끈이 트랩을 사용합니다. ; 흙 위에 모래나 자갈을 얇게 덮습니다. / 흙을 계속 젖은 상태로 두지 마세요. / 식물도 시든다면 뿌리 썩음을 확인하세요. | Fungus gnats: dry 3–5 cm; yellow traps; sand/gravel. |
+| thrips | 총채벌레 / 가늘고 작은 곤충이 잎을 긁어 은빛 줄무늬와 뒤틀린 새순을 남깁니다. / 잎을 흰 종이 위에서 가볍게 두드려 보세요. 총채벌레는 움직이는 작고 어두운 조각처럼 보입니다. / 식물을 격리합니다. ; 잎을 닦고 순한 비누 용액을 뿌립니다. ; 몇 주 동안 5~7일마다 반복합니다. / 새 식물과 꽃은 집 안에 들이기 전에 살펴봅니다. / 몇 주 뒤에도 새순이 뒤틀려 있으면 처치를 계속하세요. | Thrips: silver lines; paper; 5–7 days. |
+| aphids | 진딧물 / 부드러운 곤충이 새순에 모여 즙을 빨아 먹습니다. / 부드러운 새순과 봉오리에 작은 초록, 검정, 갈색 무리가 있는지 보세요. / 식물을 물로 씻거나 진딧물을 닦아 냅니다. ; 순한 비누 용액을 뿌립니다. ; 없어질 때까지 며칠마다 반복합니다. / 부드러운 새순을 정기적으로 확인합니다. / 금방 돌아오면 식물을 격리하고 처치를 계속하세요. | Aphids: shoots; rinse; soap; few days. |
+| whiteflies | 가루이(흰파리) / 작은 흰 곤충이 식물을 건드리면 날아오릅니다. / 식물을 살짝 흔들어 보세요. 작은 흰 파리 떼가 날아오르면 가루이입니다. / 식물을 격리합니다. ; 성충에는 노란 끈끈이 트랩을 사용합니다. ; 잎 뒷면을 닦고 5~7일마다 순한 비누 용액을 뿌립니다. / 잎 뒷면을 정기적으로 확인합니다. / 발생이 계속되면 몇 주 동안 처치를 반복하세요. | Whiteflies: shake; traps; undersides 5–7 days. |
+| chewing_pests | 잎을 갉아먹는 해충(애벌레, 민달팽이, 딱정벌레) / 더 큰 해충이 잎에 구멍을 내거나 가장자리를 너덜너덜하게 갉아 먹습니다. / 잎 아래와 흙 속을, 가능하면 저녁에, 애벌레, 민달팽이, 달팽이, 딱정벌레가 있는지 살펴보세요. 끈적한 점액 자국이 단서입니다. / 해충을 손으로 잡아 식물에서 멀리 옮깁니다. ; 근처 식물, 특히 야외에 있거나 최근 들여온 식물을 확인합니다. ; 심하게 상한 잎을 제거합니다. / 밖에 내놓은 식물은 다시 들이기 전에 살펴봅니다. / 보이는 해충을 없앤 뒤에도 피해가 계속되면 해가 진 뒤에 다시 살펴보세요. | Chewing pests: evening; hand; neighbours; after sunset. |
+| powdery_mildew | 흰가루병 / 곰팡이가 잎에 하얀 가루 같은 막을 만듭니다. / 가루는 닦이고 잎의 윗면에 나타납니다. / 식물을 격리합니다. ; 심하게 감염된 잎을 제거합니다. ; 통풍을 개선하고 잎을 마른 상태로 유지합니다. ; 물 1리터에 베이킹소다 1작은술을 뿌립니다(잎 하나에 먼저 시험). 또는 흰가루병용으로 표시된 제품을 사용합니다. / 식물 사이에 공간을 두고 잎을 적시지 않습니다. / 계속 재발하면 더 오래 처치하고 습도를 낮추세요. | Powdery mildew: wipes off; "sprinkle 1 tsp baking soda onto 1 litre of water" (does not say dissolve); or labelled product. |
+| fungal_leaf_spot | 곰팡이성 잎 반점 / 곰팡이가 갈색이나 검은 반점을 만들며, 흔히 더 짙은 고리나 노란 테두리가 생깁니다. / 반점의 가장자리가 뚜렷한지, 노란 테두리가 있는지, 잎이 젖은 뒤에 나타나는지 확인하세요. / 반점이 많은 잎을 제거합니다. ; 잎을 적시지 않고 통풍을 개선합니다. ; 저녁에는 물을 주지 마세요. / 잎이 아니라 흙에 물을 줍니다. / 반점이 새 잎으로 빠르게 번지면 처치를 계속하고 식물을 격리하세요. | Fungal spots: halo; remove; no evening water; water soil. |
+| bacterial_leaf_spot | 세균성 잎 반점 / 노란 테두리가 있는 물에 젖은 듯한 각진 반점은 세균 감염의 신호입니다. / 젖거나 기름져 보이며 잎맥으로 경계가 지어진 반점을 찾아보세요. / 감염된 잎을 제거해 버립니다. 퇴비에 넣지 마세요. ; 잎을 마른 상태로 유지하고 이후 손과 도구를 씻습니다. ; 식물을 격리합니다. / 흙에 물을 주고 물이 튀지 않게 합니다. / 빠르게 퍼지면 다른 식물을 보호하기 위해 폐기를 고려하세요. | Bacterial spots: angular; not compost; wash; consider disposal. |
+| grey_mould | 잿빛곰팡이병(보트리티스) / 습하고 공기가 정체된 곳에서 죽거나 손상된 조직에 회색 솜털 곰팡이가 자랍니다. / 꽃, 죽은 잎, 줄기에 회색 솜털이 있는지 찾아보세요. / 감염된 부분을 제거해 버립니다. ; 통풍을 늘리고 습도를 낮춥니다. ; 죽은 잎과 꽃을 정기적으로 제거합니다. / 죽은 부분을 치우고 식물에 바람이 통하게 합니다. / 건강한 줄기로 번지면 식물을 격리하세요. | Grey mould: fuzz; remove; air; isolate. |
+| rust | 녹병 / 곰팡이가 주황색이나 녹슨 색의 가루 반점을 만들며, 흔히 잎 아래쪽에 생깁니다. / 반점을 가볍게 문질러 보세요. 손가락에 주황색 가루가 묻으면 녹병일 수 있습니다. / 감염된 잎을 제거합니다. ; 잎을 마른 상태로 유지하고 통풍을 개선합니다. ; 식물을 격리합니다. / 흙에 물을 주고 잎을 마르게 유지합니다. / 계속 번지면 처치를 이어 가고 식물을 격리하세요. | Rust: orange powder; remove; dry; isolate. |
+| anthracnose | 탄저병 / 어둡고 움푹 들어간 반점과, 끝과 가장자리에서 시작되는 마른 갈변을 일으키는 곰팡이병입니다. / 테두리가 있는 어둡고 약간 꺼진 반점과 가장자리에서 퍼지는 갈변을 찾아보세요. / 감염된 잎을 제거합니다. ; 잎을 마른 상태로 유지하고 통풍을 개선합니다. ; 식물을 빽빽하게 두지 마세요. / 잎을 적시지 말고 식물 사이에 공간을 둡니다. / 번지면 식물을 격리하세요. | Anthracnose: sunken; remove; don't crowd. |
+| stem_rot | 줄기 썩음 / 밑동이나 줄기가 물러지고 어두워집니다. 흔히 젖고 차가운 환경 때문입니다. / 줄기 밑동을 살짝 눌러 보세요. 물렁하거나 질척하거나 검다면 썩고 있는 것입니다. / 썩은 부분 위의 건강한 초록 조직에서 깨끗한 가위로 자릅니다. ; 가능하면 건강한 꺾꽂이 순을 물이나 새 흙에서 뿌리내리게 합니다. ; 썩은 부분은 버리고 화분은 재사용 전에 깨끗이 씻습니다. / 물을 너무 많이 주지 말고 차갑고 습한 환경을 피합니다. / 썩음이 주 줄기에 닿으면 식물이 살지 못할 수 있습니다. 꺾꽂이 순을 살려 두세요. | Stem rot: cut above; root cuttings; may not survive. |
+| sooty_mould | 그을음병 / 즙을 빠는 곤충이 남긴 끈적한 감로 위에 검은 막이 자랍니다. / 잎을 젖은 천으로 닦아 보세요. 검은 막이 닦이고 잎이 끈적하다면 그을음병입니다. / 검은 막을 젖은 천으로 닦아 냅니다. ; 감로를 만든 해충, 예를 들어 진딧물, 깍지벌레, 가루깍지벌레를 찾아 처치합니다. ; 잎을 깨끗하게 유지합니다. / 먼저 해충을 처치하세요. 곰팡이는 해충을 따라옵니다. / 막이 다시 생기면 해충이 아직 남아 있는 것입니다. | Sooty mould: wipes; treat pests first. |
+| old_leaf_drop | 오래된 잎의 자연스러운 낙엽 / 식물은 시간이 지나면 가장 오래된 잎을 떨굽니다. / 아래쪽의 한두 장뿐이고 나머지 식물은 건강해 보이나요? / 아무 조치도 필요 없습니다. 떨어진 잎을 치워 깔끔하게 유지합니다. ; 평소 관리를 계속합니다. / 예방할 것은 없습니다. 성장의 일부입니다. / 한꺼번에 많은 잎이 떨어지면 물주기와 빛을 확인하세요. | Old leaf drop: one or two; nothing; many: water, light. |
+| dormancy | 겨울 휴면 / 낮이 짧고 서늘하면 많은 식물이 성장을 늦추거나 멈춥니다. / 겨울이고, 그 외에는 식물이 건강한가요? / 물을 덜 자주 주고 비료를 멈춥니다. ; 식물을 가장 밝은 곳에 둡니다. ; 봄에 평소 관리를 다시 시작합니다. / 서늘한 계절에는 물과 비료를 줄입니다. / 잎이 노래지거나 물러지면 과습을 확인하세요. | Winter rest: water less, no feed; spring. |
+| repot_shock | 분갈이 몸살 / 건드린 뿌리가 회복하는 데 몇 주가 걸려 잎이 처지거나 떨어질 수 있습니다. / 지난 한 달 안에 식물을 분갈이했나요? / 흙을 약간 촉촉하게, 젖지 않게 유지합니다. ; 2주 동안 직사광선을 피합니다. ; 약 한 달 동안 비료를 주지 않습니다. / 뿌리를 조심스럽게 다루고 성장기에 분갈이합니다. / 6주 뒤에도 계속 나빠지면 뿌리 썩음을 확인하세요. | Repot shock: slightly moist; no sun 2 weeks; no feed a month; 6 weeks: rot. |
+| settling_in | 구입 후 적응 / 새 집은 빛, 습도, 온도가 다르므로 식물이 몇 장의 잎을 떨구거나 노래지는 일이 흔합니다. / 최근 몇 주 안에 식물을 구입했거나 옮겼나요? / 적절한 빛이 드는 안정된 곳에 두고 그대로 둡니다. ; 흙이 마른 경우에만 물을 줍니다. ; 몇 주 동안 분갈이나 비료는 피합니다. / 새 식물에는 안정된 자리와 적응할 몇 주를 줍니다. / 한 달이 지나도 나빠지면 해충과 물주기를 확인하세요. | Settling in: stable spot; water when dry; past a month: pests. |
+| flower_fade | 꽃이 자연스럽게 시듦 / 꽃은 끝나면 시들고 갈색이 되는데, 자연스러운 일입니다. / 식물이 최근 꽃을 다 피웠나요? / 시든 꽃과 꽃대를 제거합니다. ; 평소 관리를 계속합니다. ; 일부 식물은 꽃이 진 뒤 잠시 쉽니다. / 예방할 것은 없습니다. / 잎도 노래지거나 떨어지면 물주기와 빛을 확인하세요. | Flower fade: remove spent; usual care; rest. |
+
+## Plant names (86 of 107, read against the Latin name, none flagged)
+
+아디안텀 = Adiantum, 아글라오네마 = Aglaonema commutatum, 알로카시아 아마조니카 = Alocasia amazonica, 알로카시아 제브리나 = Alocasia zebrina, 알로에 베라 = Aloe vera, 안스리움 = Anthurium andraeanum, 엽란 = Aspidistra elatior, 아스플레니움 = Asplenium nidus, 베고니아 마쿨라타 = Begonia maculata, 렉스 베고니아 = Begonia rex, 칼라디움 = Caladium bicolor, 칼라데아 란시폴리아 = Calathea lancifolia, 칼라데아 마코야나 = Calathea makoyana, 칼라데아 오르비폴리아 = Calathea orbifolia, 테이블야자 = Chamaedorea elegans, 접란 = Chlorophytum comosum, 시서스 = Cissus rhombifolia, 군자란 = Clivia miniata, 크로톤 = Codiaeum variegatum, 콜레우스 = Coleus scutellarioides, 토란 = Colocasia esculenta, 염좌 = Crassula ovata, 시클라멘 = Cyclamen persicum, 레몬그라스 = Cymbopogon citratus, 디펜바키아 = Dieffenbachia seguine, 행운목 = Dracaena fragrans, 드라세나 마지나타 = Dracaena marginata, 산세베리아 = Dracaena trifasciata, 아레카야자 = Dypsis lutescens, 에케베리아 = Echeveria elegans, 포토스 = Epipremnum aureum, 꽃기린 = Euphorbia milii, 유포르비아 트리고나 = Euphorbia trigona, 팔손이 = Fatsia japonica, 벤자민 고무나무 = Ficus benjamina, 인도고무나무 = Ficus elastica, 떡갈잎 고무나무 = Ficus lyrata, 피토니아 = Fittonia albivenis, 치자나무 = Gardenia jasminoides, 가스테리아 = Gasteria, 하월시아 = Haworthia fasciata, 아이비 = Hedera helix, 히비스커스 = Hibiscus rosa-sinensis, 켄차야자 = Howea forsteriana, 호야 = Hoya carnosa, 수국 = Hydrangea macrophylla, 히포에스테스 = Hypoestes phyllostachya, 임파첸스 = Impatiens walleriana, 칼랑코에 = Kalanchoe blossfeldiana, 라벤더 = Lavandula angustifolia, 리톱스 = Lithops, 마밀라리아 = Mammillaria, 마란타 = Maranta leuconeura, 스피어민트 = Mentha spicata, 몬스테라 아단소니 = Monstera adansonii, 몬스테라 = Monstera deliciosa, 보스턴고사리 = Nephrolepis exaltata, 바질 = Ocimum basilicum, 오레가노 = Origanum vulgare, 옥살리스 트리앙굴라리스 = Oxalis triangularis, 파키라 = Pachira aquatica, 제라늄 = Pelargonium, 수박페페 = Peperomia argyreia, 페페로미아 = Peperomia obtusifolia, 파슬리 = Petroselinum crispum, 호접란 = Phalaenopsis, 셀로움 = Philodendron bipinnatifidum, 피닉스야자 = Phoenix roebelenii, 필레아 = Pilea peperomioides, 박쥐란 = Platycerium bifurcatum, 관음죽 = Rhapis excelsa, 리프살리스 = Rhipsalis, 로즈마리 = Rosmarinus officinalis, 아프리칸 바이올렛 = Saintpaulia ionantha, 세이지 = Salvia officinalis, 쉐플레라 = Schefflera actinophylla, 홍콩야자 = Schefflera arboricola, 게발선인장 = Schlumbergera truncata, 그린 네클리스 = Senecio rowleyanus, 스파티필룸 = Spathiphyllum wallisii, 극락조화 = Strelitzia reginae, 스트렙토카르푸스 = Streptocarpus, 싱고니움 = Syngonium podophyllum, 타임 = Thymus vulgaris, 유카 = Yucca elephantipes, 금전수 = Zamioculcas zamiifolia
