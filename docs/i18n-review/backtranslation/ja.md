@@ -521,3 +521,119 @@ Interface strings: 514. Flagged: 4.
 | 511 | storageCleared | Cleared {size} | {size}を削除しました | Deleted {size} | OK |
 | 512 | privacyChoices | Privacy choices | プライバシー設定 | Privacy settings | OK |
 | 513 | rateGrowLog | Rate GrowLog | GrowLogを評価する | Rate GrowLog | OK |
+
+## Symptom Checker labels (59, all OK)
+
+| English | Japanese |
+|---|---|
+| Leaves | 葉 |
+| Stems | 茎 |
+| Roots or soil | 根または土 |
+| Whole plant | 植物全体 |
+| Flowers | 花 |
+| Yellowing leaves | 葉が黄色くなる |
+| Brown tips or edges | 先端や縁が茶色い |
+| Brown spots | 茶色い斑点 |
+| Black spots | 黒い斑点 |
+| Wilting or drooping | しおれる・垂れ下がる |
+| White powdery coating | 白い粉状のもの |
+| White cotton-like fluff | 白い綿のような塊 |
+| Sticky residue | ベタベタする |
+| Black film that wipes off | 拭き取れる黒い膜 |
+| Fine webbing | 細かいクモの巣状の糸 |
+| Visible insects | 虫が見える |
+| Tiny flies | 小さなハエ |
+| Holes or chewed leaves | 穴や食べられた跡 |
+| Long, stretched growth | ひょろ長く伸びる |
+| Curling or distorted leaves | 葉が巻く・変形する |
+| Mushy or soft base | 根元が柔らかくぶよぶよ |
+| No new growth | 新しい成長がない |
+| Pale or bleached patches | 色が抜けた薄い部分 |
+| Small or pale new leaves | 新しい葉が小さい・色が薄い |
+| Leaves dropping | 葉が落ちる |
+| Blister-like bumps under leaves | 葉の裏の水ぶくれのような膨らみ |
+| Hard brown bumps on stems or leaves | 茎や葉の硬い茶色いこぶ |
+| Tiny pale dots on leaves | 葉に小さな白っぽい点 |
+| White or grey crust on soil or pot | 土や鉢に白や灰色の塩類の皮膜 |
+| Grey fuzzy mould | 灰色のふわふわしたカビ |
+| Orange or rusty powdery spots | オレンジや赤茶色の粉状の斑点 |
+| Older leaves first | 古い葉から |
+| New leaves first | 新しい葉から |
+| Along the edges | 縁に沿って |
+| Between green veins | 緑の葉脈の間 |
+| Patchy, in spots | まだらに点在 |
+| Even across the plant | 全体にまんべんなく |
+| Soil stays wet for days | 土が何日も湿ったまま |
+| Soil is bone dry for long periods | 土が長期間カラカラに乾く |
+| Watering is irregular | 水やりが不規則 |
+| Pot has no drainage hole | 鉢に排水穴がない |
+| Soil is hard or water runs straight through | 土が固い、または水がそのまま抜ける |
+| Roots circle the pot or poke out the holes | 根が鉢の中でぐるぐる巻き、または穴から出ている |
+| Low light spot | 光の少ない場所 |
+| Strong direct sun | 強い直射日光 |
+| Near a heater or very hot spot | 暖房の近くや非常に暑い場所 |
+| Cold window or draft | 冷たい窓際やすきま風 |
+| Very dry air | 空気が非常に乾燥 |
+| Humid with little air movement | 湿度が高く空気が動かない |
+| Hard or chlorinated tap water | 硬水または塩素の強い水道水 |
+| Not fed for six months or more | 半年以上肥料を与えていない |
+| Fed heavily or often | 肥料を多く、または頻繁に与えた |
+| Moved to a new spot recently | 最近置き場所を変えた |
+| Repotted recently | 最近植え替えた |
+| Bought recently | 最近購入した |
+| Winter or cool season | 冬または涼しい季節 |
+| Plant just finished flowering | 花が終わったところ |
+| A nearby plant has pests | 近くの植物に害虫がいる |
+| Otherwise growing well | それ以外は順調に育っている |
+
+## Symptom Checker problems (41; 1 flagged, quantities match)
+
+- powdery_mildew, step 4: UNCLEAR. "水1リットルに重曹小さじ1を吹きかけます" reads as spraying the soda onto the water. Proposed: "水1リットルに重曹小さじ1を溶かしてスプレーします".
+
+| Problem | Japanese (all fields) | Back-translation (condensed) |
+|---|---|---|
+| overwatering | 水のやりすぎ / 土が湿ったままで、根が十分に空気を得られません。 / 指を土に3〜5cm差し込みます。まだ湿っていれば水やりを待ちます。 / 上の数センチが乾くまで水やりをやめます。 ; 鉢から水が抜けることを確認し、受け皿の水を捨てます。 ; 土が全体にびしょ濡れなら、明るく風通しのよい場所に移して乾きを早めます。 / 土の表面が乾いてから水を与え、排水穴のある鉢を使います。 / 根元が柔らかくなったりにおったりしたら、根腐れとして扱ってください。 | Overwatering: wet soil; finger 3–5 cm; wait till top dry; empty saucer; bright airy; holed pot; soft/smelly: root rot. |
+| underwatering | 水不足 / 植物が必要な量の水を得られていません。 / 鉢を持ち上げてみます。軽くて土の奥まで乾いていれば水が足りません。 / 鉢底から水が出るまでゆっくり与え、受け皿の水を捨てます。 ; 土が鉢の縁から縮んで離れていたら、鉢ごと20〜30分、下から水に浸します。 ; 数日後にもう一度確認し、決まったリズムを作ります。 / 土を定期的に確認し、少しずつではなくたっぷり水を与えます。 / 数週間規則的に水を与えても葉が乾いたままなら、根が傷んでいる可能性があります。 | Underwatering: light pot; water till out; bottom soak 20–30 min; water plenty; dry after weeks: roots. |
+| inconsistent_watering | 水やりのムラ / 湿りすぎと乾きすぎの繰り返しが根にストレスを与えます。 / 思い出してください。土がびしょ濡れからカラカラへ、何度も変わっていませんか？ / 簡単なルールを決めます。毎週同じ日に土を確認します。 ; そのたびにたっぷり与え、次の水やりの前に表面を乾かします。 ; リズムが安定したら、傷んだ葉を切り取ります。 / カレンダーだけでなく、土の状態で判断します。 / 安定した水やりでも新しい葉が傷むなら、光と根を確認してください。 | Irregular: swings; same weekday; water well; trim; soil not calendar. |
+| root_rot | 根腐れ / 根が濡れたままになって死に、柔らかくなるため、植物が水を吸えません。 / 植物を鉢から抜きます。健康な根は硬くて淡い色です。腐った根は茶色か黒で、ぐずぐずして酸っぱいにおいがします。 / 植物を抜き、柔らかく黒ずんだ根をすべて清潔なはさみで切ります。 ; 新しい水はけのよい土を入れた、穴のある清潔な鉢に植え替えます。 ; その後は水を控えめにし、明るい間接光に置きます。 / 水はけのよい土を使い、鉢を水に浸けたままにしないでください。 / 根の半分以上を失った、または茎の根元がぶよぶよの場合、回復しないことがあります。可能なら健康な茎から挿し木を取りましょう。 | Root rot: unpot; brown/black sour; cut; draining mix; bright indirect; over half gone: may not recover. |
+| edema | 浮腫（水ぶくれ） / 根が葉の放出量より多く水を吸い、細胞が膨らんで小さなこぶになります。 / 葉の裏に水ぶくれのような小さな膨らみがないか見ます。茶色くコルク状になることもあります。 / 水やりの回数を減らし、水やりの間に土をもう少し乾かします。 ; 光と風通しをもっと与えます。 ; 完全に傷んだ葉以外は取らないでください。できたこぶは治りません。 / 空気が涼しく湿っているときの水やりを避け、よく光の当たる場所に置きます。 / こぶに加えて茎や葉が柔らかい場合は、根腐れがないか根を確認してください。 | Edema: bumps; water less; light, air; soft too: roots. |
+| tap_water_burn | 水道水のミネラルや塩素による焼け / 水道水の塩類や塩素が蓄積して葉先を焼きます。 / 土や鉢の縁の白い塩類の付着と、茶色く乾いた葉先を探します。 / 水道水は一晩汲み置きするか、雨水や浄水を使います。 ; 数か月に一度、たっぷりの水で土を洗い流して塩類を出します。 ; お好みで茶色い先を清潔なはさみで切ります。緑には戻りません。 / できるだけ軟水を使い、ときどき鉢を洗い流します。 / 被害が広がり続けるなら、湿度と肥料も確認してください。 | Mineral/chlorine: white deposit; stand overnight; flush; trim; else humidity, feed. |
+| low_humidity | 湿度不足 / 乾燥した空気は、植物が補うより速く葉の縁から水分を奪います。 / 複数の葉の先が茶色くカサカサで、特に暖房のある冬なら乾燥した空気のサインです。 / 暖房器具、送風口、すきま風から離します。 ; 植物をまとめて置くか、加湿器を使います。 ; 水やりは安定させます。霧吹きはほとんど効果がなく、斑点の原因になることもあります。 / 湿度を好む植物は、ラジエーターやエアコンから離して置きます。 / 規則的なお世話でも全体が枯れてくるなら、ハダニなどの害虫を探してください。 | Dry air: crisp tips; away from heat; humidifier; misting little; else mites. |
+| too_little_light | 光不足 / 光が足りず、植物が伸びて成長が鈍っています。 / 新しい成長と古い成長を比べます。葉の間隔が大きく開き、新しい葉が小さく淡い色なら光不足です。 / 明るい場所、できれば間接光の入る窓辺に移します。 ; 均一に育つよう、1〜2週間ごとに鉢を回します。 ; 春に、長く葉のない茎を切り戻すとよりこんもり育ちます。 / 部屋の明るさに合う植物を選ぶか、植物育成ライトを使います。 / 明るい場所でも悪化し続けるなら、水やりと根を確認してください。 | Low light: stretch; brighter; turn; prune spring; grow light. |
+| too_much_light | 直射日光の当たりすぎ（葉焼け） / 強い日光が葉の組織を焼き、色の薄い部分や茶色い部分を残します。 / 被害は窓側に出て、乾いているか色が抜けています。 / 窓から離すか、薄手のカーテンで光をやわらげます。 ; 健康な葉は切らず、ひどく焼けた葉だけを取ります。 ; 日当たりを増やす場合は少しずつ慣らします。 / 1〜2週間かけて、徐々に光を増やします。 / 新しい葉も焼けるなら、その場所は強すぎるので植物を移してください。 | Sunburn: window side; curtain; remove badly burnt; 1–2 weeks. |
+| light_change | 光環境の急な変化 / まったく違う場所に移すと、慣れるまで葉を落としたり黄色くなったりします。 / 最近、別の部屋や窓、または季節による光の変化はありませんでしたか？ / 新しい場所に置いたまま、数週間は動かさないでください。 ; 水やりは安定して続けます。 ; 慣れる間に多少葉が落ちることを見込みます。 / できるだけ少しずつ場所を変えます。 / 4〜6週間たっても悪化が続くなら、ほかの原因を確認してください。 | Light change: moved; leave weeks; after 4–6 weeks other causes. |
+| cold_draft | 寒さ・すきま風による傷み / 冷たい空気で葉の細胞が崩れ、濡れたような暗い斑点ができます。 / 冷たいガラスに接していないか、ドアの近くやすきま風の当たる場所でないか確認します。 / 冷たい窓やすきま風から離します。 ; 冷涼を好む植物でない限り、約12〜15℃以上に保ちます。 ; ひどく傷んだ葉を切り取ります。 / 熱帯の植物は暖かく保ち、寒い時期は開いた窓から離します。 / 茎が柔らかくなったり黒くなったりしたら、茎腐れとして扱ってください。 | Cold: wet dark patches; above 12–15 °C; soft/black: stem rot. |
+| heat_stress | 高温ストレス / 高温で植物が乾き、しおれや焼けが起こります。 / ヒーター、ラジエーター、非常に熱くなる窓辺の近くにないか確認します。 / 涼しい日陰に移します。 ; 土を確認し、乾いていれば水を与えます。 ; 温風の出口から離します。 / 非常に暑い場所を避け、夏は窓から少し離します。 / 移動後も葉がカサカサのままなら、害虫と根を確認してください。 | Heat: heater; shade; water if dry. |
+| nitrogen_deficiency | 窒素不足 / 窒素が足りず、植物が新しい成長へ養分を回すため、古い葉が淡くなります。 / 古い葉が全体に均一に黄色くなり、成長が遅く、最後の施肥から長い時間がたっていないか見ます。 / バランスのよい観葉植物用肥料を、表示の半量で与えます。 ; 肥料は成長期、通常は春と夏だけ与えます。 ; 乾いた植物やストレスのある植物には与えません。先に水を与えます。 / 成長期は定期的に、控えめな量で与えます。 / 数回の施肥後も黄変が続くなら、根、光、水やりを確認してください。 | Nitrogen: even yellow old leaves; half dose; growth season; water first. |
+| magnesium_deficiency | マグネシウム不足 / 古い葉の葉脈の間が黄色くなり、葉脈は緑のままです。 / 古い葉で、緑の葉脈とその間の黄色を探します。 / 微量要素入りのバランスのよい肥料を半量で与えます。 ; 水やりと排水が正常か確認します。状態の悪い根は養分を吸えません。 ; マグネシウム不足と確信できない限り、エプソムソルトは加えないでください。 / 成長期には総合肥料を使います。 / 多くの葉へ急速に広がるなら、根と水やりを確認してください。 | Magnesium: green veins; half dose micro; no Epsom unless sure. |
+| iron_deficiency | 鉄分不足 / 植物が鉄分を利用できず、新しい葉の葉脈の間が黄色くなります。 / 新しい葉で、緑の葉脈と黄色い組織を探します。 / 表示どおりの量のキレート鉄入り肥料を使います。 ; 土が水浸しでないか確認します。濡れた根は鉄の吸収を妨げます。 ; 水道水がとても硬いなら、より軟らかい水を使います。 / 水のやりすぎと非常に硬い水を避けます。 / 水やりと施肥を直しても新しい葉が黄色いままなら、根を確認してください。 | Iron: new leaves; chelated label dose; softer water. |
+| fertiliser_burn | 肥料焼け / 肥料が多すぎると塩類が残り、根や葉の縁を焼きます。 / 施肥の直後に、土の白い塩類の付着と茶色くカサカサの縁がないか見ます。 / たっぷりの水で鉢を3〜4回、完全に排水させながら洗い流します。 ; 少なくとも2か月は施肥をやめます。 ; 表面の塩類の層を除き、厚い場合はその層を新しい土に替えます。 / 半量で、成長期だけ、湿った土に与えます。 / 洗い流した後も根が暗く柔らかいなら、根の傷みを確認してください。 | Fertiliser burn: flush 3–4; stop 2 months; half dose moist. |
+| rootbound | 根詰まり / 根が鉢いっぱいに広がり、十分な水や養分を吸えません。 / 植物を鉢から抜きます。外側をぐるぐる回る根の密なマットがあれば根詰まりです。 / ひと回り大きい鉢（2〜5cm幅広）に新しい用土で植え替えます。 ; 植え替え前に外側の根を優しくほぐします。 ; その後たっぷり水を与え、1週間は強い日差しを避けます。 / 成長に応じて、1〜2年ごとに春に植え替えます。 / 植え替え後に状態が悪くなったら、根腐れを確認してください。 | Root-bound: 2–5 cm wider; loosen; no strong sun a week; 1–2 years. |
+| compacted_soil | 土の締まり / 古い土や重い土は締まり、水がたまったり根を素通りしたりします。 / 水を与えて観察します。水が上にたまる、または下から一気に出るなら土が固まっています。 / 表面の土を竹串などで優しくほぐします。 ; パーライトやバークを混ぜた新しい通気のよい土に植え替えます。 ; 水が染み込むよう、ゆっくり数回に分けて与えます。 / 1〜2年ごとに用土を新しくします。 / 植え替え後もしおれ続けるなら、根を確認してください。 | Compacted: skewer; perlite/bark; stages; 1–2 years. |
+| poor_drainage | 排水不良 / 水が鉢から出られず、根が水に浸かったままになります。 / 鉢に排水穴があり、受け皿が空か確認します。 / 穴のある鉢に替えるか、栽培ポットのままカバーポットに入れます。 ; 水はけのよい用土を使います。 ; 水やり後は受け皿の水を捨てます。 / 必ず排水穴のある鉢を使います。 / 土が臭う、または根元が柔らかいなら、根腐れを確認してください。 | Poor drainage: holes; grow pot in cover; smell: rot. |
+| mineral_crust | 土のミネラルの皮膜 / 水や肥料の塩類が白や灰色の皮膜として蓄積します。 / 土や鉢の縁に硬い白や灰色の皮膜がないか探します。 / 皮膜を削り取り、上の2cmの土を入れ替えます。 ; 澄んだ水が出るまで鉢を洗い流します。 ; できれば軟らかい水を使います。 / ときどき洗い流し、肥料のやりすぎを避けます。 / 葉先の褐変が続くなら、新しい用土に植え替えてください。 | Crust: scrape 2 cm; flush; repot. |
+| spider_mites | ハダニ / 小さなダニが汁を吸い、淡い点と細かい糸を残します。 / 葉の下に白い紙を当てて軽くたたきます。動く小さな点や糸があればハダニです。 / ほかの植物から隔離します。 ; 湿らせた布で葉の表と裏を拭くか、シャワーで洗い流します。 ; 薄めた中性洗剤（水1リットルに数滴）を吹きかけます。先に1枚の葉で試し、数週間、5〜7日ごとに繰り返します。 ; ダニは乾燥を好むので、湿度を上げます。 / 葉の裏を定期的に確認し、非常に乾燥した空気を避けます。 / 糸が広がる、または葉が黄変して急速に落ちるなら、処置を続け、隔離を保ちます。 | Spider mites: white paper; isolate; wipe/shower; neutral detergent drops per litre, 5–7 days; humidity. |
+| mealybugs | コナカイガラムシ / 白い綿毛に覆われた小さく柔らかい虫が、主に葉の付け根で汁を吸います。 / 葉の付け根や茎に、白い綿のような塊がないか探します。 / 植物を隔離します。 ; 消毒用アルコールを含ませた綿棒で一匹ずつ触れます（先に1枚の葉で試します）。 ; 薄めた中性洗剤で全体を拭き、数週間毎週繰り返します。 / 新しい植物は、ほかの植物の近くに置く前に点検します。 / 根まで広がった（土の中に白い綿毛）なら、植え替えて土も処置します。 | Mealybugs: cotton; disinfectant alcohol swab; soap weekly; roots: repot. |
+| scale | カイガラムシ / 茎や葉の小さく硬いこぶが汁を吸い、ベタベタした分泌物を残します。 / 茎や葉脈に、爪でこそげ取れる茶色またはベージュのこぶがないか探します。 / 植物を隔離します。 ; 消毒用アルコールを含ませた綿棒でこそげ取るか拭き取ります。 ; 薄めた中性洗剤で全体を拭き、数週間毎週繰り返します。 / 購入時や植え替え時に茎と葉の裏を確認します。 / 悪化し続けるなら、処置をより長く繰り返し、隔離を続けてください。 | Scale: nail; alcohol; soap weekly. |
+| fungus_gnats | キノコバエ / 小さな黒っぽいハエが、常に湿った土に卵を産みます。 / 特に水やり後、土の周りに小さな黒いハエがいないか見ます。 / 水やりの間に、上の3〜5cmの土を乾かします。 ; 成虫を捕らえるため、黄色い粘着トラップを使います。 ; 土の上に砂や小石を薄く敷きます。 / 土を常に湿らせたままにしないでください。 / 植物もしおれるなら、根腐れを確認してください。 | Fungus gnats: dry 3–5 cm; yellow traps; sand/gravel. |
+| thrips | アザミウマ（スリップス） / 細く小さな虫が葉をこすり、銀色の筋と変形した新芽を残します。 / 葉を白い紙の上で軽くたたきます。アザミウマは動く小さな暗色の細片に見えます。 / 植物を隔離します。 ; 葉を拭き、薄めた中性洗剤を吹きかけます。 ; 数週間、5〜7日ごとに繰り返します。 / 新しい植物や花は、室内に入れる前に点検します。 / 数週間後も新芽が変形したままなら、処置を続けてください。 | Thrips: silver lines; paper; 5–7 days. |
+| aphids | アブラムシ / 柔らかい虫が新芽に群がり、汁を吸います。 / 柔らかい新芽やつぼみに、小さな緑、黒、茶色の群れがないか見ます。 / 植物を洗い流すか、アブラムシを拭き取ります。 ; 薄めた中性洗剤を吹きかけます。 ; いなくなるまで数日おきに繰り返します。 / 柔らかい新芽を定期的に確認します。 / すぐ戻るなら、植物を隔離して処置を続けてください。 | Aphids: shoots; rinse; soap; few days. |
+| whiteflies | コナジラミ / 小さな白い虫が、植物に触れると舞い上がります。 / 植物を軽く揺らします。小さな白いハエの群れが舞い上がればコナジラミです。 / 植物を隔離します。 ; 成虫には黄色い粘着トラップを使います。 ; 葉の裏を拭き、5〜7日ごとに薄めた中性洗剤を吹きかけます。 / 葉の裏を定期的に確認します。 / 発生が続くなら、数週間処置を繰り返してください。 | Whiteflies: shake; traps; undersides 5–7 days. |
+| chewing_pests | 食害性の害虫（イモムシ、ナメクジ、甲虫） / 大きめの害虫が葉に穴を開けたり、縁をボロボロにしたりします。 / 葉の裏や土の中を、できれば夕方に、イモムシ、ナメクジ、カタツムリ、甲虫がいないか探します。ぬめりの跡も手がかりです。 / 害虫を手で取り除き、植物から遠くへ離します。 ; 近くの植物、特に屋外のものや最近室内に入れたものを確認します。 ; ひどく傷んだ葉を取り除きます。 / 屋外に出した植物は、室内に戻す前に点検します。 / 見える害虫を取っても被害が続くなら、日没後にもう一度確認してください。 | Chewing pests: evening; hand; neighbours; after sunset. |
+| powdery_mildew | うどんこ病 / カビが葉に白い粉状の膜を作ります。 / 粉は拭き取れ、葉の表側に現れます。 / 植物を隔離します。 ; ひどく侵された葉を取り除きます。 ; 風通しをよくし、葉を乾いた状態に保ちます。 ; 水1リットルに重曹小さじ1を吹きかけます（先に1枚の葉で試します）。またはうどんこ病用と表示のある製品を使います。 / 植物の間隔を空け、葉を濡らさないようにします。 / 繰り返し再発するなら、より長く処置し、湿度を下げてください。 | Powdery mildew: wipes off; "spray 1 tsp soda onto 1 litre of water" (does not say dissolve); or labelled product. |
+| fungal_leaf_spot | カビによる葉の斑点 / カビが茶色や黒の斑点を作り、濃い輪や黄色い縁取りがよく見られます。 / 斑点の縁がはっきりしているか、黄色い縁取りがあり、葉が濡れた後に出ているか見ます。 / 斑点の多い葉を取り除きます。 ; 葉を濡らさないようにし、風通しをよくします。 ; 夕方に水やりをしないでください。 / 葉ではなく、土に水を与えます。 / 斑点が新しい葉へ急速に広がるなら、処置を続け、植物を隔離してください。 | Fungal spots: halo; remove; no evening water; water soil. |
+| bacterial_leaf_spot | 細菌による葉の斑点 / 黄色い縁取りのある、水が染みたような角ばった斑点は細菌感染のサインです。 / 濡れたり油っぽく見えたりして、葉脈で区切られた斑点を探します。 / 感染した葉を取り除いて捨てます。堆肥には入れません。 ; 葉を乾いた状態に保ち、その後は手と道具を洗います。 ; 植物を隔離します。 / 土に水を与え、水はねを避けます。 / 急速に広がるなら、ほかの植物を守るため処分を検討してください。 | Bacterial spots: angular; not compost; wash; consider disposal. |
+| grey_mould | 灰色かび病（ボトリチス） / 湿って空気が動かない環境で、枯れたり傷んだりした組織に灰色のふわふわしたカビが生えます。 / 花、枯れ葉、茎に灰色の綿毛状のものがないか探します。 / 侵された部分を取り除いて捨てます。 ; 風通しをよくし、湿度を下げます。 ; 枯れた葉や花を定期的に取り除きます。 / 枯れた部分を片づけ、植物に風を通します。 / 健康な茎に広がるなら、植物を隔離してください。 | Grey mould: fuzz; remove; air; isolate. |
+| rust | さび病 / カビがオレンジや赤茶色の粉状の斑点を作り、葉の裏に多く見られます。 / 斑点を軽くこすります。指にオレンジ色の粉が付けばさび病を疑います。 / 侵された葉を取り除きます。 ; 葉を乾いた状態に保ち、風通しをよくします。 ; 植物を隔離します。 / 土に水を与え、葉を乾いた状態に保ちます。 / 広がり続けるなら、処置を続け、植物を隔離してください。 | Rust: orange powder; remove; dry; isolate. |
+| anthracnose | 炭疽病 / 暗くくぼんだ斑点と、先端や縁から始まる乾いた褐変を起こすカビの病気です。 / 縁のある暗い、やや陥没した斑点と、縁から進む褐変を探します。 / 侵された葉を取り除きます。 ; 葉を乾いた状態に保ち、風通しをよくします。 ; 植物を詰め込まないようにします。 / 葉を濡らさず、植物の間隔を空けます。 / 広がるなら、植物を隔離してください。 | Anthracnose: sunken; remove; don't crowd. |
+| stem_rot | 茎腐れ / 根元や茎が柔らかく黒ずみます。濡れて冷たい環境で起こりがちです。 / 茎の根元を軽く押します。柔らかい、ぶよぶよ、または黒ければ腐っています。 / 腐った部分より上の健康な緑の組織で、清潔なはさみで切ります。 ; 可能なら健康な挿し穂を水または新しい土で発根させます。 ; 腐った部分は捨て、鉢は再利用前に洗います。 / 水のやりすぎと、冷たく湿った環境を避けます。 / 腐りが主茎に達したら、植物は助からないかもしれません。挿し穂を確保してください。 | Stem rot: cut above; root cuttings; may not survive. |
+| sooty_mould | すす病 / 汁を吸う虫が残した甘い分泌物の上に、黒い膜が生えます。 / 葉を湿らせた布で拭きます。黒い膜が取れて葉がベタつくなら、すす病です。 / 黒い膜を湿らせた布で拭き取ります。 ; 分泌物の原因となる虫（アブラムシ、カイガラムシ、コナカイガラムシなど）を探して処置します。 ; 葉を清潔に保ちます。 / まず害虫を処置します。カビは害虫に続いて出ます。 / 膜が再び出るなら、害虫がまだいます。 | Sooty mould: wipes; treat pests first. |
+| old_leaf_drop | 古い葉の自然な落葉 / 植物は時間とともに最も古い葉を落とします。 / 下の1〜2枚だけで、残りの植物は健康そうですか？ / 何もする必要はありません。落ちた葉を取り除いて整えます。 ; いつものお世話を続けます。 / 防ぐ必要はありません。成長の一部です。 / 一度に多くの葉が落ちるなら、水やりと光を確認してください。 | Old leaf drop: one or two; nothing; many: water, light. |
+| dormancy | 冬の休眠 / 日が短く涼しい時期は、多くの植物が成長を遅らせたり止めたりします。 / 冬で、ほかは健康ですか？ / 水やりを減らし、施肥を止めます。 ; 一番明るい場所に置きます。 ; 春になったらいつものお世話を再開します。 / 涼しい季節は水やりと施肥を減らします。 / 葉が黄色くなったり柔らかくなったりしたら、水のやりすぎを確認してください。 | Winter rest: water less, no feed; spring. |
+| repot_shock | 植え替えショック / 傷んだ根が回復するのに数週間かかるため、葉が垂れたり落ちたりすることがあります。 / この1か月以内に植え替えましたか？ / 土を少し湿らせた状態に保ち、濡らしすぎないでください。 ; 2週間は直射日光を避けます。 ; 約1か月は施肥しません。 / 根を丁寧に扱い、成長期に植え替えます。 / 6週間後も悪化が続くなら、根腐れを確認してください。 | Repot shock: slightly moist; no sun 2 weeks; no feed a month; 6 weeks: rot. |
+| settling_in | 購入後の慣れ / 新しい家は光、湿度、温度が違うため、数枚の葉を落としたり黄色くなったりするのはよくあります。 / ここ数週間のうちに購入または移動しましたか？ / 適した光のある安定した場所に置き、そっとしておきます。 ; 土が乾いたときだけ水を与えます。 ; 数週間は植え替えや施肥を避けます。 / 新しい植物には安定した場所と、慣れるための数週間を与えます。 / 1か月を過ぎても悪化が続くなら、害虫と水やりを確認してください。 | Settling in: stable spot; water when dry; past a month: pests. |
+| flower_fade | 花が自然に終わる / 花は終わるとしおれて茶色くなります。これは自然なことです。 / 最近、花が終わりましたか？ / しおれた花と花茎を取り除きます。 ; いつものお世話を続けます。 ; 花の後に少し休む植物もあります。 / 防ぐ必要はありません。 / 葉も黄色くなったり落ちたりするなら、水やりと光を確認してください。 | Flower fade: remove spent; usual care; rest. |
+
+## Plant names (97 of 107, read against the Latin name, none flagged)
+
+アジアンタム = Adiantum, アグラオネマ = Aglaonema commutatum, アロカシア・アマゾニカ = Alocasia amazonica, アロカシア・ゼブリナ = Alocasia zebrina, アロエ・ベラ = Aloe vera, アンスリウム = Anthurium andraeanum, アスパラガス・プルモーサス = Asparagus setaceus, ハラン = Aspidistra elatior, シマオオタニワタリ = Asplenium nidus, トックリラン = Beaucarnea recurvata, ベゴニア・マクラータ = Begonia maculata, レックスベゴニア = Begonia rex, カラジウム = Caladium bicolor, カラテア・ランシフォリア = Calathea lancifolia, カラテア・マコヤナ = Calathea makoyana, カラテア・オルビフォリア = Calathea orbifolia, テーブルヤシ = Chamaedorea elegans, オリヅルラン = Chlorophytum comosum, クンシラン = Clivia miniata, クロトン = Codiaeum variegatum, コリウス = Coleus scutellarioides, サトイモ = Colocasia esculenta, センネンボク = Cordyline fruticosa, カネノナルキ = Crassula ovata, シクラメン = Cyclamen persicum, レモングラス = Cymbopogon citratus, シノブ = Davallia, ディフェンバキア = Dieffenbachia seguine, 幸福の木 = Dracaena fragrans, サンセベリア = Dracaena trifasciata, ヤエヤマヤシ = Dypsis lutescens, エケベリア・エレガンス = Echeveria elegans, 金鯱 = Echinocactus grusonii, ポトス = Epipremnum aureum, ハナキリン = Euphorbia milii, ユーフォルビア・トリゴナ = Euphorbia trigona, ヤツデ = Fatsia japonica, ベンジャミン = Ficus benjamina, インドゴムノキ = Ficus elastica, カシワバゴムノキ = Ficus lyrata, ガジュマル = Ficus microcarpa, オオイタビ = Ficus pumila, フィットニア = Fittonia albivenis, クチナシ = Gardenia jasminoides, ガステリア = Gasteria, 十二の巻 = Haworthia fasciata, セイヨウキヅタ = Hedera helix, ハイビスカス = Hibiscus rosa-sinensis, ケンチャヤシ = Howea forsteriana, サクララン = Hoya carnosa, アジサイ = Hydrangea macrophylla, ヒポエステス = Hypoestes phyllostachya, アフリカホウセンカ = Impatiens walleriana, ハゴロモジャスミン = Jasminum polyanthum, カランコエ = Kalanchoe blossfeldiana, ラベンダー = Lavandula angustifolia, リトープス = Lithops, マミラリア = Mammillaria, マランタ = Maranta leuconeura, スペアミント = Mentha spicata, モンステラ・アダンソニー = Monstera adansonii, モンステラ = Monstera deliciosa, ネフロレピス = Nephrolepis exaltata, バジル = Ocimum basilicum, バニーカクタス = Opuntia microdasys, オレガノ = Origanum vulgare, オキザリス・トライアングラリス = Oxalis triangularis, パキラ = Pachira aquatica, ゼラニウム = Pelargonium, スイカペペロミア = Peperomia argyreia, ペペロミア・オブツシフォリア = Peperomia obtusifolia, パセリ = Petroselinum crispum, コチョウラン = Phalaenopsis, セロウム = Philodendron bipinnatifidum, ヒメカズラ = Philodendron hederaceum, シンノウヤシ = Phoenix roebelenii, ピレア・ペペロミオイデス = Pilea peperomioides, ビカクシダ = Platycerium bifurcatum, プレクトランサス = Plectranthus, ラフィドフォラ・テトラスペルマ = Rhaphidophora tetrasperma, カンノンチク = Rhapis excelsa, リプサリス = Rhipsalis, ローズマリー = Rosmarinus officinalis, セントポーリア = Saintpaulia ionantha, セージ = Salvia officinalis, ヤドリフカノキ = Schefflera actinophylla, ホンコンカポック = Schefflera arboricola, シャコバサボテン = Schlumbergera truncata, グリーンネックレス = Senecio rowleyanus, スパティフィラム = Spathiphyllum wallisii, ストレリチア = Strelitzia reginae, ストレプトカルパス = Streptocarpus, シンゴニウム = Syngonium podophyllum, タイム = Thymus vulgaris, ムラサキオモト = Tradescantia spathacea, ユッカ = Yucca elephantipes, ザミオクルカス = Zamioculcas zamiifolia
