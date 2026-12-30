@@ -202,7 +202,7 @@ class CareDueTile extends StatelessWidget {
               DoneCheckButton(
                 type: item.type,
                 semanticLabel: context.l10n.markCareDoneFor(
-                  context.careLabel(item.type),
+                  context.careNoun(item.type),
                   item.plant.name,
                 ),
                 background: isDark ? AppColors.accentLight : AppColors.accent,

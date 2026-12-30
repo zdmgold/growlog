@@ -61,11 +61,11 @@ void main() {
 
   test('care badge phrases use noun forms in every language, and they differ from the verb labels where a language needs it', () async {
     final es = await AppLocalizations.delegate.load(const Locale('es'));
-    expect(es.careOverdue(es.careNounWater), 'Riego atrasado');
+    expect(es.careOverdue(es.careNounWater), 'Atrasado: Riego');
     final fr = await AppLocalizations.delegate.load(const Locale('fr'));
     expect(fr.careOverdue(fr.careNounWater), 'Arrosage en retard');
     final pt = await AppLocalizations.delegate.load(const Locale('pt'));
-    expect(pt.careOverdue(pt.careNounWater), 'Rega atrasado');
+    expect(pt.careOverdue(pt.careNounWater), 'Atrasado: Rega');
     for (final code in _langs) {
       final l = await AppLocalizations.delegate.load(Locale(code));
       for (final n in [l.careNounWater, l.careNounFertilize, l.careNounMist, l.careNounRepot, l.careNounPrune, l.careNounTreat]) {

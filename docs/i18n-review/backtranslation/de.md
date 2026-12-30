@@ -3,6 +3,8 @@
 Read one string at a time by the assistant, no agents and no translation service. Back-translation written from the German, then compared with the English.
 An AI checking AI translations: not a native-speaker review.
 
+**Fixed in the app after this review.** The table below shows the text as it was when reviewed.
+
 Interface strings: 514. Flagged: 7.
 
 | # | Key | English | German | Back-translation | Verdict |

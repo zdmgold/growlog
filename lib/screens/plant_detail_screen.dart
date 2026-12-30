@@ -685,7 +685,7 @@ class _CareRow extends StatelessWidget {
           DoneCheckButton(
             type: type,
             size: 48,
-            semanticLabel: context.l10n.markCareDone(context.careLabel(type)),
+            semanticLabel: context.l10n.markCareDone(context.careNoun(type)),
             background: isDark ? AppColors.accentLight : AppColors.accent,
             foreground: isDark ? AppColors.bgPrimaryDark : Colors.white,
             onDone: onDone,
@@ -706,7 +706,7 @@ class _LogChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: context.l10n.logCareType(context.careLabel(type)),
+      label: context.l10n.logCareType(context.careNoun(type)),
       child: Material(
         color: type.color.withOpacity(0.12),
         shape: const StadiumBorder(),

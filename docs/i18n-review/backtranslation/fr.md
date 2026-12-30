@@ -3,6 +3,8 @@
 Read one string at a time by the assistant, no agents and no translation service. The back-translation was written from the French, then compared with the English.
 An AI checking AI translations: not a native-speaker review.
 
+**Fixed in the app after this review.** The table below shows the text as it was when reviewed.
+
 Interface strings: 514. Flagged: 6. Symptom Checker text and plant names: see below.
 
 | # | Key | English | French | Back-translation | Verdict |
