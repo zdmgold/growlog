@@ -521,3 +521,117 @@ Interface strings: 514. Flagged: 3.
 | 511 | storageCleared | Cleared {size} | 已清理 {size} | Cleared {size} | OK |
 | 512 | privacyChoices | Privacy choices | 隐私选项 | Privacy options | OK |
 | 513 | rateGrowLog | Rate GrowLog | 为 GrowLog 评分 | Rate GrowLog | OK |
+
+## Symptom Checker labels (59, all OK)
+
+| English | Chinese |
+|---|---|
+| Leaves | 叶片 |
+| Stems | 茎 |
+| Roots or soil | 根或土壤 |
+| Whole plant | 整株植物 |
+| Flowers | 花 |
+| Yellowing leaves | 叶片发黄 |
+| Brown tips or edges | 叶尖或叶缘发褐 |
+| Brown spots | 褐色斑点 |
+| Black spots | 黑色斑点 |
+| Wilting or drooping | 萎蔫或下垂 |
+| White powdery coating | 白色粉状物 |
+| White cotton-like fluff | 白色棉絮状团块 |
+| Sticky residue | 黏糊糊的残留物 |
+| Black film that wipes off | 可擦掉的黑色薄膜 |
+| Fine webbing | 细密的蛛网 |
+| Visible insects | 可见的虫子 |
+| Tiny flies | 小飞虫 |
+| Holes or chewed leaves | 孔洞或被啃咬的叶片 |
+| Long, stretched growth | 徒长、细长 |
+| Curling or distorted leaves | 叶片卷曲或变形 |
+| Mushy or soft base | 基部发软发烂 |
+| No new growth | 没有新生长 |
+| Pale or bleached patches | 颜色发白的斑块 |
+| Small or pale new leaves | 新叶偏小或发白 |
+| Leaves dropping | 落叶 |
+| Blister-like bumps under leaves | 叶背水泡状凸起 |
+| Hard brown bumps on stems or leaves | 茎或叶上硬硬的褐色小包 |
+| Tiny pale dots on leaves | 叶片上细小的浅色斑点 |
+| White or grey crust on soil or pot | 土壤或花盆上的白色或灰色硬壳 |
+| Grey fuzzy mould | 灰色绒毛状霉层 |
+| Orange or rusty powdery spots | 橙色或锈色粉状斑点 |
+| Older leaves first | 先从老叶开始 |
+| New leaves first | 先从新叶开始 |
+| Along the edges | 沿叶缘 |
+| Between green veins | 绿色叶脉之间 |
+| Patchy, in spots | 零散的斑块 |
+| Even across the plant | 整株均匀出现 |
+| Soil stays wet for days | 土壤好几天都是湿的 |
+| Soil is bone dry for long periods | 土壤长时间干透 |
+| Watering is irregular | 浇水不规律 |
+| Pot has no drainage hole | 花盆没有排水孔 |
+| Soil is hard or water runs straight through | 土壤板结或水直接流走 |
+| Roots circle the pot or poke out the holes | 根在盆内盘绕或从孔中伸出 |
+| Low light spot | 光线较弱的位置 |
+| Strong direct sun | 强烈的直射阳光 |
+| Near a heater or very hot spot | 靠近暖气或非常热的位置 |
+| Cold window or draft | 冷窗边或有穿堂风 |
+| Very dry air | 空气非常干燥 |
+| Humid with little air movement | 潮湿且空气不流通 |
+| Hard or chlorinated tap water | 硬度高或含氯的自来水 |
+| Not fed for six months or more | 六个月以上没施肥 |
+| Fed heavily or often | 施肥过多或过于频繁 |
+| Moved to a new spot recently | 最近换了位置 |
+| Repotted recently | 最近换过盆 |
+| Bought recently | 最近刚买回来 |
+| Winter or cool season | 冬季或凉爽季节 |
+| Plant just finished flowering | 刚刚开完花 |
+| A nearby plant has pests | 附近的植物有虫害 |
+| Otherwise growing well | 其他方面长势良好 |
+
+## Symptom Checker problems (41, all OK: meanings and quantities match)
+
+| Problem | Chinese (all fields) | Back-translation (condensed) |
+|---|---|---|
+| overwatering | 浇水过多 / 土壤一直是湿的，根系得不到足够的空气。 / 把手指插入土中3到5厘米。如果仍是湿的，先别浇水。 / 停止浇水，直到表层几厘米变干。 ; 确保花盆能排水，并倒掉托盘里的积水。 ; 如果土壤里外都湿透了，把植物移到明亮通风的地方，让它干得更快。 / 只在土壤表面摸起来干了再浇水，并使用有排水孔的花盆。 / 如果基部变软或有异味，请按烂根处理。 | Overwatering: wet soil; finger 3–5 cm; wait till top dry; empty saucer; airy; holed pot; soft/smelly: root rot. |
+| underwatering | 缺水 / 植物没有得到足够的水来满足需要。 / 拎一下花盆：盆很轻、深处土壤干透，说明植物渴了。 / 慢慢浇水，直到水从底部流出，然后倒掉托盘里的水。 ; 如果土壤和盆壁分离收缩，把花盆放进水里从底部吸水20到30分钟。 ; 几天后再检查一次，并养成规律。 / 定期检查土壤，一次浇透，而不是每次只浇一点。 / 如果规律浇水几周后叶片仍然干枯发脆，根系可能已受损。 | Underwatering: light pot; water till out; bottom soak 20–30 min; water plenty. |
+| inconsistent_watering | 浇水不规律 / 忽湿忽干会让根系承受压力。 / 回想一下：土壤是否不止一次从湿透变成完全干透？ / 定一个简单的规律：每周同一天检查土壤。 ; 每次浇透，然后等表面变干再浇下一次。 ; 规律稳定后，剪掉受损严重的叶片。 / 以土壤状况为准，而不只看日历。 / 如果规律稳定后新叶仍然受损，请检查光照和根系。 | Irregular: swings; same weekday; trim; judge by soil. |
+| root_rot | 烂根 / 根系一直泡在水里，死亡并变软，植物无法吸水。 / 把植物从盆里取出。健康的根结实、颜色浅。烂根是褐色或黑色，软烂，有酸臭味。 / 取出植物，用干净的剪刀剪掉所有发软发黑的根。 ; 换上新的排水良好的土，种进有排水孔的干净花盆。 ; 之后少量浇水，放在明亮的散射光下。 / 使用排水良好的土壤，不要让花盆泡在水里。 / 如果超过一半的根没了，或茎基部软烂，植物可能救不回来。可以的话，从健康的枝条剪下插穗。 | Root rot: unpot; brown/black sour; cut; draining mix; bright indirect; over half gone: may not recover. |
+| edema | 水肿（水泡） / 根吸收的水分超过叶片能排出的量，细胞膨胀成小凸起。 / 看看叶背是否有水泡状的小凸起，它们可能变成褐色并木栓化。 / 减少浇水次数，让土壤在两次浇水之间多干一些。 ; 给植物更多光照和通风。 ; 除非叶片完全损坏，否则不要摘除。已经出现的凸起不会消退。 / 空气凉爽潮湿时避免浇水，并让植物有良好的光照。 / 如果有凸起，同时茎或叶发软，请检查是否烂根。 | Edema: bumps; water less; light, air; soft too: roots. |
+| tap_water_burn | 自来水中的矿物质或氯造成灼伤 / 自来水中的盐分或氯累积起来，灼伤叶尖。 / 看看土壤表面或盆沿是否有白色硬壳，以及发褐干枯的叶尖。 / 自来水放置一夜再用，或改用雨水、过滤水。 ; 每隔几个月用大量清水冲洗土壤，把盐分冲走。 ; 需要的话可以用干净剪刀剪掉褐色叶尖。它们不会再变绿。 / 尽量使用软水，并偶尔冲洗花盆。 / 如果损伤持续蔓延，也请检查湿度和施肥情况。 | Mineral/chlorine: white film; stand overnight; flush; trim; else humidity, feed. |
+| low_humidity | 空气湿度过低 / 干燥的空气从叶缘带走水分的速度比植物补充的更快。 / 多片叶子的叶尖发褐变脆，尤其是在有暖气的冬天，说明空气干燥。 / 让植物远离暖气、出风口和穿堂风。 ; 把植物放在一起，或使用加湿器。 ; 保持规律浇水。喷雾几乎没有帮助，还可能引起叶斑。 / 喜湿的植物要远离暖气片和空调。 / 如果规律养护下整株仍然干枯，请检查是否有红蜘蛛等害虫。 | Dry air: crisp tips; away from heat; humidifier; misting little; else mites. |
+| too_little_light | 光照不足 / 光线不够，植物徒长并放慢了生长。 / 对比新旧生长。叶片之间间距很大、新叶小而浅，说明光照不足。 / 把植物移到更亮的地方，最好是有散射光的窗边。 ; 每一两周转一下花盆，让生长更均匀。 ; 春季把又长又光秃的枝条剪短，促进枝叶更茂密。 / 根据房间的光线选择植物，或加装植物生长灯。 / 如果在明亮的地方仍不断衰弱，请检查浇水和根系。 | Low light: stretch; brighter; turn; prune spring; grow light. |
+| too_much_light | 直射光过强（晒伤） / 强烈的阳光灼伤叶片组织，留下发白或褐色的斑块。 / 损伤出现在朝窗的一面，干燥或褪色。 / 让植物离窗远一点，或用薄窗帘过滤光线。 ; 不要剪健康的叶片。只摘除烧伤严重的。 ; 如果想让它多晒太阳，要逐步增加光照。 / 用一到两周的时间逐渐增加光照。 / 如果新叶也被晒伤，说明那里光线太强，应该换地方。 | Sunburn: window side; curtain; remove badly burnt; 1–2 weeks. |
+| light_change | 光照突然改变 / 换到差别很大的位置后，植物在适应期间会掉叶或发黄。 / 植物最近是否换了房间、窗口，或是季节带来了光线变化？ / 让它留在新位置，几周内不要再挪动。 ; 保持规律浇水。 ; 适应期间出现一些落叶属于正常。 / 尽可能逐步调整植物的位置。 / 如果四到六周后仍在衰退，请检查其他原因。 | Light change: moved; leave weeks; 4–6 weeks then other causes. |
+| cold_draft | 冻伤或穿堂风伤害 / 冷空气使叶片细胞塌陷，留下发暗、像被水浸过的斑块。 / 检查植物是否紧贴冷玻璃、靠近门口或处在穿堂风中。 / 把它从冷玻璃和穿堂风旁移开。 ; 除非它喜凉，否则保持在约12到15摄氏度以上。 ; 剪掉受损严重的叶片。 / 让热带植物保暖，冷天时远离开着的窗户。 / 如果茎变软或发黑，请按茎腐处理。 | Cold: wet dark patches; above 12–15 °C; soft/black: stem rot. |
+| heat_stress | 高温胁迫 / 高温使植物失水，造成萎蔫和灼伤。 / 检查植物是否靠近暖气、散热器或很热的窗台。 / 移到更凉爽、有遮阴的地方。 ; 检查土壤，干了就浇水。 ; 远离热风出口。 / 避免非常热的位置，夏天让植物离窗远一点。 / 如果移开后叶片仍然干枯发脆，请检查害虫和根系。 | Heat: heater; shade; water if dry. |
+| nitrogen_deficiency | 缺氮 / 植物缺少氮，会把养分转给新生长，所以老叶变淡。 / 看看老叶是否均匀发黄，生长缓慢，并且很久没施肥。 / 使用均衡的室内植物肥料，按标签用量的一半施用。 ; 只在生长季施肥，通常是春季和夏季。 ; 不要给干枯或受压的植物施肥。先浇水。 / 生长期规律地、少量施肥。 / 如果施肥几次后仍然发黄，请检查根系、光照和浇水。 | Nitrogen: even yellow old leaves; half dose; growth; water first. |
+| magnesium_deficiency | 缺镁 / 老叶叶脉之间变黄，而叶脉保持绿色。 / 在老叶上找绿色的叶脉和中间的黄色。 / 使用含微量元素的均衡肥料，用半量。 ; 确认浇水和排水正常。状态不好的根吸收不了养分。 ; 除非确定是缺镁，否则不要加泻盐。 / 生长季使用完全肥料。 / 如果迅速扩散到许多叶片，请检查根系和浇水。 | Magnesium: green veins; half dose micro; no Epsom unless sure. |
+| iron_deficiency | 缺铁 / 植物吸收不到铁，新叶叶脉之间变黄。 / 看看新叶是否有黄色的组织和绿色的叶脉。 / 按标签用量使用含螯合铁的肥料。 ; 确保土壤没有积水，因为湿根会阻碍铁的吸收。 ; 如果自来水硬度很高，换用更软的水。 / 避免浇水过多和硬度很高的水。 / 如果纠正浇水和施肥后新叶仍然发黄，请检查根系。 | Iron: new leaves; chelated label dose; softer water. |
+| fertiliser_burn | 肥害 / 肥料过多会留下盐分，灼伤根系和叶缘。 / 看看施肥后不久土壤是否出现白色硬壳，叶缘是否发褐变脆。 / 用大量清水冲洗花盆，让水完全流出，重复三到四次。 ; 至少停止施肥两个月。 ; 刮掉表面硬壳，如果很厚，把这一层换成新土。 / 用半量施肥，只在生长季，并施在湿润的土壤上。 / 如果冲洗后根看起来发黑发软，请检查是否有根损伤。 | Fertiliser burn: flush 3–4; stop 2 months; half dose moist. |
+| rootbound | 根系拥挤（盆小） / 根系已长满花盆，无法吸收足够的水分和养分。 / 把植物从盆里取出。外圈盘绕着密密的根团，说明盆已经太小。 / 换到大一号（宽2到5厘米）的花盆，加入新的培养土。 ; 换盆前轻轻松开外圈的根。 ; 换盆后浇透水，一周内避开强烈阳光。 / 根据生长情况，每一到两年在春季换盆。 / 如果换盆后植物状况变差，请检查是否烂根。 | Root-bound: 2–5 cm wider; loosen; no strong sun a week; 1–2 years. |
+| compacted_soil | 土壤板结 / 陈旧或质地重的土壤会压实，水要么积在表面，要么绕开根系直接流走。 / 浇水并观察。如果水积在上面，或一下子从底部冲出来，说明土壤板结。 / 用筷子轻轻松开表层土壤。 ; 换成新的、透气的土，掺入珍珠岩或树皮。 ; 慢慢分几次浇水，让水渗下去。 / 每一到两年更换一次培养土。 / 如果换盆后植物仍然萎蔫，请检查根系。 | Compacted: chopstick; perlite/bark; stages; 1–2 years. |
+| poor_drainage | 排水不良 / 水排不出花盆，根系泡在水里。 / 检查花盆是否有排水孔，托盘是否是空的。 / 换到有排水孔的花盆，或把种植盆放进装饰盆里。 ; 使用排水良好的土壤。 ; 浇水后倒掉托盘中的水。 / 始终使用有排水孔的花盆。 / 如果土壤有异味或基部发软，请检查是否烂根。 | Poor drainage: holes; grow pot inside decorative; smell: rot. |
+| mineral_crust | 土壤表面的矿物结壳 / 水和肥料中的盐分累积成白色或灰色硬壳。 / 看看土壤或盆沿是否有坚硬的白色或灰色结壳。 / 刮掉硬壳，并更换表层2厘米的土壤。 ; 用清水冲洗花盆，直到流出的水清澈。 ; 尽量使用软水。 / 偶尔冲洗，并避免过度施肥。 / 如果叶尖继续变褐，请换成新土重新栽种。 | Crust: scrape 2 cm; flush; repot. |
+| spider_mites | 红蜘蛛（叶螨） / 微小的螨虫吸食汁液，留下浅色斑点和细细的蛛网。 / 在叶片下面放一张白纸并轻轻拍打。有会动的细小斑点或蛛网，说明有螨虫。 / 把植物与其他植物隔离。 ; 用湿布擦拭叶片正反面，或在淋浴下冲洗整株植物。 ; 喷洒温和的肥皂水（一升水加几滴温和的洗洁精），先在一片叶子上试用，并每5到7天重复一次，持续几周。 ; 提高湿度，因为螨虫喜欢干燥的空气。 / 定期检查叶背，避免空气过于干燥。 / 如果蛛网扩散，或叶片发黄并快速掉落，请继续处理并保持隔离。 | Spider mites: white paper; isolate; wipe/shower; mild soap drops per litre, 5–7 days; humidity. |
+| mealybugs | 粉蚧 / 被白色绒毛覆盖的小型软体昆虫吸食汁液，通常在叶腋处。 / 在叶腋和茎上找白色棉絮状的团块。 / 隔离植物。 ; 用蘸了消毒酒精的棉签逐个点触虫体（先在一片叶子上试用）。 ; 用温和的肥皂水擦拭整株植物，并连续几周每周重复。 / 新买的植物先检查，再放到其他植物旁边。 / 如果虫子到了根部（土里有白色绒毛），请换盆并处理土壤。 | Mealybugs: cotton; disinfectant alcohol swab; soap weekly; roots: repot. |
+| scale | 介壳虫 / 茎和叶上的小而硬的凸起吸食汁液，并留下黏糊糊的分泌物。 / 看看茎或叶脉上是否有可以用指甲刮掉的褐色或米色小包。 / 隔离植物。 ; 用蘸了消毒酒精的棉签刮掉或擦掉介壳虫。 ; 用温和的肥皂水擦拭整株植物，并连续几周每周重复。 / 购买或换盆时检查茎和叶背。 / 如果植物仍在衰退，请延长处理时间并保持隔离。 | Scale: nail; alcohol; soap weekly. |
+| fungus_gnats | 蕈蚊（土壤小飞虫） / 深色的小飞虫在持续潮湿的土壤里产卵。 / 注意土壤周围是否有深色小飞虫，尤其是在浇水后。 / 让表层3到5厘米的土壤在两次浇水之间变干。 ; 用黄色粘虫板捕捉成虫。 ; 在土壤表面铺一薄层沙子或小石子。 / 避免让土壤一直保持潮湿。 / 如果植物也在萎蔫，请检查根系是否腐烂。 | Fungus gnats: dry 3–5 cm; yellow traps; sand/gravel. |
+| thrips | 蓟马 / 细长的微小昆虫刮食叶片，留下银色条纹和变形的新生长。 / 把叶片放在白纸上方轻拍。蓟马看起来像会动的深色小细条。 / 隔离植物。 ; 擦拭叶片并喷洒温和的肥皂水。 ; 每5到7天重复一次，持续几周。 / 新买的植物和花朵，带回家前先检查。 / 如果几周后新生长仍然变形，请继续处理。 | Thrips: silver lines; paper; 5–7 days. |
+| aphids | 蚜虫 / 柔软的昆虫聚集在新生长上吸食汁液。 / 看看柔嫩的新梢和花蕾上是否有绿色、黑色或褐色的小群体。 / 冲洗植物或擦掉蚜虫。 ; 喷洒温和的肥皂水。 ; 每隔几天重复一次，直到消失。 / 定期检查柔嫩的新生长。 / 如果很快又出现，请隔离植物并继续处理。 | Aphids: shoots; rinse; soap; few days. |
+| whiteflies | 粉虱 / 小小的白色昆虫在植物被打扰时会飞起来。 / 轻轻摇一下植物。一团小白虫飞起，说明是粉虱。 / 隔离植物。 ; 用黄色粘虫板对付成虫。 ; 擦拭叶背，每5到7天喷洒一次温和的肥皂水。 / 定期检查叶背。 / 如果虫害持续，请重复处理几周。 | Whiteflies: shake; traps; undersides 5–7 days. |
+| chewing_pests | 咀嚼式害虫（毛虫、蛞蝓、甲虫） / 体型较大的害虫在叶片上啃出孔洞或残缺的叶缘。 / 在叶背和土壤里找一找，最好在傍晚，看有没有毛虫、蛞蝓、蜗牛或甲虫。黏液痕迹是线索。 / 用手捉掉害虫，并把它们带离植物。 ; 检查附近的植物，特别是室外的或刚搬进来的。 ; 摘除受损严重的叶片。 / 拿到室外的植物，带回室内前先检查。 / 如果清除了看得见的害虫后损伤仍在继续，请在天黑后再检查一次。 | Chewing pests: evening; hand; neighbours; after sunset. |
+| powdery_mildew | 白粉病 / 一种真菌在叶片上形成白色粉状层。 / 粉末可以擦掉，出现在叶片上表面。 / 隔离植物。 ; 摘除受害严重的叶片。 ; 改善通风，保持叶片干燥。 ; 在一升水中加入1茶匙小苏打并喷洒（先在一片叶子上试用），或使用标明可防治白粉病的产品。 / 给植物留出空间，避免弄湿叶片。 / 如果反复出现，请延长处理时间并降低湿度。 | Powdery mildew: wipes off; add 1 tsp baking soda into 1 litre of water and spray (correct), or labelled product. |
+| fungal_leaf_spot | 真菌性叶斑 / 真菌引起褐色或黑色斑点，常带有更深的圈或黄色晕圈。 / 看看斑点边缘是否清晰、是否有黄色晕圈，以及是否出现在叶片被打湿之后。 / 摘除斑点多的叶片。 ; 避免弄湿叶片，改善通风。 ; 不要在晚上浇水。 / 浇在土壤上，不要浇在叶片上。 / 如果斑点迅速蔓延到新叶，请继续处理并隔离植物。 | Fungal spots: halo; remove; no evening water; water soil. |
+| bacterial_leaf_spot | 细菌性叶斑 / 带黄色晕圈、像被水浸透的多角形斑点，是细菌感染的迹象。 / 找一找看起来湿润或油腻、被叶脉限制住的斑点。 / 摘除受害的叶片并丢弃，不要放进堆肥。 ; 保持叶片干燥，之后洗手并清洁工具。 ; 隔离植物。 / 浇在土壤上，避免水花溅射。 / 如果迅速蔓延，可以考虑丢弃植物以保护其他植物。 | Bacterial spots: angular; not compost; wash; consider disposal. |
+| grey_mould | 灰霉病（葡萄孢） / 在潮湿、不流通的空气中，灰色绒毛状霉菌生长在枯死或受损的组织上。 / 在花、枯叶或茎上找灰色绒毛。 / 摘除受害部分并丢弃。 ; 增加通风，降低湿度。 ; 定期清除枯叶和残花。 / 清理枯死的部分，让植物通风。 / 如果蔓延到健康的茎，请隔离植物。 | Grey mould: fuzz; remove; air; isolate. |
+| rust | 锈病 / 真菌引起橙色或锈色的粉状斑点，常出现在叶背。 / 轻轻擦一下斑点。手指上沾到橙色粉末，提示可能是锈病。 / 摘除受害的叶片。 ; 保持叶片干燥，改善通风。 ; 隔离植物。 / 浇在土壤上，并保持叶片干燥。 / 如果继续蔓延，请继续处理并隔离植物。 | Rust: orange powder; remove; dry; isolate. |
+| anthracnose | 炭疽病 / 一种真菌病害，造成深色凹陷的斑点，并从叶尖和叶缘开始干枯发褐。 / 找带边缘的深色、略微凹陷的斑点，以及从叶缘向内蔓延的褐变。 / 摘除受害的叶片。 ; 保持叶片干燥，改善通风。 ; 不要让植物过于拥挤。 / 避免弄湿叶片，给植物留出空间。 / 如果蔓延，请隔离植物。 | Anthracnose: sunken; remove; don't crowd. |
+| stem_rot | 茎腐 / 基部或茎变软发暗，常因潮湿寒冷的环境引起。 / 轻轻按压茎的基部。如果发软、糊烂或发黑，就是在腐烂。 / 在腐烂处上方的健康绿色组织处，用干净的剪刀剪断。 ; 可以的话，把健康的插穗放进水里或新土中生根。 ; 丢弃腐烂的部分，重复使用前先清洗花盆。 / 不要过量浇水，避免又冷又湿的环境。 / 如果腐烂蔓延到主茎，植物可能无法存活。请留住一些插穗。 | Stem rot: cut above; root cuttings; may not survive. |
+| sooty_mould | 煤污病 / 黑色薄膜长在吸汁昆虫留下的黏糊糊的蜜露上。 / 用湿布擦一片叶子。如果黑膜能擦掉且叶片黏手，就是煤污病。 / 用湿布擦掉黑膜。 ; 找出产生蜜露的害虫，比如蚜虫、介壳虫或粉蚧，并加以处理。 ; 保持叶片清洁。 / 先处理害虫。霉菌是跟着它们来的。 / 如果黑膜又出现，说明害虫还在。 | Sooty mould: wipes; treat pests first. |
+| old_leaf_drop | 老叶正常脱落 / 植物随着时间推移会脱落最老的叶片。 / 是不是只有底部一两片叶子，而其余部分看起来很健康？ / 无需处理。清理掉落的叶片，保持整洁。 ; 继续你平时的养护。 / 无需预防。这是生长的一部分。 / 如果一次掉很多叶子，请检查浇水和光照。 | Old leaf drop: one or two; nothing; many: water, light. |
+| dormancy | 冬季休眠 / 白天短而凉爽时，许多植物会放慢或暂停生长。 / 现在是冬天吗？植物其他方面是否健康？ / 减少浇水次数并暂停施肥。 ; 把植物放在最亮的位置。 ; 春天恢复正常养护。 / 凉爽季节减少浇水和施肥。 / 如果叶片发黄或变软，请检查是否浇水过多。 | Winter rest: water less, no feed; spring. |
+| repot_shock | 换盆后缓苗 / 受到扰动的根需要几周才能恢复，所以叶片可能下垂或掉落。 / 这株植物上个月是否换过盆？ / 让土壤保持微湿，不要湿透。 ; 两周内避开直射阳光。 ; 大约一个月内不要施肥。 / 处理根系时动作要轻，并在生长季换盆。 / 如果六周后仍继续衰退，请检查是否烂根。 | Repot shock: slightly moist; no sun 2 weeks; no feed a month; 6 weeks: rot. |
+| settling_in | 购买后的适应期 / 新家意味着不同的光线、湿度和温度，所以植物常会掉几片叶子或发黄。 / 这株植物是最近几周买的或挪过位置吗？ / 把它放在光线合适、稳定的位置，不要打扰。 ; 土壤干了再浇水。 ; 几周内避免换盆或施肥。 / 给新植物一个稳定的位置和几周的适应时间。 / 如果超过一个月仍在衰退，请检查害虫和浇水。 | Settling in: stable spot; water when dry; past a month: pests. |
+| flower_fade | 花朵自然凋谢 / 花开完后会枯萎变褐，这是自然现象。 / 这株植物最近是否刚开完花？ / 摘除凋谢的花和花梗。 ; 继续你平时的养护。 ; 有些植物开花后会短暂休息。 / 无需预防。 / 如果叶片也发黄或掉落，请检查浇水和光照。 | Flower fade: remove spent; usual care; rest. |
+
+## Plant names (95 of 107, read against the Latin name, none flagged)
+
+铁线蕨 = Adiantum, 广东万年青 = Aglaonema commutatum, 黑叶观音莲 = Alocasia amazonica, 芦荟 = Aloe vera, 红掌 = Anthurium andraeanum, 文竹 = Asparagus setaceus, 蜘蛛抱蛋 = Aspidistra elatior, 巢蕨 = Asplenium nidus, 酒瓶兰 = Beaucarnea recurvata, 蟆叶秋海棠 = Begonia rex, 花叶芋 = Caladium bicolor, 孔雀竹芋 = Calathea makoyana, 圆叶竹芋 = Calathea orbifolia, 袖珍椰子 = Chamaedorea elegans, 吊兰 = Chlorophytum comosum, 菱叶白粉藤 = Cissus rhombifolia, 君子兰 = Clivia miniata, 变叶木 = Codiaeum variegatum, 彩叶草 = Coleus scutellarioides, 芋 = Colocasia esculenta, 朱蕉 = Cordyline fruticosa, 玉树 = Crassula ovata, 仙客来 = Cyclamen persicum, 香茅 = Cymbopogon citratus, 骨碎补 = Davallia, 花叶万年青 = Dieffenbachia seguine, 香龙血树 = Dracaena fragrans, 红边龙血树 = Dracaena marginata, 百合竹 = Dracaena reflexa, 虎尾兰 = Dracaena trifasciata, 散尾葵 = Dypsis lutescens, 玉蝶 = Echeveria elegans, 金琥 = Echinocactus grusonii, 绿萝 = Epipremnum aureum, 铁海棠 = Euphorbia milii, 彩云阁 = Euphorbia trigona, 八角金盘 = Fatsia japonica, 垂叶榕 = Ficus benjamina, 橡皮树 = Ficus elastica, 琴叶榕 = Ficus lyrata, 榕树 = Ficus microcarpa, 薜荔 = Ficus pumila, 网纹草 = Fittonia albivenis, 栀子 = Gardenia jasminoides, 条纹十二卷 = Haworthia fasciata, 常春藤 = Hedera helix, 朱槿 = Hibiscus rosa-sinensis, 球兰 = Hoya carnosa, 绣球 = Hydrangea macrophylla, 嫣红蔓 = Hypoestes phyllostachya, 非洲凤仙 = Impatiens walleriana, 多花素馨 = Jasminum polyanthum, 长寿花 = Kalanchoe blossfeldiana, 大叶落地生根 = Kalanchoe daigremontiana, 薰衣草 = Lavandula angustifolia, 生石花 = Lithops, 乳突球 = Mammillaria, 留兰香 = Mentha spicata, 龟背竹 = Monstera deliciosa, 波士顿蕨 = Nephrolepis exaltata, 罗勒 = Ocimum basilicum, 牛至 = Origanum vulgare, 紫叶酢浆草 = Oxalis triangularis, 发财树 = Pachira aquatica, 天竺葵 = Pelargonium, 西瓜皮椒草 = Peperomia argyreia, 圆叶椒草 = Peperomia obtusifolia, 欧芹 = Petroselinum crispum, 蝴蝶兰 = Phalaenopsis, 春羽 = Philodendron bipinnatifidum, 心叶蔓绿绒 = Philodendron hederaceum, 软叶刺葵 = Phoenix roebelenii, 镜面草 = Pilea peperomioides, 鹿角蕨 = Platycerium bifurcatum, 幸福树 = Radermachera, 迷你龟背竹 = Rhaphidophora tetrasperma, 棕竹 = Rhapis excelsa, 丝苇 = Rhipsalis, 迷迭香 = Rosmarinus officinalis, 非洲紫罗兰 = Saintpaulia ionantha, 药用鼠尾草 = Salvia officinalis, 澳洲鸭脚木 = Schefflera actinophylla, 鹅掌柴 = Schefflera arboricola, 蟹爪兰 = Schlumbergera truncata, 绿之铃 = Senecio rowleyanus, 白掌 = Spathiphyllum wallisii, 鹤望兰 = Strelitzia reginae, 海角樱草 = Streptocarpus, 三色竹芋 = Stromanthe thalia, 合果芋 = Syngonium podophyllum, 百里香 = Thymus vulgaris, 紫万年青 = Tradescantia spathacea, 吊竹梅 = Tradescantia zebrina, 象脚丝兰 = Yucca elephantipes, 金钱树 = Zamioculcas zamiifolia
