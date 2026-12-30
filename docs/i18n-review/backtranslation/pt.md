@@ -586,7 +586,9 @@ Interface strings: 514. Flagged: 12.
 | A nearby plant has pests | Uma planta próxima tem pragas |
 | Otherwise growing well | No mais, está crescendo bem |
 
-## Symptom Checker problems (41, all OK: meanings and quantities match)
+## Symptom Checker problems (41; 1 flagged, quantities match)
+
+- powdery_mildew, step 4: UNCLEAR (missed on first reading). "Borrife 1 colher de chá de bicarbonato em um litro de água (teste em uma folha) ou use um produto indicado para oídio." reads as spraying the soda into water; it should say to mix or dissolve it first, then spray, as the English does.
 
 | Problem | Portuguese (all fields) | Back-translation (condensed) |
 |---|---|---|

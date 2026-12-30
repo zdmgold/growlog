@@ -586,7 +586,9 @@ Interface strings: 514. Flagged: 6. Symptom Checker text and plant names: see be
 | A nearby plant has pests | Une plante voisine a des parasites | A nearby plant has pests |
 | Otherwise growing well | Pousse bien par ailleurs | Otherwise growing well |
 
-## Symptom Checker problems (41, all OK: meanings and quantities match)
+## Symptom Checker problems (41; 1 flagged, quantities match)
+
+- powdery_mildew, step 4: UNCLEAR (missed on first reading). "Pulvérisez 1 cuillère à café de bicarbonate dans un litre d’eau (testez sur une feuille), ou utilisez un produit indiqué contre l’oïdium." reads as spraying the soda into water; it should say to mix or dissolve it first, then spray, as the English does.
 
 | Problem | French (all fields) | Back-translation (condensed, every field) |
 |---|---|---|

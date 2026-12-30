@@ -588,7 +588,9 @@ Interface strings: 514. Flagged: 9.
 | A nearby plant has pests | نبتة قريبة مصابة بآفات |
 | Otherwise growing well | وفيما عدا ذلك تنمو جيدًا |
 
-## Symptom Checker problems (41, all OK: meanings and quantities match)
+## Symptom Checker problems (41; 1 flagged, quantities match)
+
+- powdery_mildew, step 4: UNCLEAR (missed on first reading). "رشّ ملعقة صغيرة من بيكربونات الصوديوم في لتر ماء (جرّب على ورقة)، أو استخدم منتجًا مخصصًا للبياض الدقيقي." reads as spraying the soda into water; it should say to mix or dissolve it first, then spray, as the English does.
 
 | Problem | Arabic (all fields) | Back-translation (condensed) |
 |---|---|---|

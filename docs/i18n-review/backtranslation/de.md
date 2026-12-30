@@ -586,7 +586,9 @@ Interface strings: 514. Flagged: 7.
 | A nearby plant has pests | Eine Pflanze in der Nähe hat Schädlinge |
 | Otherwise growing well | Wächst sonst gut |
 
-## Symptom Checker problems (41, all OK: meanings and quantities match)
+## Symptom Checker problems (41; 1 flagged, quantities match)
+
+- powdery_mildew, step 4: UNCLEAR (missed on first reading). "Sprühe 1 Teelöffel Natron auf einen Liter Wasser (an einem Blatt testen) oder nimm ein Mittel, das gegen Mehltau ausgewiesen ist." reads as spraying the soda into water; it should say to mix or dissolve it first, then spray, as the English does.
 
 | Problem | German (all fields) | Back-translation (condensed) |
 |---|---|---|

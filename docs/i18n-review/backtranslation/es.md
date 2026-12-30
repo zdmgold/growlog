@@ -588,7 +588,9 @@ Each matches its English option.
 | A nearby plant has pests | Una planta cercana tiene plagas |
 | Otherwise growing well | Por lo demás crece bien |
 
-## Symptom Checker problems (41, all OK: meanings and quantities match)
+## Symptom Checker problems (41; 1 flagged, quantities match)
+
+- powdery_mildew, step 4: UNCLEAR (missed on first reading). "Pulveriza 1 cucharadita de bicarbonato en un litro de agua (prueba en una hoja) o usa un producto indicado contra el oídio." reads as spraying the soda into water; it should say to mix or dissolve it first, then spray, as the English does.
 
 | Problem | Spanish (all fields) | Back-translation (condensed) |
 |---|---|---|
