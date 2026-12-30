@@ -96,7 +96,7 @@ for entry in ar:ar he:he ko:ko zh:zh-CN ja:ja de:de hi:hi fr:fr es:es pt:pt; do
   tap "$(key $L offSetupTitle)"; sleep 2; tap "$(key $L offUseKey)"; sleep 3; capture ${L}_connectai
   verify ${L}_connectai $L 0.6 connectAiTitle chooseProvider hintPayAsYouGo hintFreeTier hintCheckPricing hintSomeFree
   adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2; ensure_app; tap "$(key $L navHome)"; sleep 2
-  tap "$(key $L askPaul)"; sleep 3; capture ${L}_paul; verify ${L}_paul $L 0.6 paulNeedsConnection connectAiToChat notConnected
+  tap "$(key $L askPaul)"; sleep 3; capture ${L}_paul; verify ${L}_paul $L 0.6 paulWorksOffline askPaul paulStarter1 paulStarter3
   adb shell input keyevent 4; sleep 2
   say "  overflow lines in $L: $(( $(overflow) - OV0 ))"
 done
