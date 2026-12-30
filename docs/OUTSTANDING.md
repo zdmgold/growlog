@@ -313,3 +313,9 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - Fixed: Groq's 1,000 reply tokens a minute limit (the app retries with a limit); photo support is re-checked when the model changes.
 - Not seen: the "Which one is it?" choice inside Paul's chat.
 - Languages: run of 28 Dec, 69 passed, 0 failed.
+
+## Back-translation review and fixes (30 Dec 2026)
+
+- All 10 languages reviewed by the assistant, one string at a time (docs/i18n-review/backtranslation/). Not a native-speaker review.
+- Fixes applied in d5bc85f; compile check passed (221 tests). Language run 52726203393: 69 passed, 0 failed, 0 overflow lines. It checks main labels only; the reworded sentences were not seen on screen.
+- Left open: two Hebrew plant terms for a native speaker; Arabic uses both نبتة and نبات.
