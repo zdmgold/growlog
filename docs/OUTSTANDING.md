@@ -319,3 +319,9 @@ Items below stay open until the owner closes them. Nothing here has been done.
 - All 10 languages reviewed by the assistant, one string at a time (docs/i18n-review/backtranslation/). Not a native-speaker review.
 - Fixes applied in d5bc85f; compile check passed (221 tests). Language run 52726203393: 69 passed, 0 failed, 0 overflow lines. It checks main labels only; the reworded sentences were not seen on screen.
 - Left open: two Hebrew plant terms for a native speaker; Arabic uses both نبتة and نبات.
+
+## Reworded sentences checked on screen (31 Dec 2026)
+
+- Runs: 52843419558 (seeded screens), the first reworded check, 52948631708, 53026825010. Emulator only.
+- Seen: late badge, backup heading, empty Home and Scans, no-match line, baking-soda step and Paul's "not sure" hint (10 languages); offline care lines; Hebrew light answer; done labels and logged message (es, fr, pt, hi, he); Arabic delete warning and repot tip; Korean Home line and greeting; Portuguese reminders line; Hindi video counter.
+- Not reachable, so not seen: ad-free-until-tomorrow and hourly-limit messages, AI error messages, interrupted download, pruning reminder, Doctor "looks healthy".
