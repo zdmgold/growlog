@@ -60,7 +60,7 @@ jobs:
               return False
           for out, cats in [("sick_leaf", ["Powdery mildew", "Leaf spots", "Erysiphales", "Plant diseases"]),
                             ("unknown_oak", ["Quercus robur (leaves)", "Quercus robur"]),
-                            ("thing_bike", ["Bicycles", "Road bicycles"])]:
+                            ("thing_bike", ["Bicycles", "Road bicycles"]), ("Aloe_vera", ["Aloe vera"])]:
               if not any(grab(out, c) for c in cats): raise SystemExit("no photo for " + out)
           EOF
           ls -la /tmp/photos

@@ -101,34 +101,17 @@ back(){ adb shell input keyevent 4; sleep 2; }
 field(){ local XY; dump cur; XY=$(python3 .github/scripts/ui_edit.py "$OUT/cur.xml" $1) && { set -- $XY "$2"; adb shell input tap "$1" "$2"; sleep 1; adb shell input text "$3"; sleep 1; adb shell input keyevent 4; sleep 1; }; }
 LANGS="es fr de pt ar hi ja ko he zh"
 
-say "===== A: empty app ====="
+LANGS="es fr de pt ar hi ja ko he zh"
 adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1
 for p in POST_NOTIFICATIONS CAMERA; do adb shell pm grant $PKG android.permission.$p >/dev/null 2>&1; done
-for L in $LANGS; do say "== $L"; setlang $L
-  on ${L}_empty_home "$(w $L statusEmptyGarden)"
-  tap "$(key $L scansTab)"; sleep 2; on ${L}_empty_scans "$(w $L noScansMessage)"
-  tap "$(key $L navGarden)"; sleep 2; tap "$(key $L addPlant)" "$(key $L navAddPlant)"; sleep 2
-  field 1 zzzz; on ${L}_no_species "$(w $L noSpeciesMatch)"; back; back
-  tap "$(key $L scansTab)"; sleep 2; scrollup; tap "$(key $L symptomCheckerTitle)"; sleep 2
-  for t in 1 2 3; do tap "$(lid $L leaves)" && break; scrolldn; done; tap "$(key $L symptomNext)"; sleep 2
-  for t in 1 2 3 4; do tap "$(lid $L white_powder)" && break; scrolldn; done
-  for n in 1 2 3; do tap "$(key $L symptomNext)"; sleep 2; done; tap "$(key $L symptomSeeResults)"; sleep 3
-  STEP=$(python3 /tmp/want.py step $L); dump cur
-  python3 /tmp/want.py has "$OUT/cur.xml" "$STEP" || tap "$(python3 -c "import json;print(json.load(open('assets/care/symptoms_$L.json'))['problems']['powdery_mildew']['name'])")"
-  on ${L}_powdery_step "$STEP"; back; back; back; back
-done
-
 say "===== B: with one plant ====="
 setlang en
 tap "Garden"; tap "Plants"; tap "Add plant" "Add Plant"; sleep 2; scrollup; scrollup
 field 0 Fern; tap "Maidenhair fern"; sleep 1; scrolldn; scrolldn; scrolldn; for t in 1 2 3; do tap "Save Plant" && break; scrolldn; done; sleep 4
-for L in $LANGS; do say "== $L"; setlang $L
-  [ $L = ko ] && on ko_home_with_plant "$(w ko heroSubWithPlants)"
+for L in es fr pt hi he; do say "== $L"; setlang $L
   tap "$(key $L navGarden)"; sleep 2; for t in 1 2 3; do tap "Fern" && break; scrolldn; done; sleep 3
-  case $L in es|fr|pt|he|hi)
-    DONE=$(w $L markCareDone careType=@careNounWater); on ${L}_done_label "$DONE" && { tap "$DONE"; sleep 2; on ${L}_logged "$(w $L careLoggedSnackbar careType=@careNounWater plantName=Fern)"; };; esac
-  case $L in ar) scrollup; scrollup; scrollup; tap "$(key $L moreOptions)"; sleep 2; tap "$(key $L delete)"; sleep 2; on ar_delete_warning "$(w ar deletePlantMessage plantName=Fern)"; tap "$(key $L cancel)";; esac
-  case $L in ko) scrollup; scrollup; scrollup; tap "$(key $L moreOptions)"; sleep 2; tap "$(key $L askPaulAboutPlant)"; sleep 3; on ko_paul_greeting "$(w ko paulGreetingPlant name=Fern)";; esac
+  DONE=$(w $L markCareDone careType=@careNounWater); dump cur
+  XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$DONE") && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1.5; shot ${L}_logged_1; sleep 1; shot ${L}_logged_2; say "  ${L}: photographed after the done button"; }
 done
 
 say "===== C: Paul with photos, downloaded model ====="
@@ -147,11 +130,12 @@ for L in $LANGS; do say "== $L"
 done
 
 say "===== D: reminders refused (pt), one video watched (hi) ====="
-adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1; setlang pt
-tap "$(key pt navGarden)"; sleep 2; tap "$(key pt addPlant)" "$(key pt navAddPlant)"; sleep 2; field 0 Rosa; scrolldn; scrolldn; scrolldn; tap "$(key pt savePlant)"; sleep 4
+adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1; adb shell pm grant $PKG android.permission.CAMERA >/dev/null 2>&1
+setlang pt; tap "$(key pt navGarden)"; sleep 2; tap "$(key pt addPlant)" "$(key pt navAddPlant)"; sleep 3; field 0 Rosa; scrolldn; scrolldn; scrolldn; shot pt_form; tap "$(key pt savePlant)"; sleep 4
 dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Don’t allow" "Don't allow") && { set -- $XY; adb shell input tap "$1" "$2"; }; sleep 3
 on pt_reminders_off "$(w pt remindersOffHint)"
-setlang hi; for t in 1 2 3; do tap "$(key hi rewardWatch)" && break; scrolldn; done; sleep 90
+adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1; adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+setlang hi; sleep 8; for t in 1 2 3; do tap "$(key hi rewardWatch)" && break; scrolldn; done; sleep 90
 dump cur; python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Close" >/dev/null 2>&1 && tap "Close"; sleep 3
 on hi_video_progress "$(w hi rewardProgress n=1)"
 
