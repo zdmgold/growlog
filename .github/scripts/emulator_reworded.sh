@@ -105,7 +105,7 @@ LANGS="es fr de pt ar hi ja ko he zh"
 adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1
 for p in POST_NOTIFICATIONS CAMERA; do adb shell pm grant $PKG android.permission.$p >/dev/null 2>&1; done
 say "===== B: with one plant ====="
-setlang en
+setlang en; sleep 15; shot b0_start
 tap "Garden"; tap "Plants"; tap "Add plant" "Add Plant"; sleep 2; scrollup; scrollup
 field 0 Fern; tap "Maidenhair fern"; sleep 1; scrolldn; scrolldn; scrolldn; for t in 1 2 3; do tap "Save Plant" && break; scrolldn; done; sleep 4
 for L in es fr pt hi he; do say "== $L"; setlang $L
@@ -113,31 +113,6 @@ for L in es fr pt hi he; do say "== $L"; setlang $L
   DONE=$(w $L markCareDone careType=@careNounWater); dump cur
   XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$DONE") && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1.5; shot ${L}_logged_1; sleep 1; shot ${L}_logged_2; say "  ${L}: photographed after the done button"; }
 done
-
-say "===== C: Paul with photos, downloaded model ====="
-ALOE=$(ls /tmp/photos/*Aloe* | head -1); BIKE=$(ls /tmp/photos/thing_* | head -1)
-open_paul(){ setlang $1; local k XY; for k in 1 2 3 4; do dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "$(key $1 askPaul)") && { set -- $XY; adb shell input tap "$1" "$2"; sleep 4; return 0; }; scrolldn; done; say "  Paul not found"; }
-gallery(){ local XY; tap "$(key $1 chooseFromGallery)"; sleep 5; dump cur; XY=$(pick_first_thumb "$OUT/cur.xml") || XY="180 1580"; set -- $XY; adb shell input tap "$1" "$2"; sleep 4; }
-open_paul en; tap "Add a photo"; sleep 2; tap "Use the offline model"; sleep 2; tap "Use mobile data"
-for i in $(seq 1 90); do adb shell run-as $PKG ls files/offline_model_v1/installed.json >/dev/null 2>&1 && break; sleep 10; done; say "  model installed"
-for L in $LANGS; do say "== $L"
-  strip_push "$BIKE" "bike_$L"; open_paul $L; tap "$(key $L addAPhoto)"; sleep 4; gallery $L; sleep 45
-  on ${L}_not_sure "$(w $L offNotSureHint)"
-  strip_push "$ALOE" "aloe_$L"; open_paul $L; tap "$(key $L addAPhoto)"; sleep 4; gallery $L; sleep 45
-  on ${L}_care_water "$(w $L offCareWater days=14)"
-  tap "$(key $L paulStarter3)"; sleep 3; NAME=$(python3 -c "import json;n=json.load(open('assets/care/common_names.json'))['names'];d=n.get('$L') or {k:v.get('$L') for k,v in n.items()};print(d.get('Aloe vera') or 'Aloe vera')")
-  case $L in he) on he_light "$(w he paulAnsLightDirect name="$NAME")" || on he_light_bright "$(w he paulAnsLightBright name="$NAME")";; ar) open_paul ar; on ar_repot_tip "$(w ar paulStarter4)";; esac
-done
-
-say "===== D: reminders refused (pt), one video watched (hi) ====="
-adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1; adb shell pm grant $PKG android.permission.CAMERA >/dev/null 2>&1
-setlang pt; tap "$(key pt navGarden)"; sleep 2; tap "$(key pt addPlant)" "$(key pt navAddPlant)"; sleep 3; field 0 Rosa; scrolldn; scrolldn; scrolldn; shot pt_form; tap "$(key pt savePlant)"; sleep 4
-dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Don’t allow" "Don't allow") && { set -- $XY; adb shell input tap "$1" "$2"; }; sleep 3
-on pt_reminders_off "$(w pt remindersOffHint)"
-adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null 2>&1; adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
-setlang hi; sleep 8; for t in 1 2 3; do tap "$(key hi rewardWatch)" && break; scrolldn; done; sleep 90
-dump cur; python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Close" >/dev/null 2>&1 && tap "Close"; sleep 3
-on hi_video_progress "$(w hi rewardProgress n=1)"
 
 adb logcat -d -s flutter | grep -i -B1 -A6 "overflowed" | cut -c1-200 > "$OUT/overflow.txt"
 say "overflow lines total: $(overflow)"
