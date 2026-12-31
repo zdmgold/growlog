@@ -1,0 +1,14 @@
+===== B: with one plant =====
+== es
+  es: photographed after the done button
+== fr
+  fr: photographed after the done button
+== pt
+  pt: photographed after the done button
+== hi
+  (interstitial showing: closing it)
+  hi: photographed after the done button
+== he
+  he: photographed after the done button
+overflow lines total: 0
+SUMMARY pass=0 fail=0 notfound=0
