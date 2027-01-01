@@ -1,0 +1,77 @@
+apk: 114425288 build/app/outputs/flutter-apk/app-release.apk | siblings: .:4096 ..:4096 app-release.apk:114425288 app-release.apk.sha1:40 
+install: Success
+shot 01_home
+  (interstitial showing: closing it)
+tapped (540,1144)
+shot 02_gate
+tapped (540,1719)
+shot 03_network_choice
+tapped (540,1988)
+shot 04_downloading
+progress: 57 MB of 309 MB · 18%
+model installed after 146s
+run-as: package not debuggable: com.zdmgold.growlog
+shot 05_after_download
+shot 06_analyzing
+result: not sure after 47s (emulator CPU, debug build)
+shot 07_result
+screen text: Identify | I'm not sure what this is | It doesn't look like a plant I know yet. Try a closer photo of a leaf or the whole plant in good light. | Take another photo | %3Fgclid%3DEAIaIQobChMIg-vNwOn_mAMVZ4_uAR0D8jszEAEYASAAEgLAUPD_BwE | Test Ad
+== photo 0_Monstera_deliciosa ==
+  (interstitial showing: closing it)
+tapped (268,1310)
+shot photo_0_Monstera_deliciosa_picker
+picked thumbnail at (177,1586)
+photo 0_Monstera_deliciosa -> guesses shown after 33s
+shot photo_0_Monstera_deliciosa_result
+  screen: Identify | Looks like this | Identified on this phone. Pick another if it is not right. | Tree philodendron&#10;Philodendron bipinnatifidum&#10;Likely · 68% | Japanese aralia&#10;Fatsia japonica&#10;16% | Parlor palm&#10;Chamaedorea elegans&#10;4% | Care starting points&#10;Water about every 7 days&#10;Feed about every 30 days&#10;Bright, indirect light&#10;General guidance. You can change it on the plant page. | %3F
+== photo 1_Aloe_vera ==
+  (interstitial showing: closing it)
+tapped (268,1310)
+shot photo_1_Aloe_vera_picker
+picked thumbnail at (177,1586)
+photo 1_Aloe_vera -> guesses shown after 33s
+shot photo_1_Aloe_vera_result
+  screen: Identify | Looks like this | Identified on this phone. Pick another if it is not right. | Aloe vera&#10;Aloe vera&#10;Likely · 89% | Snake plant&#10;Dracaena trifasciata&#10;3% | Dragon tree&#10;Dracaena marginata&#10;3% | Care starting points&#10;Water about every 14 days&#10;Feed about every 60 days&#10;Bright, indirect light&#10;General guidance. You can change it on the plant page. | %3Fgclid%3DEAIaIQobChMI2e3vju
+== save test: scrolling to Save to garden ==
+tapped (540,1985)
+shot photo_1_Aloe_vera_after_save
+alarms mentioning the app after save: 6
+tapped (324,2016)
+shot garden_after_save
+  garden screen: GrowLog | Change language | Switch to dark theme | Settings | Good morning | Your garden is up to date | PLANT SCAN | Scan a plant | Point your camera to identify it, check its health and get care steps. | Open camera&#10;Open camera | Gallery&#10;Gallery | My scans&#10;My scans | Ask Paul&#10;Ask Paul | Offline model ready&#10;Offline model ready | Today’s care | See All | Home&#10;Home | Garden&#10;Garden | Schedul
+== photo 2_Epipremnum_aureum ==
+  (interstitial showing: closing it)
+tapped (268,1310)
+shot photo_2_Epipremnum_aureum_picker
+picked thumbnail at (177,1586)
+photo 2_Epipremnum_aureum -> guesses shown after 36s
+shot photo_2_Epipremnum_aureum_result
+  screen: Identify | Which one is it? | These are the closest matches. Tap the right one. | Pothos&#10;Epipremnum aureum&#10;49% | Blushing philodendron&#10;Philodendron erubescens&#10;22% | Tree philodendron&#10;Philodendron bipinnatifidum&#10;6% | Health isn't checked offline. After saving, use Doctor on the plant with an AI key for a health check. | Save to garden | %3Fgclid%3DEAIaIQobChMI75z8wur_mAMVpTVECB2_wDQOEAEYASAAEgI
+== photo 3_Zamioculcas_zamiifolia ==
+  (interstitial showing: closing it)
+tapped (268,1310)
+shot photo_3_Zamioculcas_zamiifolia_picker
+picked thumbnail at (177,1586)
+photo 3_Zamioculcas_zamiifolia -> guesses shown after 38s
+shot photo_3_Zamioculcas_zamiifolia_result
+  screen: Identify | Looks like this | Identified on this phone. Pick another if it is not right. | ZZ plant&#10;Zamioculcas zamiifolia&#10;Likely · 100% | Flaming Katy&#10;Kalanchoe blossfeldiana&#10;0% | Mini monstera&#10;Rhaphidophora tetrasperma&#10;0% | Care starting points&#10;Water about every 14 days&#10;Feed about every 60 days&#10;Medium light&#10;General guidance. You can change it on the plant page. | %3Fgclid%3DEA
+== photo 4_Ficus_lyrata ==
+  (interstitial showing: closing it)
+tapped (268,1310)
+shot photo_4_Ficus_lyrata_picker
+picked thumbnail at (177,1586)
+photo 4_Ficus_lyrata -> guesses shown after 31s
+shot photo_4_Ficus_lyrata_result
+  screen: Identify | Looks like this | Identified on this phone. Pick another if it is not right. | Rubber plant&#10;Ficus elastica&#10;Likely · 76% | Fiddle-leaf fig&#10;Ficus lyrata&#10;17% | Chinese banyan&#10;Ficus microcarpa&#10;4% | Care starting points&#10;Water about every 8 days&#10;Feed about every 45 days&#10;Bright, indirect light&#10;General guidance. You can change it on the plant page. | %3Fgclid%3DEAIaIQobChMI4
+== scans history check ==
+  (interstitial showing: closing it)
+tapped (972,2016)
+shot scans_list
+PASS: 4 offline scan(s) listed with the On this phone tag
+tapped (540,1788)
+shot scans_reopen
+PASS: saved offline scan reopened with its guesses
+  Native Heap    50276    50212       16       46    51472    64132    58197     2047
+         Native Heap:    50212                          51472
+           TOTAL PSS:   203619            TOTAL RSS:   336988       TOTAL SWAP PSS:      479
+error lines: 0
