@@ -179,6 +179,9 @@ class RewardedService extends ChangeNotifier {
   Future<RewardShowResult> earnForTest() => _applyEarned();
 
   @visibleForTesting
+  void setAdForTest(RewardedAd ad) => _ad = ad;
+
+  @visibleForTesting
   void setStateForTest(RewardState s) {
     _state = s;
     _applyAdFree();
