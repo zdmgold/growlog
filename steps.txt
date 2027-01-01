@@ -1,0 +1,19 @@
+===== multi-provider: connect Groq first =====
+  key typed: 56 of 56 characters (attempt 1)
+PASS: groq connected
+===== connect Google Gemini second =====
+  key typed: 53 of 53 characters (attempt 1)
+  connect problem for Google Gemini: Back || Connect AI || Connected to Groq | Model | qwen/qwen3.8-27b || Remove key || Switch provider || Anthropic (Claude) | Pay as you go || OpenAI | Pay as you go || Google Gemini | Free tier available | Free tier available | This key has reached its limit. Wait a while, or use another provider. ||
+FAIL: gemini connected as the active provider
+  screen: Back || Connect AI || Connected to Groq | Model | qwen/qwen3.8-27b || Remove key || Switch provider || Anthropic (Claude) | Pay as you go || OpenAI | Pay as you go || Google Gemini | Free tier available | Free tier available | This key has reached its limit. Wait a while, or use another provider. || ••••••••••••••••••••••••••••••••••••••••••••••••••••• || Show key || Paste || Get a key || Connect || xAI (Grok) | Check pricing || Mistral | Check pricing || Groq | Free tier available | Active
+  Gemini did not connect (likely quota): Groq must still be active and saved
+===== restart: the active provider and the saved key survive =====
+  (interstitial showing: closing it)
+PASS: after a restart Home shows Groq as connected
+PASS: Connect AI shows Groq active after a restart
+===== remove the active key: none stays active =====
+PASS: removing the active key leaves no provider connected
+overflow lines total: 0
+GrowLog-related error lines: 0
+keys leaked into report files: 0
+SUMMARY pass=4 fail=1 notfound=0
