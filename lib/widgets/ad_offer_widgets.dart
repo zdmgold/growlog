@@ -347,7 +347,9 @@ class RewardOfferCard extends StatelessWidget {
                   ),
                 IconButton(
                   onPressed: AdOfferController.instance.hideCard,
-                  icon: const Icon(PhosphorRegular.x, size: 18),
+                  icon: Icon(PhosphorRegular.x,
+                      size: 18,
+                      semanticLabel: MaterialLocalizations.of(context).closeButtonTooltip),
                   constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 ),
               ],

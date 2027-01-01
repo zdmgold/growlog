@@ -1,18 +1,23 @@
 # Outstanding ledger
 
-Items below stay open until the owner closes them. Nothing here has been done.
+## Open now (31 Dec 2026)
+Owner:
+- Test a new build on a phone (camera, ads, Remove Ads purchase, reminders after restart, review popup).
+- AdMob: consent message and real app and ad unit IDs (everything uses Google's test IDs).
+- Play Console: upload key registration, Data safety form, listings.
+- Decisions: iOS 16 minimum; model hosting; iNaturalist terms.
+- App Store badge link, once there is a listing.
+Needs someone else:
+- Native-speaker review of translations (including two Hebrew plant terms) and of care and symptom advice.
+- Gemini Doctor check (quota). Several providers never tried with a real key.
+Not seen in any test:
+- "Which one is it?" inside Paul's chat; a video closed before its reward; screen-reader use on a real device.
+- Messages: ad-free until tomorrow, hourly limit, AI errors, interrupted download, pruning reminder, "looks healthy".
+Parked:
+- Onboarding slides (item 17), until real users have tried the app.
 
-## Decisions and items that belong to the owner
-1. iOS 16 minimum. The ONNX plugin requires it, so iPhones on iOS 15 lose support.
-2. iOS tracking prompt. The plist and the privacy page promise it, but no code shows it.
-3. Ad consent message. The consent step was rebuilt in Phase 5 (Google's consent form, failure
-   handling, Settings "Privacy choices" row) and was only exercised with Google's TEST form on the
-   emulator. A live form needs a consent message created in your AdMob account (Privacy and
-   messaging) and your real AdMob app ID.
-4. Model hosting: GitHub release (today) or Cloudflare R2.
-5. iNaturalist terms: BioCLIP 2's training data question.
-6. Real AdMob IDs (the build uses Google's test IDs).
-7. Play Console: registering the upload key and entering the Data safety form.
+## Earlier record
+The iOS tracking prompt is built. Items below are history; where they differ from "Open now", that section is current.
 
 ## Keyed comparison run
 8. DONE (Groq runs 47762722386, 47993143131, 48151190965, 49030234532; Gemini run 47568497701; crosscheck run 49200806935): offline model versus own AI key
