@@ -1,0 +1,1 @@
+PASS: the Home card's X is labelled Close
