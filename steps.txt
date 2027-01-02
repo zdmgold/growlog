@@ -1,0 +1,38 @@
+before start:
+  flutter_assets
+  notes_keep.txt
+  plant_aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jpg
+  plant_cccccccc-cccc-4ccc-8ccc-cccccccccccc.jpg
+  res_timestamp-1-1798880052007
+  scan_bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb.jpg
+after start:
+  flutter_assets
+  notes_keep.txt
+  plant_cccccccc-cccc-4ccc-8ccc-cccccccccccc.jpg
+  res_timestamp-1-1798880052007
+PASS: old orphan plant photo swept
+PASS: old orphan scan photo swept
+PASS: fresh orphan kept (Undo window)
+PASS: non-photo file untouched
+  (interstitial showing: closing it)
+NOT FOUND: Clear All Data
+NOT FOUND: Delete Clear
+after Clear All Data:
+  flutter_assets
+  notes_keep.txt
+  plant_cccccccc-cccc-4ccc-8ccc-cccccccccccc.jpg
+  plant_dddddddd-dddd-4ddd-8ddd-dddddddddddd.jpg
+  res_timestamp-1-1798880052007
+FAIL: app photo files remain after Clear All Data
+PASS: non-photo file still untouched
+== storage row ==
+  (interstitial showing: closing it)
+NOT FOUND: Wait
+PASS: storage row shows a size to clear
+PASS: row says nothing left to clear
+PASS: temp file and unused photo removed by Clear
+free space as the plugin reported it:
+  01-02 08:57:15.761  6888  6888 I flutter : StorageCheck free space: 4518.37890625 MB
+free space as the system reports it:
+  /dev/block/dm-40   6082144 1313084   4626848  23% /data/user/0
+error lines: 0
