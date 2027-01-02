@@ -1,0 +1,17 @@
+      operation=PendingIntent{59e3bcf: PendingIntentRecord{bb2b95c com.google.android.apps.wellbeing broadcastIntent}}
+    RTC_WAKEUP #47: Alarm{8bb2465 type 0 origWhen 1800089762000 whenElapsed 1210063584 com.zdmgold.growlog}
+      tag=*walarm*:com.zdmgold.growlog/com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver
+      type=RTC_WAKEUP origWhen=2027-01-16 08:56:02.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+13d23h59m44s36ms app_standby=-14s990ms device_idle=-- battery_saver=-14s990ms tare=-14s990ms
+      whenElapsed=+13d23h59m44s36ms maxWhenElapsed=+14d0h59m44s36ms
+      operation=PendingIntent{7e3753a: PendingIntentRecord{e6cc5eb com.zdmgold.growlog broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    RTC_WAKEUP #48: Alarm{7600f48 type 0 origWhen 1804064162000 whenElapsed 5184463584 com.zdmgold.growlog}
+      tag=*walarm*:com.zdmgold.growlog/com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver
+      type=RTC_WAKEUP origWhen=2027-03-03 08:56:02.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+59d23h59m44s36ms app_standby=-14s992ms device_idle=-- battery_saver=-14s992ms tare=-14s992ms
+      whenElapsed=+59d23h59m44s36ms maxWhenElapsed=+60d0h59m44s36ms
+      operation=PendingIntent{23ea1e1: PendingIntentRecord{f03ab06 com.zdmgold.growlog broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #49: Alarm{f4fd5c7 type 2 origWhen 315360065827 whenElapsed 315360065827 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms/.auth.proximity.firstparty.SystemMemoryCacheService
