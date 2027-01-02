@@ -1,0 +1,12 @@
+===== Paul's 'Which one is it?' =====
+  model installed
+  (interstitial showing: closing it)
+  0_Monstera_deliciosa.jpg: Back || Paul | Works offline || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || Tree philodendron (Philodendron bipinnatifidum) | Likely · 68% | Water about every 7 days | Feed about every 30 days || 
+  (interstitial showing: closing it)
+  1_Aloe_vera.jpg: Back || Paul | Works offline || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || Aloe vera (Aloe vera) | Likely · 89% | Water about every 14 days | Feed about every 60 days || How often should I water 
+  (interstitial showing: closing it)
+  2_Epipremnum_aureum.jpg: Back || Paul | Works offline || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || Which one is it? These are the closest matches. Tap the right one. || Pothos | Pothos || Blushing philodendron | Blushin
+PASS: an unsure photo asks 'Which one is it?' in the chat
+PASS: tapping a choice gives that plant's care
+  after: Back || Paul | Works offline || Clear chat || I am Paul. Ask me about watering, light, pests, or anything that looks wrong with a plant. || Which one is it? These are the closest matches. Tap the right one. || Pothos (Epipremnum aureum) | Water about every 8 days | Feed about every 45 days || How often should I water it? | How often should I water it? || How often should I feed it? | How often sho
+SUMMARY pass=2 fail=0 notfound=0
