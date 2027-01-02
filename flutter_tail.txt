@@ -1,0 +1,6 @@
+01-02 09:02:23.904  7949  7970 D FlutterJNI: Beginning load of flutter...
+01-02 09:02:23.916  7949  7970 D FlutterJNI: flutter (null) was loaded normally!
+01-02 09:02:23.977  7949  7974 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-02 09:02:24.059  7949  7980 I flutter : The Dart VM service is listening on http://127.0.0.1:35935/IlrTLDA_c8w=/
+01-02 09:02:28.012  7949  7949 I flutter : IAP not available on this device
+01-02 09:02:28.810  7949  7949 I flutter : Consent outcome: failed=false canRequestAds=true requestAds=true privacyOptions=false

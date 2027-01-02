@@ -1,0 +1,43 @@
+install: Success
+cold start (debug build): WaitTime: 11392 
+shot 01_home 284876B
+  (interstitial showing: closing it)
+labels on home: Pixel Launcher isn't responding | Close app | Wait
+NOT FOUND: Garden
+NOT FOUND: Schedule
+NOT FOUND: Scans
+NOT FOUND: Home
+NOT FOUND: Change language
+  (interstitial showing: closing it)
+NOT FOUND: Settings
+NOT FOUND: Add your API key Connect AI
+tapped (540,1144)
+shot 09_camera 286412B
+NOT FOUND: Garden
+tapped (540,1144)
+shot 12_scan_without_key 285413B
+== reminder test ==
+[denied] appops exact alarm: No operations. Default mode: default 
+  (interstitial showing: closing it)
+NOT FOUND: Garden
+shot 13_denied_form 284820B
+  (interstitial showing: closing it)
+NOT FOUND: Save Plant
+[denied] alarms for app: 0
+[denied] reminder error lines: 0
+[granted] appops exact alarm: No operations. Default mode: default 
+  (interstitial showing: closing it)
+NOT FOUND: Garden
+shot 13_granted_form 284372B
+  (interstitial showing: closing it)
+NOT FOUND: Save Plant
+[granted] alarms for app: 0
+[granted] reminder error lines: 0
+process alive: 7949
+  Native Heap    52963    52884       60       20    54136    86472    59907    23126
+           Java Heap:    18024                          32764
+         Native Heap:    52884                          54136
+            Graphics:        0                              0
+           TOTAL PSS:   470209            TOTAL RSS:   589716       TOTAL SWAP PSS:      175
+error lines: 0
+ads log lines: 0
