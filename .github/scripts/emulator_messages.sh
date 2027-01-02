@@ -215,6 +215,7 @@ PYZ
 )
 adb shell settings put global auto_time_zone 0; adb shell cmd alarm set-timezone "${TZ_LATE:-Etc/GMT-12}" >/dev/null 2>&1; sleep 5; say "  zone ${TZ_LATE:-none}; device time: $(adb shell date | tr -d '\r')"
 fresh
+for i in $(seq 1 24); do dump cur; grep -q "short videos" "$OUT/cur.xml" && break; scrolldn; sleep 5; [ $((i % 4)) = 0 ] && launch 5; done; shot 05a_offer
 watch(){ local k; for k in 1 2 3; do tap "$1" && break; scrolldn; done; sleep 75; close_ad; sleep 4; }
 watch "Watch"; watch "Watch"; see "Ad-free until tomorrow" 4; chk "ad-free time past midnight says tomorrow" $?; shot 05_tomorrow
 watch "Watch more"; see "tomorrow" 2; say "  tomorrow after three videos: $?"; watch "Watch more"; see "all for this hour" 5; chk "after four videos it says that's all for this hour" $?; shot 06_hour_limit; dump cur; say "  screen: $(screentext "$OUT/cur.xml" | cut -c1-300)"
@@ -222,7 +223,14 @@ watch "Watch more"; see "tomorrow" 2; say "  tomorrow after three videos: $?"; w
 say "===== pruning reminder ====="
 fresh; tap "Garden"; tap "Plants"; tap "Add plant" "Add Plant"; sleep 3
 XY=$(dump cur; python3 .github/scripts/ui_edit.py "$OUT/cur.xml" 0) && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1; adb shell input text Rosa; sleep 1; adb shell input keyevent 4; sleep 1; }
-for t in 1 2 3 4; do dump cur; grep -q "Prune" "$OUT/cur.xml" && break; scrolldn; done; tap "Prune"; sleep 1; for t in 1 2 3; do scrolldn; tap "Save Plant" && break; done; sleep 8
+for t in 1 2 3 4; do dump cur; grep -q "Prune" "$OUT/cur.xml" && break; scrolldn; done; dump cur; XY=$(python3 - "$OUT/cur.xml" <<'PYX'
+import re,sys
+import xml.etree.ElementTree as ET
+for n in ET.parse(sys.argv[1]).getroot().iter("node"):
+    if (n.get("content-desc") or n.get("text") or "").startswith("Prune"):
+        l,t,r,b=map(int,re.findall(r"\d+",n.get("bounds"))); print(950,(t+b)//2); break
+PYX
+); [ -n "$XY" ] && { set -- $XY; adb shell input tap "$1" "$2"; }; sleep 2; shot 07b_prune_on; for t in 1 2 3; do scrolldn; tap "Save Plant" && break; done; sleep 8
 adb root >/dev/null 2>&1; sleep 5; adb shell settings put global auto_time 0; shot 07a_before_jump; say "  alarms before the jump: $(adb shell dumpsys alarm | grep -c "$PKG")"; adb shell dumpsys alarm | grep -B2 -A3 "$PKG" | head -30 > "$OUT/alarms.txt"
 Y=$(( $(adb shell date +%Y | tr -d '\r') + 1 )); adb shell "date 12012340$Y" >/dev/null 2>&1; say "  clock moved to: $(adb shell date)"
 R=1; for i in $(seq 1 30); do adb shell dumpsys notification --noredact | grep -q "Time to prune" && { R=0; break; }; sleep 10; done
