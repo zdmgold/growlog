@@ -153,7 +153,7 @@ adb shell cmd locale set-app-locales $PKG --locales en >/dev/null 2>&1; launch 2
 for i in $(seq 1 90); do adb shell run-as $PKG ls files/offline_model_v1/installed.json >/dev/null 2>&1 && break; sleep 10; done; say "  model installed"; sleep 6; adb shell input keyevent 4; sleep 2
 FOUND=1; n=0
 for f in $(ls /tmp/photos/*Epipremnum* /tmp/photos/*Monstera* /tmp/photos/*.jpg 2>/dev/null | awk '!x[$0]++'); do
-  n=$((n+1)); adb shell am force-stop $PKG; launch 20; open_paul; strip_push "$f" "pick$n"; tap "Add a photo"; sleep 4; pick_gallery; sleep 40; dump cur
+  n=$((n+1)); adb shell am force-stop $PKG; launch 20; open_paul; strip_push "$f" "pick$n"; tap "Add a photo"; sleep 4; pick_gallery; for k in $(seq 1 40); do sleep 4; dump cur; grep -qE "Which one is it|Likely|not sure" "$OUT/cur.xml" && break; done
   say "  $(basename $f): $(screentext "$OUT/cur.xml" | cut -c1-260)"
   grep -q "Which one is it" "$OUT/cur.xml" && { FOUND=0; break; }
 done

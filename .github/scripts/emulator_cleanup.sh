@@ -48,7 +48,7 @@ make "plant_$U4.jpg" "$(date -u '+%Y-%m-%d %H:%M:%S')"
 shot 01_before_clear
 dump cur; XY=$(python3 .github/scripts/ui_tap.py "$OUT/cur.xml" "Settings" "settings") && { set -- $XY; adb shell input tap "$1" "$2"; sleep 2; }
 adb shell input swipe 540 1700 540 600 300; sleep 1
-tap "Clear All Data" ; sleep 2; shot 02_confirm
+for i in 1 2 3 4 5 6; do dump cur; grep -q "Clear All Data" "$OUT/cur.xml" && break; adb shell input swipe 540 1700 540 700 300; sleep 1; done; tap "Clear All Data" ; sleep 2; shot 02_confirm
 tap "Delete" "Clear" ; sleep 4; shot 03_after_clear
 say "after Clear All Data:"; ls_docs | sed 's/^/  /' | tee -a "$LOG"
 B=$(ls_docs)

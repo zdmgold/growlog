@@ -174,7 +174,7 @@ sleep 5; adb shell input keyevent 4; sleep 2
 
 say "===== connect Groq (Home > Ask Paul > Add your API key) ====="
 launch 18
-tap "Ask Paul" || say "  Ask Paul not found"; sleep 3
+tap "Settings" || say "  Settings not found"; sleep 3
 tap "Add your API key" || say "  Add your API key not found"; sleep 3
 connect_tile "Groq" "$GROQ_K" "Connected to Groq"; chk "groq connected with the offline model installed" $?
 adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2

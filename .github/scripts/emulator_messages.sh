@@ -158,7 +158,7 @@ fresh; to_groq; type_key gsk_thisIsNotARealKey123; see "not accepted" 10; chk "a
 air enable; type_key gsk_thisIsNotARealKey123; see "Could not reach the AI service" 20; chk "no network says the service can't be reached" $?; shot 02_no_network; air disable; sleep 8
 
 say "===== download cut off ====="
-fresh; open_paul; tap "Add a photo"; sleep 2; tap "Use the offline model"; sleep 2; tap "Use mobile data"; sleep 10; air enable
+fresh; sleep 10; open_paul; tap "Add a photo"; sleep 2; tap "Use the offline model"; sleep 2; tap "Use mobile data"; sleep 10; air enable
 see "cut short|No internet|timed out|could not be reached|interrupted" 45; chk "a cut download says what happened" $?; shot 03_cut; dump cur; say "  screen: $(screentext "$OUT/cur.xml" | cut -c1-300)"; air disable; sleep 8
 
 say "===== Doctor on a healthy plant ====="
@@ -195,19 +195,30 @@ XY=$(dump cur; python3 .github/scripts/ui_edit.py "$OUT/cur.xml" 0) && { set -- 
 for t in 1 2 3; do scrolldn; tap "Save Plant" && break; done; sleep 5
 ALOE=$(ls /tmp/photos/*Aloe* | head -1); strip_push "$ALOE" msg_aloe
 tap "Aloe"; sleep 4; for t in 1 2 3 4; do dump cur; grep -q "Check health" "$OUT/cur.xml" && break; scrolldn; done; tap "Check health"; sleep 5; pick_gallery; sleep 40
-adb shell input keyevent 4; sleep 4; for t in 1 2 3 4; do see "Looking healthy" 1 && break; scrolldn; done; see "Looking healthy" 2; chk "Doctor history shows 'Looking healthy'" $?; shot 04_healthy; dump cur; say "  screen: $(screentext "$OUT/cur.xml" | cut -c1-400)"
+adb shell input keyevent 4; sleep 4; for t in 1 2 3 4 5 6 7 8; do see "Looking healthy" 1 && break; scrolldn; done; see "Looking healthy" 2; chk "Doctor history shows 'Looking healthy'" $?; shot 04_healthy; dump cur; say "  screen: $(screentext "$OUT/cur.xml" | cut -c1-400)"
 
 say "===== ad limits, with the clock near midnight ====="
-adb root >/dev/null 2>&1; sleep 5; adb shell settings put global auto_time 0; adb shell "date $(adb shell date +%m%d | tr -d '\r')2340" >/dev/null 2>&1; say "  clock: $(adb shell date)"
+# A time zone where it is late evening now: the real clock stays, so ads still load.
+TZ_LATE=$(python3 - <<'PYZ'
+import datetime,zoneinfo
+now=datetime.datetime.now(datetime.timezone.utc)
+z=[n for n in sorted(zoneinfo.available_timezones()) if "/" in n]
+for n in z:
+    t=now.astimezone(zoneinfo.ZoneInfo(n))
+    if t.hour==23 and 35<=t.minute<=57: print(n); break
+PYZ
+)
+adb shell settings put global auto_time_zone 0; adb shell cmd alarm set-timezone "${TZ_LATE:-Etc/GMT-12}" >/dev/null 2>&1; sleep 5; say "  zone ${TZ_LATE:-none}; device time: $(adb shell date | tr -d '\r')"
 fresh
 watch(){ local k; for k in 1 2 3; do tap "$1" && break; scrolldn; done; sleep 75; close_ad; sleep 4; }
 watch "Watch"; watch "Watch"; see "Ad-free until tomorrow" 4; chk "ad-free time past midnight says tomorrow" $?; shot 05_tomorrow
-watch "Watch more"; watch "Watch more"; see "all for this hour" 5; chk "after four videos it says that's all for this hour" $?; shot 06_hour_limit; dump cur; say "  screen: $(screentext "$OUT/cur.xml" | cut -c1-300)"
+watch "Watch more"; see "tomorrow" 2; say "  tomorrow after three videos: $?"; watch "Watch more"; see "all for this hour" 5; chk "after four videos it says that's all for this hour" $?; shot 06_hour_limit; dump cur; say "  screen: $(screentext "$OUT/cur.xml" | cut -c1-300)"
 
 say "===== pruning reminder ====="
 fresh; tap "Garden"; tap "Plants"; tap "Add plant" "Add Plant"; sleep 3
 XY=$(dump cur; python3 .github/scripts/ui_edit.py "$OUT/cur.xml" 0) && { set -- $XY; adb shell input tap "$1" "$2"; sleep 1; adb shell input text Rosa; sleep 1; adb shell input keyevent 4; sleep 1; }
 for t in 1 2 3 4; do dump cur; grep -q "Prune" "$OUT/cur.xml" && break; scrolldn; done; tap "Prune"; sleep 1; for t in 1 2 3; do scrolldn; tap "Save Plant" && break; done; sleep 8
+adb root >/dev/null 2>&1; sleep 5; adb shell settings put global auto_time 0; shot 07a_before_jump; say "  alarms before the jump: $(adb shell dumpsys alarm | grep -c "$PKG")"; adb shell dumpsys alarm | grep -B2 -A3 "$PKG" | head -30 > "$OUT/alarms.txt"
 Y=$(( $(adb shell date +%Y | tr -d '\r') + 1 )); adb shell "date 12012340$Y" >/dev/null 2>&1; say "  clock moved to: $(adb shell date)"
 R=1; for i in $(seq 1 30); do adb shell dumpsys notification --noredact | grep -q "Time to prune" && { R=0; break; }; sleep 10; done
 chk "the pruning reminder arrives with its text" $R; adb shell cmd statusbar expand-notifications; sleep 3; shot 07_prune; adb shell cmd statusbar collapse
