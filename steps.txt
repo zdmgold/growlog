@@ -1,0 +1,91 @@
+===== wrong key, then no network =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+PASS: a wrong key says it was not accepted
+PASS: no network says the service can't be reached
+===== download cut off =====
+  NOT FOUND: Ask Paul
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  NOT FOUND: Add a photo
+  (app not in front -> relaunching)
+  NOT FOUND: Use the offline model
+  (app not in front -> relaunching)
+  NOT FOUND: Use mobile data
+FAIL: a cut download says what happened
+     screen: GrowLog || Change language || Switch to dark theme || Settings || Good morning || Scan or add a plant to begin your garden || PLANT SCAN || Scan a plant || Identify a plant, check its health and start its care plan. || Open camera | Open camera || Gallery | Gallery || My scans | My scans || Ask Paul | Ask Paul || Set up plant identification | Download the offline model or connect your own AI key |
+  screen: GrowLog || Change language || Switch to dark theme || Settings || Good morning || Scan or add a plant to begin your garden || PLANT SCAN || Scan a plant || Identify a plant, check its health and start its care plan. || Open camera | Open camera || Gallery | Gallery || My scans | My scans || Ask Paul
+===== Doctor on a healthy plant =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  NOT FOUND: Use my own AI key
+  (app not in front -> relaunching)
+  tapped the key field at (459,1383)
+  key typed: 56 of 56 characters (attempt 1)
+connect result: connected
+PASS: Groq connects
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  NOT FOUND: Save Plant
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+PASS: Doctor history shows 'Looking healthy'
+  screen: Back || More options || Log care now || Log Watering | Water || Log Fertilizing | Fertilize || Log Misting | Mist || Log Repotting | Repot || Log Pruning | Prune || Log Treatment | Treat || Growth || Add Photo || Add a photo now and another later to see how Aloe grows. Tap Add photo. || Doctor || Take a photo and check how Aloe is doing. Each check is kept here. || Check health || Symptom checker 
+===== ad limits, with the clock near midnight =====
+  zone Pacific/Marquesas; device time: Fri Jan  1 23:43:14 -0930 2027
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  NOT FOUND: Watch
+  (app not in front -> relaunching)
+  NOT FOUND: Watch
+  (app not in front -> relaunching)
+  NOT FOUND: Watch
+  (app not in front -> relaunching)
+  NOT FOUND: Watch
+  (app not in front -> relaunching)
+  NOT FOUND: Watch
+  (app not in front -> relaunching)
+  NOT FOUND: Watch
+FAIL: ad-free time past midnight says tomorrow
+     screen: Identify a plant, check its health and start its care plan. || Open camera | Open camera || Gallery | Gallery || My scans | My scans || Ask Paul | Ask Paul || Set up plant identification | Download the offline model or connect your own AI key || My Garden || Your garden is empty || Plants you add appear here as specimen cards. || Add Plant || Home | Home || Garden | Garden || Scan a plant || Sched
+  (app not in front -> relaunching)
+  NOT FOUND: Watch more
+  (app not in front -> relaunching)
+  NOT FOUND: Watch more
+  (app not in front -> relaunching)
+  NOT FOUND: Watch more
+  tomorrow after three videos: 1
+  (app not in front -> relaunching)
+  NOT FOUND: Watch more
+  (app not in front -> relaunching)
+  NOT FOUND: Watch more
+  (app not in front -> relaunching)
+  NOT FOUND: Watch more
+FAIL: after four videos it says that's all for this hour
+     screen: Identify a plant, check its health and start its care plan. || Open camera | Open camera || Gallery | Gallery || My scans | My scans || Ask Paul | Ask Paul || Set up plant identification | Download the offline model or connect your own AI key || My Garden || Your garden is empty || Plants you add appear here as specimen cards. || Add Plant || Home | Home || Garden | Garden || Scan a plant || Sched
+  screen: Identify a plant, check its health and start its care plan. || Open camera | Open camera || Gallery | Gallery || My scans | My scans || Ask Paul | Ask Paul || Set up plant identification | Download the offline model or connect your own AI key || My Garden || Your garden is empty || Plants you add ap
+===== pruning reminder =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  alarms before the jump: 6
+  clock moved to: Fri Dec  1 23:40:00 -0930 2028
+FAIL: the pruning reminder arrives with its text
+     screen: Back || Add Plant || Water every | days || 7 || Water every || Fertilize every | days || 30 || Fertilize every || Mist every | Mist every || Repot every | Repot every || Prune every | Prune every || Treat every | Treat every || Save Plant || %3Fgclid%3DEAIaIQobChMIlqu5va2CmQMVqwlWBR3fqQGcEAEYASAAEgKV2PD_BwE || Test Ad
+SUMMARY pass=4 fail=4 notfound=17
+key in report files: 0
