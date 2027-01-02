@@ -10,7 +10,12 @@ adb install -r -g "$APK" >/dev/null 2>&1
 adb shell settings put global hide_error_dialogs 1
 shot(){ adb exec-out screencap -p > "$OUT/$1.png"; }
 _dump_raw(){ for i in 1 2 3; do adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && break; sleep 2; done; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1; }
-dump(){ _dump_raw "$@"; guard_ad "${1:-cur}"; }
+# The emulator's launcher sometimes hangs and covers the app with a box: dismiss it and read again.
+anr(){ local f="$OUT/${1:-cur}.xml" xy
+  grep -q "responding" "$f" 2>/dev/null || return 0
+  xy=$(python3 .github/scripts/ui_tap.py "$f" "Wait") && adb shell input tap $xy >/dev/null 2>&1
+  sleep 3; _dump_raw "${1:-cur}"; }
+dump(){ _dump_raw "$@"; anr "${1:-cur}"; guard_ad "${1:-cur}"; }
 # An interstitial can appear after the first 4 minutes (any tab switch). Close it wherever it shows up.
 guard_ad(){ local f="$OUT/${1:-cur}.xml" xy n
   [ -f "$f" ] || f="$OUT/cur.xml"
