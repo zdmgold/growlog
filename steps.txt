@@ -1,0 +1,86 @@
+===== download the offline model (English) =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+model installed after 91s
+model installed: yes
+total 301616
+drwx------ 2 u0_a192 u0_a192      4096 2027-01-02 03:42 .
+drwxrwx--x 3 u0_a192 u0_a192      4096 2027-01-02 03:39 ..
+-rw------- 1 u0_a192 u0_a192 308645666 2027-01-02 03:42 bioclip2_image_int8.onnx
+-rw------- 1 u0_a192 u0_a192      1337 2027-01-02 03:42 installed.json
+-rw------- 1 u0_a192 u0_a192      2296 2027-01-02 03:42 species.json
+-rw------- 1 u0_a192 u0_a192    164352 2027-01-02 03:42 text_embeddings_fp16.bin
+===== connect Groq (Home > Ask Paul > Add your API key) =====
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  (app not in front -> relaunching)
+  key typed: 56 of 56 characters (attempt 1)
+PASS: groq connected with the offline model installed
+photos available: 5
+===== 0_Monstera_deliciosa =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  offline result: timeout
+  (app not in front -> relaunching)
+  NOT FOUND: Second opinion with AI
+  (app not in front -> relaunching)
+  second opinion tapped: yes
+  cloud result: ok
+  (app not in front -> relaunching)
+  log: Confidence check: provider=High cloud=Eupatorium capillifolium device=Philodendron bipinnatifidum agrees=false
+PASS: 0_Monstera_deliciosa: shown 'Medium' matches the rule (provider=High device=Philodendron bipinnatifidum agrees=false -> Medium)
+===== 1_Aloe_vera =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  offline result: timeout
+  (app not in front -> relaunching)
+  NOT FOUND: Second opinion with AI
+  (app not in front -> relaunching)
+  second opinion tapped: yes
+  cloud result: ok
+  (app not in front -> relaunching)
+  log: Confidence check: provider=High cloud=Aloe vera device=Aloe vera agrees=true
+PASS: 1_Aloe_vera: shown 'High' matches the rule (provider=High device=Aloe vera agrees=true -> High)
+===== 2_Epipremnum_aureum =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  offline result: ok
+  (app not in front -> relaunching)
+  NOT FOUND: Second opinion with AI
+  (app not in front -> relaunching)
+  second opinion tapped: yes
+  cloud result: ok
+  (app not in front -> relaunching)
+  log: Confidence check: provider=High cloud=Musa acuminata device=Epipremnum aureum agrees=false
+PASS: 2_Epipremnum_aureum: shown 'Medium' matches the rule (provider=High device=Epipremnum aureum agrees=false -> Medium)
+===== 3_Zamioculcas_zamiifolia =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  offline result: timeout
+  (app not in front -> relaunching)
+  NOT FOUND: Second opinion with AI
+  (app not in front -> relaunching)
+  second opinion tapped: yes
+  cloud result: ok
+  (app not in front -> relaunching)
+  log: Confidence check: provider=High cloud=Zamioculcas zamiifolia device=Zamioculcas zamiifolia agrees=true
+PASS: 3_Zamioculcas_zamiifolia: shown 'High' matches the rule (provider=High device=Zamioculcas zamiifolia agrees=true -> High)
+===== 4_Ficus_lyrata =====
+  (app not in front -> relaunching)
+  (interstitial showing: closing it)
+  offline result: timeout
+  (app not in front -> relaunching)
+  NOT FOUND: Second opinion with AI
+  (app not in front -> relaunching)
+  second opinion tapped: yes
+  cloud result: ok
+  (app not in front -> relaunching)
+  log: Confidence check: provider=High cloud=Ficus lyrata device=Ficus elastica agrees=false
+PASS: 4_Ficus_lyrata: shown 'Medium' matches the rule (provider=High device=Ficus elastica agrees=false -> Medium)
+provider said High and the device agreed: 2 photo(s); provider said High and the device disagreed or had no answer: 3 photo(s)
+overflow lines total: 0
+GrowLog-related error lines: 0
+key leaked into report files: 0
+SUMMARY pass=6 fail=0 notfound=5
